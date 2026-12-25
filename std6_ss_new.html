@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>નવું સામાજિક વિજ્ઞાન — ધોરણ ૬ | SmartShala.in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-light: #2563eb;
+      --primary-dark: #1e3a8a;
+      --accent: #f59e0b;
+      --bg: #eff6ff;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #dbeafe;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --shadow: 0 8px 24px rgba(29, 78, 216, 0.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Gujarati', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+      color: #fff;
+      padding: 18px 16px 24px;
+      box-shadow: 0 4px 16px rgba(30, 58, 138, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand span {
+      background: var(--accent);
+      color: #1e293b;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .home-btn {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.35);
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .home-btn:hover { background: rgba(255,255,255,0.3); }
+    .hero-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .hero-sub {
+      font-size: 0.88rem;
+      opacity: 0.92;
+    }
+    .container {
+      max-width: 960px;
+      margin: 20px auto 0;
+      padding: 0 14px;
+    }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary-light);
+    }
+    .badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 6px;
+    }
+    .ch-num {
+      background: #dbeafe;
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .cat-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: right;
+    }
+    .card h3 {
+      font-size: 1.03rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+    .btn-outline:hover { background: #dbeafe; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 660px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 10;
+    }
+    .modal-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+    .notes-list {
+      padding-left: 18px;
+      margin-bottom: 16px;
+    }
+    .notes-list li {
+      margin-bottom: 9px;
+      font-size: 0.95rem;
+    }
+    .quiz-q {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .quiz-q h4 {
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .opt-btn.correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 700;
+    }
+    .opt-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+    .score-banner {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: var(--primary-dark);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.98rem;
+    }
+    .retry-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding: 0 14px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="top-bar">
+      <div class="brand">📘 SmartShala.in <span>નવો અભ્યાસક્રમ</span></div>
+      <a href="index.html" class="home-btn">← હોમ પેજ</a>
+    </div>
+    <div class="hero-title">ધોરણ ૬ — નવું સામાજિક વિજ્ઞાન (૧૪ પ્રકરણ)</div>
+    <div class="hero-sub">મુખ્ય મુદ્દાઓ અને દરેક પ્રકરણના ૫ MCQ (કુલ ૭૦ પ્રશ્નો)</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="controls">
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 પ્રકરણ શોધો (દા.ત. મહાસાગર, લોકશાહી, આર્થિક)..." />
+    <div class="filter-tabs">
+      <button class="tab-btn active" data-cat="all">બધા (૧૪)</button>
+      <button class="tab-btn" data-cat="ભૂમિ અને લોકો">ભૂમિ અને લોકો</button>
+      <button class="tab-btn" data-cat="ભૂતકાળની ઝાંખી">ભૂતકાળની ઝાંખી</button>
+      <button class="tab-btn" data-cat="સાંસ્કૃતિક વારસો">સાંસ્કૃતિક વારસો</button>
+      <button class="tab-btn" data-cat="શાસન અને લોકશાહી">શાસન અને લોકશાહી</button>
+      <button class="tab-btn" data-cat="આર્થિક જીવન">આર્થિક જીવન</button>
+    </div>
+  </div>
+
+  <div class="chapter-grid" id="chapterGrid"></div>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="close-btn" id="closeModal">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<footer>
+  Created by <strong>Mahesh Chaudhari</strong> | SmartShala.in — ગુજરાત શૈક્ષણિક પોર્ટલ
+</footer>
+
+<script>
+const chapters = [
+  {
+    id: 1, cat: "ભૂમિ અને લોકો", title: "પૃથ્વી પર સ્થળોનું સ્થાન નિર્ધારણ",
+    desc: "નકશાના પ્રકારો, દિશા, પ્રમાણમાપ, અક્ષાંશ-રેખાંશ અને ભારતીય પ્રમાણ સમય (IST).",
+    notes: [
+      "નકશાના ત્રણ મુખ્ય ઘટકો છે: અંતર (પ્રમાણમાપ), દિશા અને રૂઢ સંજ્ઞાઓ.",
+      "૦° અક્ષાંશવૃત્તને વિષુવવૃત્ત અને ૦° રેખાંશવૃત્તને મુખ્ય રેખાંશવૃત્ત (ગ્રીનિચ) કહે છે.",
+      "ભારતની પ્રમાણ સમય રેખા ૮૨.૫° પૂર્વ રેખાંશ પરથી પસાર થાય છે.",
+      "ભારતીય પ્રમાણ સમય (IST) ગ્રીનિચ સમય (GMT) કરતાં ૫ કલાક અને ૩૦ મિનિટ આગળ છે.",
+      "આંતરરાષ્ટ્રીય દિનાંતર રેખા ૧૮૦° રેખાંશવૃત્ત પર આવેલી છે."
+    ],
+    quiz: [
+      { q: "ભારતીય પ્રમાણ સમય (IST) ગ્રીનિચ સમય કરતાં કેટલો આગળ છે?", opts: ["૪ કલાક ૩૦ મિનિટ", "૫ કલાક ૩૦ મિનિટ", "૬ કલાક", "૩ કલાક ૩૦ મિનિટ"], ans: 1 },
+      { q: "૦° અક્ષાંશવૃત્તને શું કહેવામાં આવે છે?", opts: ["કર્કવૃત્ત", "મકરવૃત્ત", "વિષુવવૃત્ત", "ગ્રીનિચ રેખા"], ans: 2 },
+      { q: "ભારતની પ્રમાણ સમય રેખા કેટલા અંશ પૂર્વ રેખાંશ પરથી પસાર થાય છે?", opts: ["૬૮.૫° પૂર્વ", "૮૨.૫° પૂર્વ", "૯૦° પૂર્વ", "૨૩.૫° પૂર્વ"], ans: 1 },
+      { q: "નકશામાં ઉપરની તરફ કઈ દિશા દર્શાવવામાં આવે છે?", opts: ["દક્ષિણ", "પૂર્વ", "પશ્ચિમ", "ઉત્તર"], ans: 3 },
+      { q: "આંતરરાષ્ટ્રીય દિનાંતર રેખા કેટલા અંશ રેખાંશ પર આવેલી છે?", opts: ["૦°", "૯૦°", "૧૮૦°", "૩૬૦°"], ans: 2 }
+    ]
+  },
+  {
+    id: 2, cat: "ભૂમિ અને લોકો", title: "મહાસાગરો અને ખંડો",
+    desc: "પૃથ્વીના ૫ મહાસાગરો, ૭ ખંડો, ટાપુઓ અને દરિયાઈ જીવનનું મહત્ત્વ.",
+    notes: [
+      "પૃથ્વીની સપાટીનો આશરે ૭૧% ભાગ પાણી (મહાસાગરો) અને ૨૯% ભાગ જમીન (ખંડો) છે.",
+      "વિશ્વના પાંચ મુખ્ય મહાસાગરો: પેસિફિક (સૌથી મોટો), એટલાન્ટિક, હિંદ, દક્ષિણ અને આર્કટિક.",
+      "વિશ્વમાં સાત ખંડો છે: એશિયા (સૌથી મોટો), આફ્રિકા, ઉત્તર અમેરિકા, દક્ષિણ અમેરિકા, એન્ટાર્કટિકા, યુરોપ અને ઓસ્ટ્રેલિયા.",
+      "ભારતની દક્ષિણે હિંદ મહાસાગર, પશ્ચિમે અરબ સાગર અને પૂર્વે બંગાળની ખાડી આવેલાં છે.",
+      "ચારે બાજુ પાણીથી ઘેરાયેલા ભૂમિભાગને 'ટાપુ' (Island) કહે છે; ગ્રીનલેન્ડ વિશ્વનો સૌથી મોટો ટાપુ છે."
+    ],
+    quiz: [
+      { q: "વિશ્વનો સૌથી મોટો મહાસાગર કયો છે?", opts: ["હિંદ મહાસાગર", "એટલાન્ટિક મહાસાગર", "પેસિફિક મહાસાગર", "આર્કટિક મહાસાગર"], ans: 2 },
+      { q: "પૃથ્વી પર કુલ કેટલા ખંડો છે?", opts: ["૫", "૬", "૭", "૮"], ans: 2 },
+      { q: "વિસ્તારની દૃષ્ટિએ વિશ્વનો સૌથી મોટો ખંડ કયો છે?", opts: ["આફ્રિકા", "એશિયા", "યુરોપ", "ઓસ્ટ્રેલિયા"], ans: 1 },
+      { q: "વિશ્વનો સૌથી મોટો ટાપુ કયો છે?", opts: ["શ્રીલંકા", "માડાગાસ્કર", "ગ્રીનલેન્ડ", "આંદામાન"], ans: 2 },
+      { q: "ભારતની પશ્ચિમ દિશામાં કયો સાગર આવેલો છે?", opts: ["બંગાળની ખાડી", "અરબ સાગર", "લાલ સમુદ્ર", "ભૂમધ્ય સમુદ્ર"], ans: 1 }
+    ]
+  },
+  {
+    id: 3, cat: "ભૂમિ અને લોકો", title: "ભૂમિસ્વરૂપો અને જીવન",
+    desc: "પર્વતો, ઉચ્ચપ્રદેશો, મેદાનો, રણપ્રદેશ અને તેના પર માનવજીવનની અસર.",
+    notes: [
+      "પર્વતો, ઉચ્ચપ્રદેશો અને મેદાનો પૃથ્વીનાં ત્રણ મુખ્ય ભૂમિસ્વરૂપો છે.",
+      "હિમાલય યુવા ગેડ પર્વત છે, જ્યારે અરવલ્લી ભારતની સૌથી પ્રાચીન પર્વતમાળા છે.",
+      "તિબેટનો ઉચ્ચપ્રદેશ વિશ્વનો સૌથી ઊંચો ઉચ્ચપ્રદેશ ('વિશ્વનું છાપરું') છે.",
+      "નદીઓ દ્વારા બનેલાં મેદાનો ફળદ્રુપ હોવાથી ત્યાં ખેતી અને માનવવસ્તી સૌથી વધુ હોય છે.",
+      "રણપ્રદેશમાં વરસાદ અત્યંત ઓછો પડે છે; ભારતમાં રાજસ્થાનમાં થરનું રણ આવેલું છે."
+    ],
+    quiz: [
+      { q: "ભારતની સૌથી પ્રાચીન પર્વતમાળા કઈ છે?", opts: ["હિમાલય", "અરવલ્લી", "વિંધ્યાચળ", "સાતપુડા"], ans: 1 },
+      { q: "ખેતી અને માનવવસ્તી માટે સૌથી અનુકૂળ ભૂમિસ્વરૂપ કયું છે?", opts: ["પર્વતો", "મેદાનો", "રણપ્રદેશ", "ખીણો"], ans: 1 },
+      { q: "કયા ઉચ્ચપ્રદેશને 'વિશ્વનું છાપરું' કહેવામાં આવે છે?", opts: ["દખ્ખણનો", "તિબેટનો", "માળવાનો", "છોટાનાગપુરનો"], ans: 1 },
+      { q: "વિશ્વનું સૌથી ઊંચું પર્વતશિખર કયું છે?", opts: ["કાંચનજંગા", "માઉન્ટ એવરેસ્ટ", "કે-૨", "ધવલગિરિ"], ans: 1 },
+      { q: "ભારતનું પ્રખ્યાત 'થરનું રણ' કયા રાજ્યમાં આવેલું છે?", opts: ["ગુજરાત", "રાજસ્થાન", "પંજાબ", "હરિયાણા"], ans: 1 }
+    ]
+  },
+  {
+    id: 4, cat: "ભૂતકાળની ઝાંખી", title: "સમયરેખા અને ઇતિહાસના સ્ત્રોતો",
+    desc: "ઈ.સ. પૂર્વે (BCE) અને ઈ.સ. (CE), સમયરેખા તથા પુરાતત્ત્વીય અને સાહિત્યિક સ્ત્રોતો.",
+    notes: [
+      "ઇતિહાસમાં સમયને સમજવા માટે સમયરેખા (Timeline) નો ઉપયોગ થાય છે.",
+      "BCE એટલે Before Common Era (ઈ.સ. પૂર્વે) અને CE એટલે Common Era (ઈ.સ.).",
+      "૧૦૦ વર્ષના સમયગાળાને 'સદી' (Century) અને ૧૦૦૦ વર્ષના સમયગાળાને 'સહસ્ત્રાબ્દી' (Millennium) કહે છે.",
+      "ઇતિહાસ જાણવાના મુખ્ય સ્ત્રોતો: પુરાતત્ત્વીય સ્ત્રોતો (સિક્કા, શિલાલેખ, અવશેષો) અને સાહિત્યિક સ્ત્રોતો (ગ્રંથો, હસ્તપ્રતો).",
+      "ભૂતકાળના અવશેષોનો અભ્યાસ કરનારને 'પુરાતત્ત્વવિદ્' (Archaeologist) કહે છે."
+    ],
+    quiz: [
+      { q: "પ્રાચીન અવશેષોનું ઉત્ખનન અને અભ્યાસ કરનારને શું કહેવાય?", opts: ["ભૂગોળવિદ્", "પુરાતત્ત્વવિદ્", "ખગોળશાસ્ત્રી", "અર્થશાસ્ત્રી"], ans: 1 },
+      { q: "BCE નો અર્થ શું થાય છે?", opts: ["ઈ.સ. પૂર્વે", "ઈ.સ. પછી", "વર્તમાન યુગ", "મધ્યયુગ"], ans: 0 },
+      { q: "૧૦૦ વર્ષના સમયગાળાને શું કહેવામાં આવે છે?", opts: ["દાયકો", "સદી", "સહસ્ત્રાબ્દી", "યુગ"], ans: 1 },
+      { q: "પથ્થર કે ધાતુ પર કોતરેલા લેખને શું કહેવાય?", opts: ["તાડપત્ર", "અભિલેખ", "તામ્રપત્ર", "હસ્તપ્રત"], ans: 1 },
+      { q: "સિક્કા અને પ્રાચીન ઇમારતોના અવશેષો કયા પ્રકારના સ્ત્રોત છે?", opts: ["સાહિત્યિક", "પુરાતત્ત્વીય", "મૌખિક", "વૈજ્ઞાનિક"], ans: 1 }
+    ]
+  },
+  {
+    id: 5, cat: "ભૂતકાળની ઝાંખી", title: "ભારત, એટલે કે ઇન્ડિયા",
+    desc: "સપ્તસિંધુ, ભારતવર્ષ, જંબુદ્વીપ અને ઇન્ડિયા નામની ઉત્પત્તિ.",
+    notes: [
+      "ઋગ્વેદમાં ઉત્તર-પશ્ચિમ ભારતના પ્રદેશ માટે 'સપ્તસિંધુ' શબ્દનો ઉલ્લેખ છે.",
+      "પ્રાચીન ગ્રંથોમાં આપણા દેશને 'ભારતવર્ષ' અને 'જંબુદ્વીપ' તરીકે ઓળખવામાં આવતો.",
+      "સમ્રાટ અશોકના શિલાલેખોમાં સમગ્ર ભારતીય ઉપખંડ માટે 'જંબુદ્વીપ' નામ વપરાયું છે.",
+      "સિંધુ નદીના નામ પરથી પર્શિયનોએ 'હિંદુ' અને ગ્રીક લોકોએ 'ઇન્ડિયા' નામ આપ્યું.",
+      "ભારતના બંધારણની શરૂઆતમાં લખ્યું છે — 'India, that is Bharat'."
+    ],
+    quiz: [
+      { q: "ઋગ્વેદમાં સાત નદીઓના પ્રદેશ માટે કયો શબ્દ વપરાયો છે?", opts: ["જંબુદ્વીપ", "સપ્તસિંધુ", "આર્યાવર્ત", "દક્ષિણાપથ"], ans: 1 },
+      { q: "'ઇન્ડિયા' નામ કઈ નદીના નામ પરથી પડ્યું છે?", opts: ["ગંગા", "યમુના", "સિંધુ", "નર્મદા"], ans: 2 },
+      { q: "સમ્રાટ અશોકના અભિલેખોમાં ભારત માટે કયું નામ વપરાયું છે?", opts: ["હિંદુસ્તાન", "જંબુદ્વીપ", "ઇન્ડિયા", "સપ્તસિંધુ"], ans: 1 },
+      { q: "ભારતના બંધારણમાં દેશનો ઉલ્લેખ કયા શબ્દોથી થાય છે?", opts: ["India, that is Bharat", "Hindustan only", "Aryavarta", "Jambudvipa"], ans: 0 },
+      { q: "કયા વિદેશી પ્રવાસીઓએ સિંધુ નદી પરથી 'ઇન્ડિયા' નામ આપ્યું?", opts: ["ચીની", "ગ્રીક", "આરબ", "પોર્ટુગીઝ"], ans: 1 }
+    ]
+  },
+  {
+    id: 6, cat: "ભૂતકાળની ઝાંખી", title: "ભારતીય સભ્યતાની શરૂઆત",
+    desc: "સિંધુ-સરસ્વતી (હડપ્પીય) સભ્યતા, નગરઆયોજન, લોથલ અને ધોળાવીરા.",
+    notes: [
+      "સિંધુ-સરસ્વતી સભ્યતા (હડપ્પીય સભ્યતા) વિશ્વની પ્રાચીનતમ નગર સભ્યતાઓમાંની એક છે.",
+      "આ સભ્યતામાં સુઆયોજિત રસ્તાઓ, ભૂગર્ભ ગટર વ્યવસ્થા અને પાકી ઈંટોનાં મકાનો હતાં.",
+      "ગુજરાતમાં ધોળાવીરા (જળસંગ્રહ વ્યવસ્થા) અને લોથલ (પ્રાચીન બંદર/ગોદી) મહત્ત્વનાં કેન્દ્રો હતાં.",
+      "મોહેં-જો-દડોમાંથી જાહેર સ્નાનાગાર (Great Bath) મળી આવ્યું છે.",
+      "હડપ્પીય લોકો ખેતી, પશુપાલન, માટીકામ, મણકા બનાવવા અને વિદેશ વેપારમાં નિપુણ હતા."
+    ],
+    quiz: [
+      { q: "ગુજરાતનું કયું હડપ્પીય સ્થળ અદ્ભુત જળસંગ્રહ વ્યવસ્થા માટે જાણીતું છે?", opts: ["લોથલ", "ધોળાવીરા", "રંગપુર", "રોજડી"], ans: 1 },
+      { q: "જાહેર સ્નાનાગાર (Great Bath) કયા સ્થળેથી મળી આવ્યું છે?", opts: ["હડપ્પા", "મોહેં-જો-દડો", "કાલીબંગન", "લોથલ"], ans: 1 },
+      { q: "હડપ્પીય સભ્યતાનું કયું સ્થળ પ્રાચીન બંદર (ગોદી) માટે પ્રખ્યાત હતું?", opts: ["ધોળાવીરા", "લોથલ", "રાખીગઢી", "બનાવલી"], ans: 1 },
+      { q: "ધોળાવીરા ગુજરાતના કયા જિલ્લામાં આવેલું છે?", opts: ["અમદાવાદ", "કચ્છ", "રાજકોટ", "જૂનાગઢ"], ans: 1 },
+      { q: "હડપ્પીય નગરોની સૌથી મોટી વિશેષતા કઈ હતી?", opts: ["સુઆયોજિત નગરરચના અને ગટર વ્યવસ્થા", "મોટા મહેલો", "લોખંડના હથિયારો", "રેલવે વ્યવસ્થા"], ans: 0 }
+    ]
+  },
+  {
+    id: 7, cat: "સાંસ્કૃતિક વારસો", title: "ભારતનાં સાંસ્કૃતિક મૂળ",
+    desc: "વેદો, ઉપનિષદો, બૌદ્ધ ધર્મ, જૈન ધર્મ અને લોકપરંપરાઓ.",
+    notes: [
+      "ભારતની પ્રાચીન જ્ઞાન પરંપરામાં ચાર વેદો (ઋગ્વેદ, યજુર્વેદ, સામવેદ, અથર્વવેદ) અને ઉપનિષદોનો સમાવેશ થાય છે.",
+      "ગૌતમ બુદ્ધનો જન્મ લુંબિનીમાં થયો હતો; તેમણે અહિંસા, કરુણા અને મધ્યમ માર્ગનો ઉપદેશ આપ્યો.",
+      "મહાવીર સ્વામી જૈન ધર્મના ૨૪મા તીર્થંકર હતા; તેમણે અહિંસા, અપરિગ્રહ અને અનેકાંતવાદના સિદ્ધાંતો આપ્યા.",
+      "ઉપનિષદોમાં આત્મા, બ્રહ્મ અને સત્યની શોધનું ઊંડું ચિંતન જોવા મળે છે.",
+      "આદિવાસી અને લોકસમુદાયોએ પ્રકૃતિપૂજા અને પર્યાવરણ સંરક્ષણની પરંપરા જાળવી છે."
+    ],
+    quiz: [
+      { q: "કુલ કેટલા વેદો છે?", opts: ["૨", "૩", "૪", "૬"], ans: 2 },
+      { q: "અનેકાંતવાદ અને અપરિગ્રહના સિદ્ધાંતો કયા ધર્મ સાથે જોડાયેલા છે?", opts: ["જૈન ધર્મ", "બૌદ્ધ ધર્મ", "શીખ ધર્મ", "પારસી ધર્મ"], ans: 0 },
+      { q: "ગૌતમ બુદ્ધે કયા માર્ગનો ઉપદેશ આપ્યો હતો?", opts: ["કઠોર તપ", "મધ્યમ માર્ગ", "રાજમાર્ગ", "યુદ્ધમાર્ગ"], ans: 1 },
+      { q: "મહાવીર સ્વામી જૈન ધર્મના કેટલામા તીર્થંકર હતા?", opts: ["૧લા", "૨૩મા", "૨૪મા", "૧૨મા"], ans: 2 },
+      { q: "ચાર વેદોમાં સૌથી પ્રાચીન વેદ કયો છે?", opts: ["યજુર્વેદ", "સામવેદ", "ઋગ્વેદ", "અથર્વવેદ"], ans: 2 }
+    ]
+  },
+  {
+    id: 8, cat: "સાંસ્કૃતિક વારસો", title: "વિવિધતામાં એકતા",
+    desc: "ખોરાક, પોશાક, તહેવારો, રામાયણ-મહાભારત અને સાંસ્કૃતિક એકતા.",
+    notes: [
+      "ભારતમાં ભાષા, ખોરાક, પોશાક અને તહેવારોમાં અપાર વિવિધતા હોવા છતાં સાંસ્કૃતિક એકતા છે.",
+      "મકરસંક્રાંતિ, પોંગલ, લોહરી અને બિહુ — આ બધા લણણીના તહેવારો ભારતભરમાં એકસાથે ઉજવાય છે.",
+      "સાડી અને ધોતી જેવાં વસ્ત્રો સમગ્ર ભારતમાં અલગ-અલગ શૈલીમાં પહેરવામાં આવે છે.",
+      "રામાયણ અને મહાભારત જેવા મહાકાવ્યો સમગ્ર ભારતને સાંસ્કૃતિક રીતે જોડે છે.",
+      "ભારતની આ વિશેષતાને 'અનેકતામાં એકતા' (Unity in Diversity) કહેવામાં આવે છે."
+    ],
+    quiz: [
+      { q: "તમિલનાડુમાં લણણીનો કયો તહેવાર ઉજવવામાં આવે છે?", opts: ["બિહુ", "લોહરી", "પોંગલ", "ઓણમ"], ans: 2 },
+      { q: "ભારતીય સંસ્કૃતિની મુખ્ય ઓળખ શું છે?", opts: ["વિવિધતામાં એકતા", "એક જ ભાષા", "એક જ પોશાક", "એક જ ઋતુ"], ans: 0 },
+      { q: "પંજાબમાં જાન્યુઆરી મહિનામાં લણણીનો કયો તહેવાર ઉજવાય છે?", opts: ["ઓણમ", "લોહરી", "પોંગલ", "દુર્ગાપૂજા"], ans: 1 },
+      { q: "અસમમાં ઉજવાતો લણણીનો પ્રખ્યાત તહેવાર કયો છે?", opts: ["બિહુ", "ગરબા", "હોળી", "વૈશાખી"], ans: 0 },
+      { q: "ભારતના કયા બે મહાકાવ્યો સમગ્ર દેશની સંસ્કૃતિને જોડે છે?", opts: ["રામાયણ અને મહાભારત", "ઇન્ડિકા અને અર્થશાસ્ત્ર", "મેઘદૂત અને શાકુંતલ", "પંચતંત્ર અને હિતોપદેશ"], ans: 0 }
+    ]
+  },
+  {
+    id: 9, cat: "શાસન અને લોકશાહી", title: "કુટુંબ અને સમુદાય",
+    desc: "સંયુક્ત અને વિભક્ત કુટુંબ, પારિવારિક મૂલ્યો અને સમુદાયની ભૂમિકા.",
+    notes: [
+      "કુટુંબ એ સમાજનો સૌથી મૂળભૂત અને પ્રથમ એકમ છે.",
+      "કુટુંબ મુખ્યત્વે બે પ્રકારનાં હોય છે: સંયુક્ત કુટુંબ અને વિભક્ત કુટુંબ.",
+      "કુટુંબમાંથી બાળક સહકાર, આદર, જવાબદારી અને સેવા જેવા જીવનમૂલ્યો શીખે છે.",
+      "અનેક કુટુંબો મળીને સમુદાય (Community) બનાવે છે, જે તહેવારો અને સંકટના સમયે એકબીજાને મદદ કરે છે.",
+      "રેસિડેન્ટ વેલ્ફેર એસોસિએશન (RWA) અને ગ્રામ સમુદાયો સામૂહિક સુવિધાઓનું સંચાલન કરે છે."
+    ],
+    quiz: [
+      { q: "સમાજનો સૌથી મૂળભૂત એકમ કયો છે?", opts: ["શાળા", "કુટુંબ", "બજાર", "પંચાયત"], ans: 1 },
+      { q: "દાદા-દાદી, માતા-પિતા, કાકા-કાકી સાથે રહે તે કુટુંબને શું કહેવાય?", opts: ["વિભક્ત કુટુંબ", "સંયુક્ત કુટુંબ", "નાનું કુટુંબ", "એકલ કુટુંબ"], ans: 1 },
+      { q: "માતા-પિતા અને તેમનાં સંતાનો જ સાથે રહે તે કુટુંબ કયું કહેવાય?", opts: ["સંયુક્ત કુટુંબ", "વિભક્ત કુટુંબ", "વિશાળ કુટુંબ", "સમુદાય"], ans: 1 },
+      { q: "અનેક કુટુંબો મળીને શાની રચના કરે છે?", opts: ["સમુદાયની", "સરકારની", "અદાલતની", "બેંકની"], ans: 0 },
+      { q: "કુટુંબમાંથી બાળક કયા જીવનમૂલ્યો શીખે છે?", opts: ["સહકાર અને આદર", "સ્વાર્થ", "અહંકાર", "એકલતા"], ans: 0 }
+    ]
+  },
+  {
+    id: 10, cat: "શાસન અને લોકશાહી", title: "પાયાની લોકશાહી — ભાગ ૧: શાસન",
+    desc: "સરકારનાં ત્રણ અંગો (ધારાસભા, કારોબારી, ન્યાયતંત્ર) અને શાસનનાં ત્રણ સ્તરો.",
+    notes: [
+      "સરકારનાં ત્રણ મુખ્ય અંગો છે: ધારાસભા (કાયદા બનાવે), કારોબારી (કાયદાનો અમલ કરે) અને ન્યાયતંત્ર (ન્યાય આપે).",
+      "ભારતમાં શાસનનાં ત્રણ સ્તરો છે: સ્થાનિક સરકાર, રાજ્ય સરકાર અને કેન્દ્ર સરકાર.",
+      "લોકશાહી એટલે 'લોકોનું, લોકો દ્વારા અને લોકો માટેનું શાસન' (અબ્રાહમ લિંકન).",
+      "ભારતમાં ૧૮ વર્ષ કે તેથી વધુ ઉંમરના દરેક નાગરિકને મત આપવાનો અધિકાર છે.",
+      "સત્તાના વિભાજન (Separation of Powers) થી કોઈ એક અંગ આપખુદ બની શકતું નથી."
+    ],
+    quiz: [
+      { q: "કાયદા બનાવવાનું કાર્ય સરકારનું કયું અંગ કરે છે?", opts: ["કારોબારી", "ધારાસભા", "ન્યાયતંત્ર", "પોલીસ"], ans: 1 },
+      { q: "ભારતમાં સરકારનાં કેટલાં સ્તરો છે?", opts: ["૨", "૩", "૪", "૫"], ans: 1 },
+      { q: "કાયદાનો અમલ કરાવવાનું કાર્ય કોણ કરે છે?", opts: ["ધારાસભા", "કારોબારી", "ન્યાયતંત્ર", "ચૂંટણી પંચ"], ans: 1 },
+      { q: "ભારતમાં મતદાન કરવા માટેની લઘુત્તમ ઉંમર કેટલી છે?", opts: ["૧૬ વર્ષ", "૧૮ વર્ષ", "૨૧ વર્ષ", "૨૫ વર્ષ"], ans: 1 },
+      { q: "'લોકોનું, લોકો દ્વારા અને લોકો માટેનું શાસન' — આ વ્યાખ્યા કોણે આપી હતી?", opts: ["મહાત્મા ગાંધી", "અબ્રાહમ લિંકન", "જવાહરલાલ નેહરુ", "ડો. આંબેડકર"], ans: 1 }
+    ]
+  },
+  {
+    id: 11, cat: "શાસન અને લોકશાહી", title: "પાયાની લોકશાહી — ભાગ ૨: ગ્રામીણ સ્થાનિક સ્વરાજ્ય",
+    desc: "પંચાયતી રાજ, ગ્રામસભા, ગ્રામ પંચાયત, તાલુકા પંચાયત અને જિલ્લા પંચાયત.",
+    notes: [
+      "પંચાયતી રાજ વ્યવસ્થા ત્રણ સ્તરની છે: ગ્રામ પંચાયત, તાલુકા પંચાયત અને જિલ્લા પંચાયત.",
+      "ગ્રામ પંચાયતના વડાને 'સરપંચ' કહેવામાં આવે છે.",
+      "ગામના ૧૮ વર્ષ કે તેથી વધુ ઉંમરના તમામ મતદારો 'ગ્રામસભા' ના સભ્યો હોય છે.",
+      "ગ્રામ પંચાયતના વહીવટી કાર્ય માટે સરકાર તરફથી 'તલાટી-કમ-મંત્રી' ની નિમણૂક થાય છે.",
+      "પંચાયતી રાજમાં મહિલાઓ માટે અનામત બેઠકોની જોગવાઈ છે."
+    ],
+    quiz: [
+      { q: "ગ્રામ પંચાયતના વડાને શું કહેવામાં આવે છે?", opts: ["મેયર", "સરપંચ", "કલેક્ટર", "મામલતદાર"], ans: 1 },
+      { q: "પંચાયતી રાજ વ્યવસ્થા કેટલા સ્તરની છે?", opts: ["૨", "૩", "૪", "૫"], ans: 1 },
+      { q: "ગ્રામસભાના સભ્યો કોણ બની શકે?", opts: ["ફક્ત સરપંચ", "ગામના ૧૮ વર્ષથી ઉપરના તમામ મતદારો", "ફક્ત શિક્ષકો", "ફક્ત સરકારી કર્મચારીઓ"], ans: 1 },
+      { q: "પંચાયતી રાજનું સૌથી નીચલું (પાયાનું) સ્તર કયું છે?", opts: ["જિલ્લા પંચાયત", "તાલુકા પંચાયત", "ગ્રામ પંચાયત", "નગરપાલિકા"], ans: 2 },
+      { q: "ગ્રામ પંચાયતનો વહીવટ કોણ સંભાળે છે?", opts: ["તલાટી-કમ-મંત્રી", "મામલતદાર", "કલેક્ટર", "મેયર"], ans: 0 }
+    ]
+  },
+  {
+    id: 12, cat: "શાસન અને લોકશાહી", title: "પાયાની લોકશાહી — ભાગ ૩: શહેરી સ્થાનિક સ્વરાજ્ય",
+    desc: "નગરપાલિકા, મહાનગરપાલિકા, વોર્ડ સમિતિ અને શહેરી સુવિધાઓ.",
+    notes: [
+      "નાનાં શહેરોમાં 'નગરપાલિકા' અને મોટાં શહેરોમાં 'મહાનગરપાલિકા' (Municipal Corporation) કાર્ય કરે છે.",
+      "મહાનગરપાલિકાના ચૂંટાયેલા વડાને 'મેયર' (નગરપતિ) કહેવામાં આવે છે.",
+      "મહાનગરપાલિકાના મુખ્ય વહીવટી અધિકારી 'મ્યુનિસિપલ કમિશનર' હોય છે.",
+      "શહેરને વહીવટી સરળતા માટે અલગ-અલગ 'વોર્ડ' (Wards) માં વહેંચવામાં આવે છે.",
+      "શહેરી સ્થાનિક સંસ્થાઓ પાણી પુરવઠો, સ્વચ્છતા, સ્ટ્રીટ લાઇટ, રસ્તા અને જન્મ-મરણ નોંધણી જેવાં કાર્યો કરે છે."
+    ],
+    quiz: [
+      { q: "મહાનગરપાલિકાના વડાને શું કહેવામાં આવે છે?", opts: ["સરપંચ", "મેયર", "તાલુકા પ્રમુખ", "સચિવ"], ans: 1 },
+      { q: "મોટાં શહેરોમાં સ્થાનિક સ્વરાજ્યની કઈ સંસ્થા કાર્ય કરે છે?", opts: ["ગ્રામ પંચાયત", "તાલુકા પંચાયત", "મહાનગરપાલિકા", "ગ્રામસભા"], ans: 2 },
+      { q: "શહેરના નાના વહીવટી વિભાગોને શું કહેવામાં આવે છે?", opts: ["તાલુકા", "વોર્ડ", "જિલ્લા", "ગામ"], ans: 1 },
+      { q: "મહાનગરપાલિકાના મુખ્ય વહીવટી અધિકારી કોણ હોય છે?", opts: ["મ્યુનિસિપલ કમિશનર", "સરપંચ", "તલાટી", "મામલતદાર"], ans: 0 },
+      { q: "નીચેનામાંથી કયું કાર્ય નગરપાલિકા/મહાનગરપાલિકાનું છે?", opts: ["સંરક્ષણ", "રેલવે સંચાલન", "શહેરની સ્વચ્છતા અને પાણી પુરવઠો", "વિદેશ નીતિ"], ans: 2 }
+    ]
+  },
+  {
+    id: 13, cat: "આર્થિક જીવન", title: "કાર્યનું મહત્ત્વ",
+    desc: "આર્થિક અને બિન-આર્થિક પ્રવૃત્તિઓ, પગાર, વેતન અને સેવાકાર્ય.",
+    notes: [
+      "જે પ્રવૃત્તિઓના બદલામાં નાણાં કે આવક મળે તેને 'આર્થિક પ્રવૃત્તિ' કહે છે (દા.ત. ખેતી, નોકરી, વેપાર).",
+      "જે પ્રવૃત્તિઓ પ્રેમ, સેવા કે ફરજની ભાવનાથી નાણાં વિના થાય તેને 'બિન-આર્થિક પ્રવૃત્તિ' કહે છે (દા.ત. માતા દ્વારા ઘરકામ, સ્વચ્છતા અભિયાન).",
+      "કાયમી નોકરીના બદલામાં મળતા માસિક વળતરને 'પગાર' (Salary) અને રોજિંદા કામના વળતરને 'વેતન/મજૂરી' (Wage) કહે છે.",
+      "વસ્તુઓ કે સેવાના બદલામાં નાણાં સિવાય અન્ય સ્વરૂપે મળતા લાભને 'વસ્તુરૂપ ચુકવણી' (Payment in kind) કહે છે.",
+      "બિન-આર્થિક પ્રવૃત્તિઓ સમાજમાં એકતા, સંતોષ અને કલ્યાણ વધારે છે."
+    ],
+    quiz: [
+      { q: "નીચેનામાંથી કઈ 'બિન-આર્થિક પ્રવૃત્તિ' છે?", opts: ["દુકાન ચલાવવી", "શાળામાં નોકરી કરવી", "માતા દ્વારા પરિવાર માટે રસોઈ બનાવવી", "કારખાનામાં કામ કરવું"], ans: 2 },
+      { q: "નાણાં કમાવાના હેતુથી કરવામાં આવતી પ્રવૃત્તિને શું કહેવાય?", opts: ["આર્થિક પ્રવૃત્તિ", "બિન-આર્થિક પ્રવૃત્તિ", "સામાજિક પ્રવૃત્તિ", "ધાર્મિક પ્રવૃત્તિ"], ans: 0 },
+      { q: "કાયમી કર્મચારીને દર મહિને મળતા નિશ્ચિત વળતરને શું કહેવાય?", opts: ["નફો", "પગાર", "દાન", "ભેટ"], ans: 1 },
+      { q: "મંદિરમાં લંગર કે ભંડારામાં નિઃસ્વાર્થ સેવા આપવી એ કઈ પ્રવૃત્તિ છે?", opts: ["આર્થિક", "બિન-આર્થિક", "વ્યાપારિક", "ઔદ્યોગિક"], ans: 1 },
+      { q: "દૈનિક મજૂરી કરનાર કામદારને મળતા વળતરને શું કહેવાય?", opts: ["વેતન", "પેન્શન", "વ્યાજ", "ભાડું"], ans: 0 }
+    ]
+  },
+  {
+    id: 14, cat: "આર્થિક જીવન", title: "આપણી આસપાસની આર્થિક પ્રવૃત્તિઓ",
+    desc: "પ્રાથમિક, દ્વિતીયક અને તૃતીયક ક્ષેત્ર તથા અમૂલ સહકારી મંડળીનું ઉદાહરણ.",
+    notes: [
+      "આર્થિક પ્રવૃત્તિઓને ત્રણ ક્ષેત્રોમાં વહેંચવામાં આવે છે: પ્રાથમિક, દ્વિતીયક અને તૃતીયક ક્ષેત્ર.",
+      "પ્રાથમિક ક્ષેત્ર: પ્રકૃતિ સાથે સીધું જોડાયેલું (ખેતી, પશુપાલન, માછીમારી, ખાણકામ).",
+      "દ્વિતીયક ક્ષેત્ર: કાચા માલમાંથી નવી વસ્તુઓ બનાવવી (ઉદ્યોગો, દૂધમાંથી માખણ-ઘી બનાવવું, કાપડ વણવું).",
+      "તૃતીયક ક્ષેત્ર (સેવા ક્ષેત્ર): પરિવહન, બેંકિંગ, શિક્ષણ, આરોગ્ય અને વેપાર.",
+      "ગુજરાતનું 'અમૂલ' (આણંદ) સહકારી ક્ષેત્રનું વિશ્વપ્રસિદ્ધ ઉદાહરણ છે, જેની સ્થાપના ત્રિભુવનદાસ પટેલ અને ડો. વર્ગીસ કુરિયનના પ્રયાસોથી થઈ."
+    ],
+    quiz: [
+      { q: "ખેતી અને પશુપાલન કયા આર્થિક ક્ષેત્રમાં આવે છે?", opts: ["પ્રાથમિક ક્ષેત્ર", "દ્વિતીયક ક્ષેત્ર", "તૃતીયક ક્ષેત્ર", "સેવા ક્ષેત્ર"], ans: 0 },
+      { q: "શિક્ષણ, બેંકિંગ અને પરિવહન કયા ક્ષેત્રમાં આવે છે?", opts: ["પ્રાથમિક", "દ્વિતીયક", "તૃતીયક (સેવા)", "કૃષિ"], ans: 2 },
+      { q: "દૂધમાંથી માખણ, ઘી અને ચીઝ બનાવવાની પ્રવૃત્તિ કયા ક્ષેત્રમાં આવે?", opts: ["પ્રાથમિક", "દ્વિતીયક", "તૃતીયક", "ખનિજ"], ans: 1 },
+      { q: "ગુજરાતની પ્રખ્યાત 'અમૂલ' (AMUL) ડેરી કયા શહેરમાં આવેલી છે?", opts: ["વડોદરા", "આણંદ", "સુરત", "રાજકોટ"], ans: 1 },
+      { q: "અમૂલ સહકારી મંડળીની સ્થાપનામાં કોનો મુખ્ય ફાળો હતો?", opts: ["ત્રિભુવનદાસ પટેલ અને ડો. વર્ગીસ કુરિયન", "સરદાર પટેલ", "વિક્રમ સારાભાઈ", "ધીરુભાઈ અંબાણી"], ans: 0 }
+    ]
+  }
+];
+
+const grid = document.getElementById('chapterGrid');
+const searchInput = document.getElementById('searchInput');
+const tabBtns = document.querySelectorAll('.tab-btn');
+const modalBackdrop = document.getElementById('modalBackdrop');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+let currentCat = 'all';
+
+function renderChapters() {
+  const q = searchInput.value.trim().toLowerCase();
+  grid.innerHTML = '';
+  const filtered = chapters.filter(c => {
+    const matchCat = currentCat === 'all' || c.cat === currentCat;
+    const matchText = c.title.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || String(c.id) === q;
+    return matchCat && matchText;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#475569;padding:24px;">કોઈ પ્રકરણ મળ્યું નથી.</p>';
+    return;
+  }
+
+  filtered.forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div>
+        <div class="badge-row">
+          <span class="ch-num">પ્રકરણ ${c.id}</span>
+          <span class="cat-tag">${c.cat}</span>
+        </div>
+        <h3>${c.title}</h3>
+        <p>${c.desc}</p>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-outline" onclick="openNotes(${c.id})">📖 મુખ્ય મુદ્દા</button>
+        <button class="btn btn-primary" onclick="openQuiz(${c.id})">📝 ૫ MCQ ક્વિઝ</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function openNotes(id) {
+  const c = chapters.find(x => x.id === id);
+  modalTitle.textContent = `પ્રકરણ ${c.id} : ${c.title}`;
+  modalBody.innerHTML = `
+    <ul class="notes-list">
+      ${c.notes.map(n => `<li>${n}</li>`).join('')}
+    </ul>
+    <button class="btn btn-primary" style="width:100%" onclick="openQuiz(${c.id})">📝 આ પ્રકરણની ૫ MCQ ક્વિઝ રમો</button>
+  `;
+  modalBackdrop.classList.add('open');
+}
+
+function openQuiz(id) {
+  const c = chapters.find(x => x.id === id);
+  modalTitle.textContent = `ક્વિઝ — પ્રકરણ ${c.id} : ${c.title}`;
+  modalBody.innerHTML = c.quiz.map((item, qi) => `
+    <div class="quiz-q" id="q-${qi}">
+      <h4>${qi + 1}. ${item.q}</h4>
+      ${item.opts.map((o, oi) => `<button class="opt-btn" onclick="checkAns(${id}, ${qi}, ${oi}, this)">${o}</button>`).join('')}
+    </div>
+  `).join('') + `
+    <div class="score-banner" id="scoreBanner">જવાબ પસંદ કરો (૦ / ${c.quiz.length})</div>
+    <button class="retry-btn" onclick="openQuiz(${id})">🔄 ફરીથી ક્વિઝ રમો</button>
+  `;
+  window._quizState = { score: 0, answered: 0, total: c.quiz.length };
+  modalBackdrop.classList.add('open');
+}
+
+window.checkAns = function(id, qi, oi, btn) {
+  const qBox = document.getElementById(`q-${qi}`);
+  if (qBox.dataset.done) return;
+  qBox.dataset.done = "1";
+  const c = chapters.find(x => x.id === id);
+  const correctIdx = c.quiz[qi].ans;
+  const allBtns = qBox.querySelectorAll('.opt-btn');
+  if (oi === correctIdx) {
+    btn.classList.add('correct');
+    window._quizState.score++;
+  } else {
+    btn.classList.add('wrong');
+    allBtns[correctIdx].classList.add('correct');
+  }
+  window._quizState.answered++;
+  const pct = Math.round((window._quizState.score / window._quizState.total) * 100);
+  document.getElementById('scoreBanner').textContent =
+    `તમારો સ્કોર: ${window._quizState.score} / ${window._quizState.total} (${pct}%)`;
+};
+
+document.getElementById('closeModal').onclick = () => modalBackdrop.classList.remove('open');
+modalBackdrop.onclick = (e) => { if (e.target === modalBackdrop) modalBackdrop.classList.remove('open'); };
+
+searchInput.addEventListener('input', renderChapters);
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    tabBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCat = btn.dataset.cat;
+    renderChapters();
+  });
+});
+
+renderChapters();
+</script>
+</body>
+</html>
