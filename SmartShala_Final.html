@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="description" content="SmartShala.in — બાલવાટિકા થી ધોરણ ૧૨ સુધીના તમામ વિષયોની દૈનિક નોંધપોથી, ઓનલાઇન ક્વિઝ, જોડકાં ગેમ, ફ્લિપ કાર્ડ અને ૪૫ તાસ રોજનીશી." />
+  <title>SmartShala.in | બાલવાટિકા થી ધોરણ ૧૨ ક્વિઝ, જોડકાં અને દૈનિક નોંધપોથી</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1d4ed8; --primary-light: #3b82f6; --primary-soft: #dbeafe;
+      --accent: #f59e0b; --accent-soft: #fef3c7; --indigo: #4f46e5; --indigo-soft: #e0e7ff;
+      --rose: #e11d48; --rose-soft: #ffe4e6; --sky: #0284c7; --sky-soft: #e0f2fe;
+      --bg: #eff6ff; --surface: #ffffff; --surface-2: #f8fafc; --text: #0f172a;
+      --text-muted: #475569; --border: #e2e8f0; --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.12); --radius: 16px;
+      --nav-height: 66px; --header-height: 62px;
+    }
+    body.dark {
+      --primary: #3b82f6; --primary-light: #60a5fa; --primary-soft: rgba(59, 130, 246, 0.20);
+      --accent: #fbbf24; --accent-soft: rgba(251, 191, 36, 0.16); --indigo: #818cf8; --indigo-soft: rgba(129, 140, 248, 0.18);
+      --rose: #fb7185; --rose-soft: rgba(251, 113, 133, 0.18); --sky: #38bdf8; --sky-soft: rgba(56, 189, 248, 0.16);
+      --bg: #0b1120; --surface: #131c31; --surface-2: #1e293b; --text: #eff6ff;
+      --text-muted: #94a3b8; --border: #263449; --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Noto Sans Gujarati', 'Shruti', system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+      padding-top: var(--header-height); padding-bottom: calc(var(--nav-height) + 20px);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 14px 14px 20px; }
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color: #fff;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 14px;
+      z-index: 1000; box-shadow: 0 2px 12px rgba(29, 78, 216, 0.28);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,0.18);
+      border: 1.5px solid rgba(255,255,255,0.35); display: flex; align-items: center;
+      justify-content: center; font-weight: 800; font-size: 20px; color: #fff;
+    }
+    .brand-text h1 { font-size: 18px; font-weight: 800; line-height: 1.15; }
+    .brand-text span { display: block; font-size: 11px; opacity: 0.92; }
+    .topbar-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      width: 40px; height: 40px; border: none; border-radius: 12px; background: rgba(255,255,255,0.16);
+      color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px;
+    }
+    .drawer-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 1200; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+    .drawer-overlay.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 290px; max-width: 85vw; background: var(--surface);
+      z-index: 1300; transform: translateX(-100%); transition: transform 0.28s; display: flex; flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-header { background: linear-gradient(135deg, #1d4ed8, #3b82f6); color: #fff; padding: 18px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .drawer-close { width: 34px; height: 34px; border-radius: 50%; border: none; background: rgba(255,255,255,0.22); color: #fff; font-size: 20px; cursor: pointer; }
+    .drawer-menu { list-style: none; padding: 10px; overflow-y: auto; flex: 1; }
+    .drawer-link { width: 100%; border: none; background: transparent; color: var(--text); font-family: inherit; font-size: 14.5px; font-weight: 600; padding: 11px 13px; border-radius: 12px; display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left; }
+    .drawer-link:hover { background: var(--primary-soft); color: var(--primary); }
+    .drawer-footer { padding: 12px 16px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); text-align: center; }
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 55%, #1e3a8a 100%); color: #fff;
+      border-radius: 20px; padding: 20px 18px; margin-bottom: 16px; box-shadow: 0 8px 24px rgba(29, 78, 216, 0.25);
+    }
+    .hero-tag { display: inline-flex; background: rgba(255,255,255,0.18); padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+    .hero h2 { font-size: 20px; font-weight: 800; line-height: 1.32; margin-bottom: 6px; }
+    .hero p { font-size: 13.5px; opacity: 0.92; margin-bottom: 14px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: none; border-radius: 12px; padding: 10px 14px; font-family: inherit; font-size: 13.5px;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-amber { background: #f59e0b; color: #1e293b; }
+    .btn-glass { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+    .btn-danger-soft { background: var(--rose-soft); color: var(--rose); }
+    .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 10px; }
+    .btn-wa { background: #dcfce7; color: #15803d; }
+    .tile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    .level-tile {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 14px 8px; text-align: center; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.18s;
+    }
+    .level-tile:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .tile-ico { width: 44px; height: 44px; border-radius: 13px; margin: 0 auto 7px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+    .level-tile strong { display: block; font-size: 13px; font-weight: 800; color: var(--text); }
+    .level-tile small { display: block; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .search-box { position: relative; margin-bottom: 11px; }
+    .search-box input { width: 100%; padding: 12px 16px 12px 42px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; font-size: 14px; outline: none; }
+    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); opacity: 0.65; }
+    .chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { flex: 0 0 auto; padding: 7px 13px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text-muted); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .chip-sub.active { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+    .subtabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--surface); padding: 6px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .subtab-btn { border: none; background: transparent; color: var(--text-muted); font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 10px 6px; border-radius: 10px; cursor: pointer; }
+    .subtab-btn.active { background: var(--primary); color: #fff; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 10px; gap: 8px; flex-wrap: wrap; }
+    .section-head h3 { font-size: 17px; font-weight: 800; }
+    .section-count { font-size: 12px; font-weight: 700; color: var(--primary); background: var(--primary-soft); padding: 3px 10px; border-radius: 999px; }
+    .nondh-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 15px; margin-bottom: 13px; box-shadow: var(--shadow); border-left: 5px solid var(--primary); }
+    .nondh-head { margin-bottom: 9px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
+    .nondh-head h4 { font-size: 15.5px; font-weight: 800; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
+    .badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .badge-std { background: var(--primary-soft); color: var(--primary); }
+    .badge-sub { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-sem { background: var(--accent-soft); color: #b45309; }
+    .badge-sky { background: var(--sky-soft); color: var(--sky); }
+    .nondh-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 11px; }
+    .nondh-table th, .nondh-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; text-align: left; }
+    .nondh-table tr:last-child th, .nondh-table tr:last-child td { border-bottom: none; }
+    .nondh-table th { width: 34%; color: var(--primary); font-weight: 700; }
+    .nondh-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .form-card, .quiz-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); margin-bottom: 15px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-group { margin-bottom: 11px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .form-control { width: 100%; padding: 10px 12px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 14px; outline: none; }
+    textarea.form-control { min-height: 70px; resize: vertical; }
+    .tt-grid-wrap { overflow-x: auto; margin-top: 10px; }
+    .tt-table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 12.5px; }
+    .tt-table th, .tt-table td { border: 1px solid var(--border); padding: 7px 6px; text-align: center; }
+    .tt-table th { background: var(--primary-soft); color: var(--primary); }
+    .tt-cell { cursor: pointer; }
+    .tt-cell strong { display: block; font-size: 12px; }
+    .tt-cell small { display: block; font-size: 11px; color: var(--primary); }
+    .view-section { display: none; animation: fadeIn 0.2s ease; }
+    .view-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .quiz-q { font-size: 16.5px; font-weight: 800; margin-bottom: 12px; }
+    .quiz-options { display: grid; gap: 9px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .quiz-exp { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; display: none; }
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-btn { padding: 11px 9px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .match-btn.selected { border-color: var(--indigo); background: var(--indigo-soft); color: var(--indigo); }
+    .match-btn.matched { border-color: #16a34a; background: #dcfce7; color: #14532d; pointer-events: none; }
+    .tester-box { background: var(--surface); border: 2px dashed var(--primary-light); border-radius: var(--radius); padding: 15px; margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .viewer-modal { position: fixed; inset: 0; background: var(--bg); z-index: 2000; display: none; flex-direction: column; }
+    .viewer-modal.open { display: flex; }
+    .viewer-bar { height: 54px; background: #1d4ed8; color: #fff; display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+    .viewer-iframe { width: 100%; height: 100%; border: none; background: #fff; }
+    .toast { position: fixed; bottom: calc(var(--nav-height) + 16px); left: 50%; transform: translateX(-50%) translateY(20px); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 3000; opacity: 0; pointer-events: none; transition: all 0.25s; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: var(--nav-height); background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); z-index: 1000; }
+    .nav-btn { border: none; background: transparent; color: var(--text-muted); font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; font-size: 11px; font-weight: 700; }
+    .nav-btn .nav-ico { font-size: 19px; line-height: 1; padding: 4px 11px; border-radius: 999px; }
+    .nav-btn.active { color: var(--primary); }
+    .nav-btn.active .nav-ico { background: var(--primary-soft); }
+    .site-footer { text-align: center; padding: 18px 10px 8px; font-size: 12.5px; color: var(--text-muted); }
+    .empty-state { text-align: center; padding: 24px 14px; background: var(--surface); border-radius: var(--radius); border: 1px dashed var(--border); color: var(--text-muted); font-size: 13.5px; }
+    @media (max-width: 520px) { .tile-grid { grid-template-columns: repeat(2, 1fr); } .form-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand" onclick="switchView('home')">
+      <div class="brand-logo">S</div>
+      <div class="brand-text">
+        <h1>SmartShala.in</h1>
+        <span>બાલવાટિકા થી ધોરણ ૧૨ • ક્વિઝ, જોડકાં અને નોંધપોથી</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="themeToggle" title="ડાર્ક / લાઇટ મોડ">🌙</button>
+      <button class="icon-btn" id="menuToggle" title="મેનુ ખોલો">☰</button>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <div><strong style="font-size: 18px; display: block;">SmartShala.in</strong><small>બાલવાટિકા થી ધોરણ ૧૨</small></div>
+      <button class="drawer-close" onclick="closeDrawer()">×</button>
+    </div>
+    <ul class="drawer-menu">
+      <li><button class="drawer-link" onclick="drawerGo('home')">🏠 હોમ (Home)</button></li>
+      <li><button class="drawer-link" onclick="drawerOpenQuiz('all')">❓ ઓનલાઇન ક્વિઝ (બધા ધોરણ)</button></li>
+      <li><button class="drawer-link" onclick="drawerOpenGames('balvatika')">🎮 જોડકાં ગેમ અને કાર્ડ ગેમ</button></li>
+      <li><button class="drawer-link" onclick="drawerOpenNondh('all', 'ready')">📓 દૈનિક નોંધપોથી (બાલવાટિકા–૧૨)</button></li>
+      <li><button class="drawer-link" onclick="drawerOpenNondh('all', 'timetable')">🗓️ ૪૫ તાસ રોજનીશી</button></li>
+      <li><button class="drawer-link" onclick="drawerGo('about')">ℹ️ અમારા વિશે</button></li>
+    </ul>
+    <div class="drawer-footer">Created by <strong>Mahesh Chaudhari</strong></div>
+  </aside>
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="view-home" class="view-section active">
+      <div class="hero">
+        <div class="hero-tag">📚 બાલવાટિકા થી ધોરણ ૧૨ • ઓલ-ઇન-વન પોર્ટલ</div>
+        <h2>દરેક ધોરણની ઓનલાઇન ક્વિઝ, જોડકાં ગેમ અને દૈનિક નોંધપોથી!</h2>
+        <p>બાલવાટિકા, ધોરણ ૧–૨, ૩–૫, ૬–૮, ૯–૧૦ અને ૧૧–૧૨ ના તમામ વિભાગો માટે અલગ-અલગ MCQ ક્વિઝ, જોડકાં રમત, ફ્લિપ-કાર્ડ ગેમ અને ૪૫ તાસની દૈનિક નોંધપોથી.</p>
+        <div class="hero-actions">
+          <button class="btn btn-amber" onclick="openQuizForGroup('all')">❓ લાઇવ ક્વિઝ રમો</button>
+          <button class="btn btn-glass" onclick="openGamesForGroup('std6_8')">🎮 જોડકાં ગેમ</button>
+          <button class="btn btn-glass" onclick="openNondhSection('all', 'ready')">📓 દૈનિક નોંધપોથી</button>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:4px;">
+        <h3>🎯 વિભાગ પસંદ કરો (ક્વિઝ + જોડકાં + નોંધપોથી)</h3>
+        <span class="section-count">૬ વિભાગ</span>
+      </div>
+      <div class="tile-grid">
+        <div class="level-tile" onclick="openQuizForGroup('balvatika')">
+          <div class="tile-ico" style="background:#ffe4e6;color:#be123c;">🧸</div>
+          <strong>બાલવાટિકા</strong><small>ક્વિઝ અને જોડકાં</small>
+        </div>
+        <div class="level-tile" onclick="openQuizForGroup('std1_2')">
+          <div class="tile-ico" style="background:#fef9c3;color:#a16207;">📚</div>
+          <strong>ધોરણ ૧–૨</strong><small>પ્રજ્ઞા ક્વિઝ અને જોડકાં</small>
+        </div>
+        <div class="level-tile" onclick="openQuizForGroup('std3_5')">
+          <div class="tile-ico" style="background:#dbeafe;color:#1d4ed8;">📖</div>
+          <strong>ધોરણ ૩–૫</strong><small>પ્રાથમિક ક્વિઝ-જોડકાં</small>
+        </div>
+        <div class="level-tile" onclick="openQuizForGroup('std6_8')">
+          <div class="tile-ico" style="background:#e0e7ff;color:#4338ca;">🎓</div>
+          <strong>ધોરણ ૬–૮</strong><small>નવો અભ્યાસક્રમ</small>
+        </div>
+        <div class="level-tile" onclick="openQuizForGroup('std9_10')">
+          <div class="tile-ico" style="background:#ffedd5;color:#c2410c;">🏫</div>
+          <strong>ધોરણ ૯–૧૦</strong><small>માધ્યમિક ક્વિઝ-જોડકાં</small>
+        </div>
+        <div class="level-tile" onclick="openQuizForGroup('std11_12')">
+          <div class="tile-ico" style="background:#f3e8ff;color:#7e22ce;">🏛️</div>
+          <strong>ધોરણ ૧૧–૧૨</strong><small>સામાન્ય / વિજ્ઞાન</small>
+        </div>
+      </div>
+
+      <div class="tester-box">
+        <div>
+          <h4>📂 તમારી તૈયાર HTML ક્વિઝ / વાર્તા ફાઇલ અહીં ચલાવો</h4>
+          <p>તમારા ફોનમાં સેવ કરેલી કોઈ પણ <code>.html</code> ફાઇલ પસંદ કરો — તે અહીં ફુલ-સ્ક્રીનમાં ખુલશે.</p>
+        </div>
+        <div>
+          <input type="file" id="localHtmlInput" accept=".html,.htm" style="display:none" onchange="openLocalHtmlFile(event)" />
+          <button class="btn btn-primary" onclick="document.getElementById('localHtmlInput').click()">+ HTML ફાઇલ ખોલો</button>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <strong>SmartShala.in</strong> • બાલવાટિકા થી ધોરણ ૧૨<br/>Created by Mahesh Chaudhari
+      </footer>
+    </section>
+
+    <!-- QUIZ SECTION (ALL LEVELS FILTERABLE) -->
+    <section id="view-quiz" class="view-section">
+      <div class="section-head" style="margin-top:4px;">
+        <h3>❓ ઓનલાઇન MCQ ક્વિઝ (બાલવાટિકા થી ધોરણ ૧૨)</h3>
+        <span class="section-count" id="quizScoreBadge">સ્કોર: 0</span>
+      </div>
+      <div class="chips" id="quizGroupChips">
+        <button class="chip active" data-qgrp="all" onclick="setQuizGroup('all')">બધા ધોરણ (૩૦ પ્રશ્ન)</button>
+        <button class="chip" data-qgrp="balvatika" onclick="setQuizGroup('balvatika')">🧸 બાલવાટિકા</button>
+        <button class="chip" data-qgrp="std1_2" onclick="setQuizGroup('std1_2')">📚 ધો. ૧–૨</button>
+        <button class="chip" data-qgrp="std3_5" onclick="setQuizGroup('std3_5')">📖 ધો. ૩–૫</button>
+        <button class="chip" data-qgrp="std6_8" onclick="setQuizGroup('std6_8')">🎓 ધો. ૬–૮</button>
+        <button class="chip" data-qgrp="std9_10" onclick="setQuizGroup('std9_10')">🏫 ધો. ૯–૧૦</button>
+        <button class="chip" data-qgrp="std11_12" onclick="setQuizGroup('std11_12')">🏛️ ધો. ૧૧–૧૨</button>
+      </div>
+      <div class="quiz-card" id="quizBox"></div>
+    </section>
+
+    <!-- GAMES SECTION (MATCH GAME + FLIP CARDS FOR EVERY LEVEL) -->
+    <section id="view-games" class="view-section">
+      <div class="section-head" style="margin-top:4px;">
+        <h3>🎮 જોડકાં જોડો ગેમ (બાલવાટિકા થી ધોરણ ૧૨)</h3>
+        <span class="section-count" id="matchScore">0 / 5</span>
+      </div>
+      <div class="chips" id="gameGroupChips">
+        <button class="chip active" data-ggrp="balvatika" onclick="setGameGroup('balvatika')">🧸 બાલવાટિકા</button>
+        <button class="chip" data-ggrp="std1_2" onclick="setGameGroup('std1_2')">📚 ધો. ૧–૨</button>
+        <button class="chip" data-ggrp="std3_5" onclick="setGameGroup('std3_5')">📖 ધો. ૩–૫</button>
+        <button class="chip" data-ggrp="std6_8" onclick="setGameGroup('std6_8')">🎓 ધો. ૬–૮</button>
+        <button class="chip" data-ggrp="std9_10" onclick="setGameGroup('std9_10')">🏫 ધો. ૯–૧૦</button>
+        <button class="chip" data-ggrp="std11_12" onclick="setGameGroup('std11_12')">🏛️ ધો. ૧૧–૧૨</button>
+      </div>
+      <div class="quiz-card">
+        <p style="font-size:13px;color:var(--text-muted);">ડાબી બાજુથી એક વિકલ્પ પસંદ કરો અને પછી જમણી બાજુ તેની સાચી જોડી પસંદ કરો.</p>
+        <div class="match-grid">
+          <div class="match-col" id="matchLeft"></div>
+          <div class="match-col" id="matchRight"></div>
+        </div>
+        <div id="matchWinMsg" style="display:none;margin-top:12px;padding:10px;background:var(--primary-soft);color:var(--primary);border-radius:10px;text-align:center;font-weight:800;">🎉 શાબાશ! બધા જોડકાં સાચા જોડ્યા!</div>
+        <div style="margin-top:12px;text-align:center;"><button class="btn btn-soft btn-sm" onclick="initMatchGame()">🔄 ફરીથી રમો</button></div>
+      </div>
+
+      <div class="section-head">
+        <h3>🃏 ઇન્ટરેક્ટિવ ફ્લિપ-કાર્ડ ગેમ</h3>
+        <span class="section-count" id="cardIndexBadge">કાર્ડ 1 / 6</span>
+      </div>
+      <div class="quiz-card" style="text-align:center;">
+        <div onclick="flipFlashCard()" style="background:var(--primary-soft);border:2px solid var(--primary);border-radius:16px;padding:24px 14px;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;margin-bottom:12px;">
+          <span class="badge badge-std" id="fcStd" style="margin-bottom:8px;"></span>
+          <div id="fcText" style="font-size:16.5px;font-weight:800;"></div>
+          <small id="fcHint" style="margin-top:8px;color:var(--primary);font-weight:700;"></small>
+        </div>
+        <div style="display:flex;justify-content:center;gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="prevFlashCard()">← પાછળ</button>
+          <button class="btn btn-soft btn-sm" onclick="flipFlashCard()">🔄 પલટાવો</button>
+          <button class="btn btn-primary btn-sm" onclick="nextFlashCard()">આગળ →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAINIK NONDH SECTION -->
+    <section id="view-nondh" class="view-section">
+      <div class="section-head" style="margin-top:4px;">
+        <h3>📓 દૈનિક નોંધપોથી (બાલવાટિકા થી ધોરણ ૧૨)</h3>
+        <span class="section-count" id="nondhCountBadge">0 નોંધ</span>
+      </div>
+      <div class="subtabs">
+        <button class="subtab-btn active" id="tabReadyBtn" onclick="switchNondhMode('ready')">📋 તૈયાર નોંધપોથી</button>
+        <button class="subtab-btn" id="tabTimetableBtn" onclick="switchNondhMode('timetable')">🗓️ ૪૫ તાસ રોજનીશી</button>
+        <button class="subtab-btn" id="tabCustomBtn" onclick="switchNondhMode('custom')">✍️ મારી નોંધ (<span id="myNondhCount">0</span>)</button>
+      </div>
+
+      <div id="mode-ready">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="nondhSearch" placeholder="વિષય, ધોરણ કે એકમ શોધો..." oninput="renderReadyNondh()" />
+        </div>
+        <div class="chips" id="groupChips">
+          <button class="chip active" data-grp="all" onclick="setGroupFilter('all')">બધા વિભાગ</button>
+          <button class="chip" data-grp="balvatika" onclick="setGroupFilter('balvatika')">🧸 બાલવાટિકા</button>
+          <button class="chip" data-grp="std1_2" onclick="setGroupFilter('std1_2')">📚 ધો. ૧–૨</button>
+          <button class="chip" data-grp="std3_5" onclick="setGroupFilter('std3_5')">📖 ધો. ૩–૫</button>
+          <button class="chip" data-grp="std6_8" onclick="setGroupFilter('std6_8')">🎓 ધો. ૬–૮</button>
+          <button class="chip" data-grp="std9_10" onclick="setGroupFilter('std9_10')">🏫 ધો. ૯–૧૦</button>
+          <button class="chip" data-grp="std11_12" onclick="setGroupFilter('std11_12')">🏛️ ધો. ૧૧–૧૨</button>
+        </div>
+        <div class="chips" id="subjectChips"></div>
+        <div id="readyNondhContainer"></div>
+      </div>
+
+      <div id="mode-timetable" style="display:none;">
+        <div class="form-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <h4 style="color:var(--primary);">🗓️ ૪૫ તાસ સાપ્તાહિક રોજનીશી</h4>
+            <button class="btn btn-primary btn-sm" onclick="print45Timetable()">🖨️ પ્રિન્ટ/PDF</button>
+          </div>
+          <div class="tt-grid-wrap"><table class="tt-table" id="ttTable"></table></div>
+        </div>
+        <div class="form-card" id="ttSlotEditor" style="display:none;border:2px solid var(--primary);">
+          <h4 id="ttSlotTitle" style="color:var(--primary);margin-bottom:10px;">તાસ વિગત</h4>
+          <input type="hidden" id="ttSlotKey" />
+          <div class="form-row">
+            <div class="form-group"><label>ધોરણ</label><input type="text" id="ttSlotStd" class="form-control" placeholder="દા.ત. ધોરણ ૭" /></div>
+            <div class="form-group"><label>વિષય</label><input type="text" id="ttSlotSub" class="form-control" placeholder="દા.ત. સામાજિક વિજ્ઞાન" /></div>
+          </div>
+          <div class="form-group"><label>એકમ / મુદ્દો</label><input type="text" id="ttSlotTopic" class="form-control" placeholder="એકમનું નામ" /></div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-primary btn-sm" onclick="saveTtSlot()">💾 સેવ</button>
+            <button class="btn btn-danger-soft btn-sm" onclick="clearTtSlot()">🗑️ ખાલી</button>
+            <button class="btn btn-outline btn-sm" onclick="document.getElementById('ttSlotEditor').style.display='none'">બંધ</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mode-custom" style="display:none;">
+        <div class="form-card">
+          <h4 style="color:var(--primary);margin-bottom:10px;">✍️ નવી દૈનિક નોંધ લખો</h4>
+          <div class="form-row">
+            <div class="form-group"><label>તારીખ</label><input type="date" id="cDate" class="form-control" /></div>
+            <div class="form-group"><label>ધોરણ</label><input type="text" id="cStd" class="form-control" placeholder="દા.ત. ધોરણ ૮" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>વિષય</label><input type="text" id="cSubject" class="form-control" placeholder="વિષય" /></div>
+            <div class="form-group"><label>એકમ</label><input type="text" id="cUnit" class="form-control" placeholder="પાઠનું નામ" /></div>
+          </div>
+          <div class="form-group"><label>શૈક્ષણિક કાર્ય</label><textarea id="cWork" class="form-control" placeholder="વર્ગખંડ કાર્ય..."></textarea></div>
+          <button class="btn btn-primary btn-sm" onclick="saveCustomNote()">💾 નોંધ સેવ કરો</button>
+        </div>
+        <div id="customNotesContainer"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="view-about" class="view-section">
+      <div class="quiz-card">
+        <h3 style="color:var(--primary);margin-bottom:8px;">ℹ️ SmartShala.in વિશે</h3>
+        <p style="font-size:14px;"><strong>SmartShala.in</strong> — બાલવાટિકા થી ધોરણ ૧૨ સુધીની ઓનલાઇન ક્વિઝ, જોડકાં ગેમ, ફ્લિપ-કાર્ડ અને દૈનિક નોંધપોથીનું ડિજિટલ પોર્ટલ.</p>
+        <p style="margin-top:10px;font-size:14px;"><strong>👨‍🏫 નિર્માતા:</strong> Mahesh Chaudhari (મહેશ ચૌધરી)</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="viewer-modal" id="viewerModal">
+    <div class="viewer-bar">
+      <button class="icon-btn" onclick="closeViewer()">←</button>
+      <div id="viewerTitle" style="font-weight:700;">HTML ફાઇલ</div>
+    </div>
+    <div style="flex:1;"><iframe class="viewer-iframe" id="viewerFrame"></iframe></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="home" onclick="switchView('home')"><span class="nav-ico">🏠</span><span>હોમ</span></button>
+    <button class="nav-btn" data-view="quiz" onclick="switchView('quiz')"><span class="nav-ico">❓</span><span>ક્વિઝ</span></button>
+    <button class="nav-btn" data-view="games" onclick="switchView('games')"><span class="nav-ico">🎮</span><span>જોડકાં</span></button>
+    <button class="nav-btn" data-view="nondh" onclick="openNondhSection('all', 'ready')"><span class="nav-ico">📓</span><span>નોંધપોથી</span></button>
+    <button class="nav-btn" data-view="about" onclick="switchView('about')"><span class="nav-ico">ℹ️</span><span>માહિતી</span></button>
+  </nav>
+
+  <script>
+    const CURRICULUM_GROUPS = [{"group": "balvatika", "groupLabel": "બાલવાટિકા (Pre-Primary)", "standards": ["બાલવાટિકા"], "subjects": ["ભાષાકીય વિકાસ (વાર્તા અને બાળગીત)", "બૌદ્ધિક અને જ્ઞાનાત્મક વિકાસ", "શારીરિક અને ગામક વિકાસ (રમત-ગમત)", "સર્જનાત્મક અને કલા વિકાસ (ચિત્રકામ/માટીકામ)", "સામાજિક અને ભાવાત્મક વિકાસ (સારી ટેવો)"]}, {"group": "std1_2", "groupLabel": "ધોરણ ૧ અને ૨ (પ્રજ્ઞા અભિગમ)", "standards": ["ધોરણ ૧", "ધોરણ ૨"], "subjects": ["ગુજરાતી (કલરવ / કલ્લોલ)", "ગણિત ગમ્મત", "અંગ્રેજી (મૌખિક)", "કલા અને શારીરિક શિક્ષણ"]}, {"group": "std3_5", "groupLabel": "ધોરણ ૩ થી ૫ (પ્રાથમિક)", "standards": ["ધોરણ ૩", "ધોરણ ૪", "ધોરણ ૫"], "subjects": ["ગુજરાતી (કલશોર / કુહૂ / કેકારવ)", "ગણિત ગમ્મત", "પર્યાવરણ (આસપાસ)", "અંગ્રેજી", "હિન્દી (ધો. ૪–૫)"]}, {"group": "std6_8", "groupLabel": "ધોરણ ૬ થી ૮ (ઉચ્ચ પ્રાથમિક)", "standards": ["ધોરણ ૬", "ધોરણ ૭", "ધોરણ ૮"], "subjects": ["સામાજિક વિજ્ઞાન", "વિજ્ઞાન", "ગણિત", "ગુજરાતી", "હિન્દી", "અંગ્રેજી", "સંસ્કૃત"]}, {"group": "std9_10", "groupLabel": "ધોરણ ૯ અને ૧૦ (માધ્યમિક)", "standards": ["ધોરણ ૯", "ધોરણ ૧૦"], "subjects": ["સામાજિક વિજ્ઞાન", "વિજ્ઞાન", "ગણિત", "ગુજરાતી", "અંગ્રેજી", "હિન્દી / સંસ્કૃત"]}, {"group": "std11_12", "groupLabel": "ધોરણ ૧૧ અને ૧૨ (ઉચ્ચતર માધ્યમિક)", "standards": ["ધોરણ ૧૧ (સામાન્ય પ્રવાહ)", "ધોરણ ૧૨ (સામાન્ય પ્રવાહ)", "ધોરણ ૧૧ (વિજ્ઞાન પ્રવાહ)", "ધોરણ ૧૨ (વિજ્ઞાન પ્રવાહ)"], "subjects": ["ગુજરાતી", "અંગ્રેજી", "અર્થશાસ્ત્ર (Economics)", "વાણિજ્ય વ્યવસ્થા (B.A.)", "નામાનાં મૂળતત્ત્વો (Account)", "આંકડાશાસ્ત્ર (Statistics)", "ભૌતિકવિજ્ઞાન (Physics)", "રસાયણવિજ્ઞાન (Chemistry)", "જીવવિજ્ઞાન (Biology)", "ગણિત (Maths)"]}];
+    const READY_NONDH = [{"id": "bv-1", "group": "balvatika", "std": "બાલવાટિકા", "subject": "ભાષાકીય વિકાસ (વાર્તા અને બાળગીત)", "sem": "સત્ર ૧–૨", "unit": "એકમ ૧: અભિનય ગીત અને ચિત્રવાર્તા ('તરસ્યો કાગડો')", "outcome": "બાળક અભિનય સાથે બાળગીત ગાય છે અને ચિત્રવાર્તા પોતાના શબ્દોમાં કહે છે.", "work": "વર્તુળમાં બેસાડી હાવભાવ સાથે બાળગીત અને ફ્લેશકાર્ડ દ્વારા વાર્તા કહી.", "tlm": "વાર્તા ચિત્રકાર્ડ, કઠપૂતળી", "hw": "ઘરે વાર્તા સંભળાવવી."}, {"id": "bv-2", "group": "balvatika", "std": "બાલવાટિકા", "subject": "બૌદ્ધિક અને જ્ઞાનાત્મક વિકાસ", "sem": "સત્ર ૧–૨", "unit": "એકમ ૨: રંગ, આકાર અને ૧ થી ૧૦ ની ગણતરી", "outcome": "બાળક મૂળભૂત રંગો, આકારો ઓળખે છે અને ૧ થી ૧૦ ની ગણતરી કરે છે.", "work": "રંગીન મણકા અને બ્લોક્સ દ્વારા રંગ-આકાર વર્ગીકરણ અને ગણતરી કરાવી.", "tlm": "રંગીન બ્લોક્સ, મણકા, ફ્લેશકાર્ડ", "hw": "ગોળ અને ચોરસ વસ્તુઓ ઓળખવી."}, {"id": "bv-3", "group": "balvatika", "std": "બાલવાટિકા", "subject": "સામાજિક અને ભાવાત્મક વિકાસ (સારી ટેવો)", "sem": "સત્ર ૧–૨", "unit": "એકમ ૩: સ્વચ્છતા, શિષ્ટાચાર અને મિત્રતા", "outcome": "બાળક વડીલોને વંદન કરે છે અને વ્યક્તિગત સ્વચ્છતાની ટેવો પાળે છે.", "work": "સારી ટેવોના ચિત્રો બતાવી હાથ ધોવાના ૬ તબક્કા શીખવ્યા.", "tlm": "સારી ટેવો ચાર્ટ, સાબુ-રૂમાલ", "hw": "જમતાં પહેલાં સાબુથી હાથ ધોવા."}, {"id": "s12-1", "group": "std1_2", "std": "ધોરણ ૧", "subject": "ગુજરાતી (કલરવ / કલ્લોલ)", "sem": "પ્રથમ સત્ર", "unit": "એકમ ૧: શાળા તત્પરતા અને મૂળાક્ષર ઓળખ (ગ, મ, ન, જ)", "outcome": "વિદ્યાર્થી ગ, મ, ન, જ મૂળાક્ષરો તથા કાનાવાળા શબ્દો વાંચે-લખે છે.", "work": "પ્રજ્ઞા કાર્ડ્સ અને સ્લેટમાં મૂળાક્ષર લેખન કરાવ્યું.", "tlm": "પ્રજ્ઞા કાર્ડ્સ, ફ્લેશકાર્ડ", "hw": "ગ, મ, ન, જ થી ૨-૨ શબ્દો લખવા."}, {"id": "s12-2", "group": "std1_2", "std": "ધોરણ ૧", "subject": "ગણિત ગમ્મત", "sem": "પ્રથમ સત્ર", "unit": "એકમ ૨: ૧ થી ૯ સુધીની સંખ્યાજ્ઞાન અને ગણતરી", "outcome": "વિદ્યાર્થી ૧ થી ૯ સુધીની સંખ્યા ગણે છે અને અંકમાં લખે છે.", "work": "મણકાઘોડી અને સળીઓ દ્વારા ગણતરી પ્રવૃત્તિ કરાવી.", "tlm": "મણકાઘોડી, અંકકાર્ડ", "hw": "૧ થી ૯ અંક બે વાર લખવા."}, {"id": "s12-3", "group": "std1_2", "std": "ધોરણ ૨", "subject": "ગણિત ગમ્મત", "sem": "દ્વિતીય સત્ર", "unit": "એકમ ૮: દસ-દસના જૂથ અને બે અંકના સરવાળા-બાદબાકી", "outcome": "વિદ્યાર્થી ૧૦ ના જૂથ બનાવી સ્થાનકિંમત અને સરવાળા-બાદબાકી કરે છે.", "work": "દશક-એકમ સળીના ભારા દ્વારા દાખલા ઉકેલાવ્યા.", "tlm": "સળીના ભારા, સ્થાનકિંમત ચાર્ટ", "hw": "૫ સરવાળા અને ૫ બાદબાકી ગણવા."}, {"id": "s35-1", "group": "std3_5", "std": "ધોરણ ૩", "subject": "પર્યાવરણ (આસપાસ)", "sem": "પ્રથમ સત્ર", "unit": "પાઠ ૧: પૂનમે શું જોયું? — પ્રાણીઓ અને પક્ષીઓ", "outcome": "વિદ્યાર્થી પ્રાણીઓ અને પક્ષીઓના રહેઠાણ અને હલનચલન વર્ણવે છે.", "work": "પ્રાણીઓનું વર્ગીકરણ અને અવાજ ઓળખવાની રમત રમાડી.", "tlm": "પ્રાણી-પક્ષી ચિત્રકાર્ડ", "hw": "ઊડી શકે તેવા ૫ પ્રાણીના નામ લખવા."}, {"id": "s35-2", "group": "std3_5", "std": "ધોરણ ૪", "subject": "ગણિત ગમ્મત", "sem": "પ્રથમ સત્ર", "unit": "પ્રકરણ ૩: ભોપાલનો પ્રવાસ — સમય અને અંતર", "outcome": "વિદ્યાર્થી પ્રવાસના સંદર્ભમાં સમય, અંતર અને નાણાંની ગણતરી કરે છે.", "work": "ઘડિયાળના સમય અને ગુણાકાર-ભાગાકારના કોયડા ઉકેલાવ્યા.", "tlm": "નમૂનાની ઘડિયાળ, ચલણી નોટ ચાર્ટ", "hw": "શાળા પ્રવાસનું સમયપત્રક બનાવવું."}, {"id": "s35-3", "group": "std3_5", "std": "ધોરણ ૫", "subject": "ગુજરાતી (કલશોર / કુહૂ / કેકારવ)", "sem": "દ્વિતીય સત્ર", "unit": "પાઠ ૮: ચરણોમાં — કાવ્યગાન અને વ્યાકરણ", "outcome": "વિદ્યાર્થી પ્રકૃતિગીતનું ગાન કરે છે અને સમાનાર્થી-વિરુદ્ધાર્થી ઓળખે છે.", "work": "કાવ્યનું સમૂહગાન અને ભાવાર્થ સમજૂતી આપી.", "tlm": "કાવ્ય ચાર્ટ", "hw": "સવારના વાતાવરણ વિશે ૫ વાક્યો લખવા."}, {"id": "s68-ss-6-1", "group": "std6_8", "std": "ધોરણ ૬", "subject": "સામાજિક વિજ્ઞાન", "sem": "પ્રથમ સત્ર", "unit": "પ્રકરણ ૧: પૃથ્વી પર સ્થાન નિર્ધારણ (નવું પાઠ્યપુસ્તક)", "outcome": "નકશાના અંગો, અક્ષાંશ-રેખાંશ અને ભારતીય પ્રમાણ સમય (IST) સમજે છે.", "work": "પૃથ્વીના ગોળા પર અક્ષાંશ-રેખાંશ અને સમય ગણતરી સમજાવી.", "tlm": "પૃથ્વીનો ગોળો, નકશો", "hw": "રૂઢ સંજ્ઞાઓ દોરી નામ લખવા."}, {"id": "s68-ss-6-2", "group": "std6_8", "std": "ધોરણ ૬", "subject": "સામાજિક વિજ્ઞાન", "sem": "પ્રથમ સત્ર", "unit": "પ્રકરણ ૬: ભારતીય સભ્યતાનો પ્રારંભ (લોથલ, ધોળાવીરા)", "outcome": "હડપ્પીય નગર આયોજન અને ધોળાવીરાનું જળવ્યવસ્થાપન વર્ણવે છે.", "work": "લોથલનો ધક્કો અને ધોળાવીરાની નગરરચના ચિત્રો દ્વારા સમજાવી.", "tlm": "હડપ્પીય નકશો, ચિત્રો", "hw": "ધોળાવીરાની ૫ વિશેષતાઓ લખવી."}, {"id": "s68-ss-7-1", "group": "std6_8", "std": "ધોરણ ૭", "subject": "સામાજિક વિજ્ઞાન", "sem": "પ્રથમ સત્ર", "unit": "પ્રકરણ ૩: મુઘલ સામ્રાજ્ય અને અકબરની શાસનવ્યવસ્થા", "outcome": "મુઘલ શાસકો, અકબરની ધાર્મિક નીતિ અને મનસબદારી પ્રથા વર્ણવે છે.", "work": "પાણીપતનું યુદ્ધ, નવરત્નો અને સ્થાપત્ય કલા સમજાવી.", "tlm": "મુઘલ નકશો, ક્વિઝ", "hw": "મુઘલ શાસકોનો કાળક્રમ લખવો."}, {"id": "s68-ss-8-1", "group": "std6_8", "std": "ધોરણ ૮", "subject": "સામાજિક વિજ્ઞાન", "sem": "પ્રથમ સત્ર", "unit": "પ્રકરણ ૧૫: ભારતીય બંધારણ — આમુખ અને મૂળભૂત હકો", "outcome": "બંધારણ સભા, ડૉ. આંબેડકરનું યોગદાન અને ૬ મૂળભૂત હકો સ્પષ્ટ કરે છે.", "work": "આમુખ અને મૂળભૂત હકોની કોમિક તથા ક્વિઝ દ્વારા સમજ આપી.", "tlm": "આમુખ ચાર્ટ, HTML ક્વિઝ", "hw": "૬ મૂળભૂત હકો નોટબુકમાં લખવા."}, {"id": "s68-sci-7", "group": "std6_8", "std": "ધોરણ ૭", "subject": "વિજ્ઞાન", "sem": "પ્રથમ સત્ર", "unit": "પ્રકરણ ૪: ઉષ્મા (ઉષ્માવહન, ઉષ્માનયન, ઉષ્માવિકિરણ)", "outcome": "થર્મોમીટરનો ઉપયોગ અને ઉષ્મા પ્રસરણની ત્રણ રીતો સમજે છે.", "work": "ધાતુની પટ્ટી પર મીણ ચોંટાડી ઉષ્માવહન પ્રયોગ બતાવ્યો.", "tlm": "થર્મોમીટર, મીણબત્તી", "hw": "ઉષ્માવાહક પદાર્થોના ૫ ઉદાહરણ લખવા."}, {"id": "s68-math-8", "group": "std6_8", "std": "ધોરણ ૮", "subject": "ગણિત", "sem": "પ્રથમ સત્ર", "unit": "પ્રકરણ ૨: એક ચલ સુરેખ સમીકરણ", "outcome": "વ્યવહારુ કોયડા પરથી એક ચલ સુરેખ સમીકરણ ઉકેલે છે.", "work": "સમીકરણ સંતુલન દ્વારા ચલની કિંમત શોધવાનો મહાવરો કરાવ્યો.", "tlm": "સમીકરણ ફ્લેશકાર્ડ્સ", "hw": "સ્વાધ્યાય ૨.૨ ના ૫ દાખલા ગણવા."}, {"id": "s910-ss-10", "group": "std9_10", "std": "ધોરણ ૧૦", "subject": "સામાજિક વિજ્ઞાન", "sem": "પ્રથમ સત્ર", "unit": "પ્રકરણ ૧: ભારતનો વારસો (પ્રાકૃતિક અને સાંસ્કૃતિક)", "outcome": "ભારતના પ્રાકૃતિક-સાંસ્કૃતિક વારસા અને ગુજરાતના સ્થળો સમજે છે.", "work": "પ્રાચીન પ્રજાઓ અને ગુજરાતના મેળા-સ્થાપત્યોની નકશા સહિત સમજ આપી.", "tlm": "ભારત-ગુજરાત સાંસ્કૃતિક નકશો", "hw": "પ્રાકૃતિક અને સાંસ્કૃતિક વારસાનો તફાવત લખવો."}, {"id": "s910-sci-10", "group": "std9_10", "std": "ધોરણ ૧૦", "subject": "વિજ્ઞાન", "sem": "પ્રથમ સત્ર", "unit": "પ્રકરણ ૧: રાસાયણિક પ્રક્રિયાઓ અને સમીકરણો", "outcome": "રાસાયણિક સમીકરણો સંતુલિત કરે છે અને પ્રક્રિયાના પ્રકાર ઓળખે છે.", "work": "સંયોગીકરણ, વિઘટન અને વિસ્થાપન પ્રક્રિયાઓના ઉદાહરણ સમજાવ્યા.", "tlm": "આવર્ત કોષ્ટક, પ્રયોગ સાધનો", "hw": "૫ સમીકરણો સંતુલિત કરવા."}, {"id": "s910-math-10", "group": "std9_10", "std": "ધોરણ ૧૦", "subject": "ગણિત", "sem": "દ્વિતીય સત્ર", "unit": "પ્રકરણ ૧૩: આંકડાશાસ્ત્ર (મધ્યક, મધ્યસ્થ, બહુલક)", "outcome": "વર્ગીકૃત માહિતીનો મધ્યક, મધ્યસ્થ અને બહુલક શોધે છે.", "work": "પ્રત્યક્ષ અને પદ-વિચલનની રીતથી દાખલા ગણાવ્યા.", "tlm": "સૂત્ર ચાર્ટ", "hw": "સ્વાધ્યાય ૧૩.૧ ના ૩ દાખલા ગણવા."}, {"id": "s1112-eco-12", "group": "std11_12", "std": "ધોરણ ૧૨ (સામાન્ય પ્રવાહ)", "subject": "અર્થશાસ્ત્ર (Economics)", "sem": "પ્રથમ સત્ર", "unit": "પ્રકરણ ૩: નાણું અને ફુગાવો", "outcome": "સાટાપ્રથાની મર્યાદા, નાણાંના કાર્યો અને ફુગાવાના કારણો સમજે છે.", "work": "માંગપ્રેરિત-ખર્ચપ્રેરિત ફુગાવો અને RBI ની નાણાકીય નીતિ સમજાવી.", "tlm": "આલેખ/ચાર્ટ", "hw": "ફુગાવાના ૪ કારણો લખવા."}, {"id": "s1112-acc-12", "group": "std11_12", "std": "ધોરણ ૧૨ (સામાન્ય પ્રવાહ)", "subject": "નામાનાં મૂળતત્ત્વો (Account)", "sem": "પ્રથમ સત્ર", "unit": "પ્રકરણ ૧: ભાગીદારી વિષય-પ્રવેશ", "outcome": "નફા-નુકસાન ફાળવણી ખાતું અને ભાગીદારોના મૂડી ખાતા તૈયાર કરે છે.", "work": "સ્થિર અને અસ્થિર મૂડી ખાતા પદ્ધતિના દાખલા ગણાવ્યા.", "tlm": "ખાતાવહી ચાર્ટ", "hw": "ઉદાહરણ ૪ ગણી લાવવું."}, {"id": "s1112-phy-12", "group": "std11_12", "std": "ધોરણ ૧૨ (વિજ્ઞાન પ્રવાહ)", "subject": "ભૌતિકવિજ્ઞાન (Physics)", "sem": "પ્રથમ સત્ર", "unit": "પ્રકરણ ૧: વિદ્યુતભારો અને વિદ્યુતક્ષેત્રો", "outcome": "કુલંબનો નિયમ અને ગાઉસના નિયમના ઉપયોગો તારવે છે.", "work": "વિદ્યુતક્ષેત્ર રેખાઓ અને વિદ્યુત ફ્લક્સની તારવણી સમજાવી.", "tlm": "આલેખ, NCERT પુસ્તક", "hw": "ગાઉસનો નિયમ લખી સૂત્ર તારવવું."}, {"id": "s1112-bio-12", "group": "std11_12", "std": "ધોરણ ૧૨ (વિજ્ઞાન પ્રવાહ)", "subject": "જીવવિજ્ઞાન (Biology)", "sem": "દ્વિતીય સત્ર", "unit": "પ્રકરણ ૬: આનુવંશિકતાનો આણ્વીય આધાર (DNA)", "outcome": "DNA ની દ્વિ-કુંતલાકાર રચના અને સ્વયંજનન વર્ણવે છે.", "work": "વોટસન-ક્રિકનું DNA મોડેલ અને જનીન સંકેત સમજાવ્યા.", "tlm": "DNA ચાર્ટ", "hw": "DNA અને RNA નો તફાવત લખવો."}];
+    const QUIZ_BANK = [{"group": "balvatika", "std": "બાલવાટિકા", "subject": "બૌદ્ધિક વિકાસ", "q": "આમાંથી કયો રંગ પાકા ટામેટાનો હોય છે?", "opts": ["લાલ", "વાદળી", "કાળો", "સફેદ"], "ans": 0, "exp": "પાકું ટામેટું લાલ રંગનું હોય છે."}, {"group": "balvatika", "std": "બાલવાટિકા", "subject": "બૌદ્ધિક વિકાસ", "q": "સાયકલનું પૈડું કયા આકારનું હોય છે?", "opts": ["ચોરસ", "ત્રિકોણ", "ગોળ", "લંબચોરસ"], "ans": 2, "exp": "સાયકલનું પૈડું ગોળ (વર્તુળાકાર) હોય છે."}, {"group": "balvatika", "std": "બાલવાટિકા", "subject": "ભાષાકીય વિકાસ", "q": "'તરસ્યો કાગડો' વાર્તામાં કાગડાએ માટલામાં શું નાખ્યું?", "opts": ["પાંદડા", "કાંકરા", "ફૂલ", "લાકડી"], "ans": 1, "exp": "ચતુર કાગડાએ કાંકરા નાખીને પાણી ઉપર લાવ્યું."}, {"group": "balvatika", "std": "બાલવાટિકા", "subject": "સારી ટેવો", "q": "જમતાં પહેલાં આપણે શું કરવું જોઈએ?", "opts": ["દોડવું", "સાબુથી હાથ ધોવા", "ટીવી જોવું", "સૂઈ જવું"], "ans": 1, "exp": "જમતાં પહેલાં હંમેશા સાબુથી હાથ સ્વચ્છ ધોવા જોઈએ."}, {"group": "std1_2", "std": "ધોરણ ૧", "subject": "ગણિત ગમ્મત", "q": "૫ + ૩ બરાબર કેટલા થાય?", "opts": ["૭", "૮", "૯", "૬"], "ans": 1, "exp": "૫ માં ૩ ઉમેરતાં ૮ થાય."}, {"group": "std1_2", "std": "ધોરણ ૨", "subject": "ગણિત ગમ્મત", "q": "૧૦-૧૦ ના બે જૂથ (દશક) અને ૪ છૂટા (એકમ) એટલે કઈ સંખ્યા?", "opts": ["૧૪", "૪૨", "૨૪", "૨૦"], "ans": 2, "exp": "૨ દશક (૨૦) + ૪ એકમ = ૨૪."}, {"group": "std1_2", "std": "ધોરણ ૧", "subject": "ગુજરાતી", "q": "નીચેનામાંથી કયો શબ્દ 'ગ' અક્ષરથી શરૂ થાય છે?", "opts": ["મગર", "ગાય", "નળ", "જગ"], "ans": 1, "exp": "'ગાય' શબ્દ 'ગ' મૂળાક્ષરથી શરૂ થાય છે."}, {"group": "std1_2", "std": "ધોરણ ૨", "subject": "અંગ્રેજી", "q": "સવારે મળીએ ત્યારે અંગ્રેજીમાં શું કહેવાય?", "opts": ["Good Night", "Good Morning", "Goodbye", "Sorry"], "ans": 1, "exp": "સવારે મળીએ ત્યારે 'Good Morning' કહેવાય છે."}, {"group": "std3_5", "std": "ધોરણ ૩", "subject": "પર્યાવરણ", "q": "નીચેનામાંથી કયું પ્રાણી પાણી અને જમીન બંને પર રહી શકે છે?", "opts": ["માછલી", "દેડકો", "કબૂતર", "ગાય"], "ans": 1, "exp": "દેડકો ઉભયજીવી પ્રાણી છે, તે પાણી અને જમીન બંને પર રહી શકે છે."}, {"group": "std3_5", "std": "ધોરણ ૪", "subject": "ગણિત ગમ્મત", "q": "૧ કલાકમાં કેટલી મિનિટ હોય છે?", "opts": ["૩૦ મિનિટ", "૬૦ મિનિટ", "૧૦૦ મિનિટ", "૨૪ મિનિટ"], "ans": 1, "exp": "૧ કલાક = ૬૦ મિનિટ."}, {"group": "std3_5", "std": "ધોરણ ૫", "subject": "ગુજરાતી", "q": "'સૂર્ય' શબ્દનો સમાનાર્થી શબ્દ કયો છે?", "opts": ["ચંદ્ર", "રવિ", "વાદળ", "પવન"], "ans": 1, "exp": "સૂર્યના સમાનાર્થી: રવિ, ભાનુ, આદિત્ય."}, {"group": "std3_5", "std": "ધોરણ ૫", "subject": "પર્યાવરણ", "q": "શિયાળામાં કાચ પર ફૂંક મારતા શું જોવા મળે છે?", "opts": ["ધૂળ", "ઝાંખી વરાળ (ભેજ)", "આગ", "બરફના ટુકડા"], "ans": 1, "exp": "આપણા શ્વાસની ગરમ હવામાં ભેજ હોવાથી ઠંડા કાચ પર વરાળ જામે છે."}, {"group": "std3_5", "std": "ધોરણ ૫", "subject": "અંગ્રેજી", "q": "The cat is ___ the table. (ટેબલની નીચે)", "opts": ["on", "in", "under", "near"], "ans": 2, "exp": "'નીચે' માટે અંગ્રેજીમાં 'under' વપરાય છે."}, {"group": "std6_8", "std": "ધોરણ ૬ (નવું)", "subject": "સામાજિક વિજ્ઞાન", "q": "પૃથ્વી પર પૂર્વ-પશ્ચિમ દોરેલી આડી કાલ્પનિક રેખાઓને શું કહેવાય?", "opts": ["રેખાંશવૃત્તો", "અક્ષાંશવૃત્તો", "ગ્રીનિચ રેખા", "દિનાંતર રેખા"], "ans": 1, "exp": "આડી કાલ્પનિક રેખાઓને અક્ષાંશવૃત્તો કહેવાય છે."}, {"group": "std6_8", "std": "ધોરણ ૬ (નવું)", "subject": "સામાજિક વિજ્ઞાન", "q": "હડપ્પીય સભ્યતાનું કયું સ્થળ ગુજરાતમાં વરસાદી જળસંચય માટે પ્રખ્યાત છે?", "opts": ["મોહેં-જો-દડો", "કાલીબંગાન", "ધોળાવીરા", "હડપ્પા"], "ans": 2, "exp": "કચ્છનું ધોળાવીરા તેની અદભુત જળસંચય વ્યવસ્થા માટે જાણીતું છે."}, {"group": "std6_8", "std": "ધોરણ ૭", "subject": "સામાજિક વિજ્ઞાન", "q": "ભારતમાં મુઘલ સામ્રાજ્યની સ્થાપના કોણે કરી હતી?", "opts": ["અકબર", "બાબર", "હુમાયુ", "શાહજહાં"], "ans": 1, "exp": "ઈ.સ. ૧૫૨૬ માં બાબરે મુઘલ સામ્રાજ્યની સ્થાપના કરી."}, {"group": "std6_8", "std": "ધોરણ ૭", "subject": "વિજ્ઞાન", "q": "સૂર્યની ગરમી પૃથ્વી સુધી કઈ રીત દ્વારા પહોંચે છે?", "opts": ["ઉષ્માવહન", "ઉષ્માનયન", "ઉષ્માવિકિરણ", "ઘનીભવન"], "ans": 2, "exp": "ઉષ્માવિકિરણ માટે માધ્યમની જરૂર પડતી નથી."}, {"group": "std6_8", "std": "ધોરણ ૮", "subject": "સામાજિક વિજ્ઞાન", "q": "ભારતનું બંધારણ કઈ તારીખથી અમલમાં આવ્યું?", "opts": ["૧૫ ઓગસ્ટ ૧૯૪૭", "૨૬ જાન્યુઆરી ૧૯૫૦", "૨૬ નવેમ્બર ૧૯૪૯", "૨ ઓક્ટોબર ૧૯૫૦"], "ans": 1, "exp": "૨૬ જાન્યુઆરી ૧૯૫૦ થી ભારતનું બંધારણ અમલમાં આવ્યું."}, {"group": "std6_8", "std": "ધોરણ ૮", "subject": "ગણિત", "q": "જો 2x + 4 = 10 હોય, તો x ની કિંમત કેટલી થાય?", "opts": ["2", "3", "4", "5"], "ans": 1, "exp": "2x = 10 - 4 = 6, તેથી x = 6 / 2 = 3."}, {"group": "std9_10", "std": "ધોરણ ૯", "subject": "સામાજિક વિજ્ઞાન", "q": "ભારતીય બંધારણમાં કયા પ્રકારનું નાગરિકત્વ છે?", "opts": ["બેવડું નાગરિકત્વ", "એકલ નાગરિકત્વ", "રાજ્ય નાગરિકત્વ", "વિદેશી નાગરિકત્વ"], "ans": 1, "exp": "ભારતમાં સમગ્ર દેશ માટે એકલ નાગરિકત્વની વ્યવસ્થા છે."}, {"group": "std9_10", "std": "ધોરણ ૧૦", "subject": "સામાજિક વિજ્ઞાન", "q": "ભારતમાં કઈ પ્રજાને સૌથી પ્રાચીન નિવાસી ગણવામાં આવે છે?", "opts": ["આર્યો", "નેગ્રીટો (હબસી)", "મોંગોલોઇડ", "અલ્પાઇન"], "ans": 1, "exp": "ઇતિહાસકારો નેગ્રીટો (હબસી) પ્રજાને ભારતના સૌથી પ્રાચીન નિવાસી માને છે."}, {"group": "std9_10", "std": "ધોરણ ૧૦", "subject": "વિજ્ઞાન", "q": "મેગ્નેશિયમની પટ્ટી હવામાં સળગતાં કયો સફેદ પાઉડર બને છે?", "opts": ["મેગ્નેશિયમ ક્લોરાઇડ", "મેગ્નેશિયમ ઓક્સાઇડ (MgO)", "મેગ્નેશિયમ સલ્ફેટ", "કાર્બન"], "ans": 1, "exp": "2Mg + O2 → 2MgO (મેગ્નેશિયમ ઓક્સાઇડ)."}, {"group": "std9_10", "std": "ધોરણ ૧૦", "subject": "ગણિત", "q": "માહિતીમાં સૌથી વધુ વખત આવતા અવલોકનને શું કહેવાય?", "opts": ["મધ્યક", "મધ્યસ્થ", "બહુલક", "વિસ્તાર"], "ans": 2, "exp": "સૌથી વધુ આવૃત્તિ ધરાવતા અવલોકનને બહુલક (Mode) કહેવાય."}, {"group": "std9_10", "std": "ધોરણ ૧૦", "subject": "ગુજરાતી", "q": "'વૈષ્ણવજન તો તેને કહીએ' પદના કવિ કોણ છે?", "opts": ["મીરાંબાઈ", "નરસિંહ મહેતા", "દયારામ", "અખો"], "ans": 1, "exp": "આદિકવિ નરસિંહ મહેતાએ 'વૈષ્ણવજન' પદની રચના કરી છે."}, {"group": "std11_12", "std": "ધોરણ ૧૨ (સામાન્ય)", "subject": "અર્થશાસ્ત્ર", "q": "ભારતમાં નાણાકીય નીતિ (Monetary Policy) કોણ ઘડે છે?", "opts": ["નાણાં મંત્રાલય", "રિઝર્વ બેંક ઓફ ઇન્ડિયા (RBI)", "નીતિ આયોગ", "SEBI"], "ans": 1, "exp": "ભારતની મધ્યસ્થ બેંક RBI નાણાકીય નીતિ ઘડે છે."}, {"group": "std11_12", "std": "ધોરણ ૧૨ (સામાન્ય)", "subject": "આંકડાશાસ્ત્ર", "q": "નીચેનામાંથી કયા સૂચક આંકને 'આદર્શ સૂચક આંક' કહેવામાં આવે છે?", "opts": ["લાસ્પેયરનો", "પાસેનો", "ફિશરનો", "બાઉલીનો"], "ans": 2, "exp": "ફિશરનો સૂચક આંક સમય વિપર્યાસ અને પદ વિપર્યાસ બંને પરીક્ષણનું પાલન કરે છે."}, {"group": "std11_12", "std": "ધોરણ ૧૧ (સામાન્ય)", "subject": "વાણિજ્ય વ્યવસ્થા", "q": "ધંધાનો મુખ્ય આર્થિક હેતુ કયો છે?", "opts": ["માત્ર સેવા", "નફો કમાવવો", "રમતગમત", "દાન કરવું"], "ans": 1, "exp": "નફો એ ધંધાની જીવાદોરી અને મુખ્ય આર્થિક હેતુ છે."}, {"group": "std11_12", "std": "ધોરણ ૧૨ (વિજ્ઞાન)", "subject": "Physics", "q": "વિદ્યુત ફ્લક્સનો SI એકમ કયો છે?", "opts": ["N·m²/C", "N/C", "C/m²", "J/C"], "ans": 0, "exp": "વિદ્યુત ફ્લક્સ Φ = E·A, તેથી એકમ (N/C)·m² = N·m²/C."}, {"group": "std11_12", "std": "ધોરણ ૧૧ (વિજ્ઞાન)", "subject": "Chemistry", "q": "પરમાણુમાં કુલ કેટલા ક્વોન્ટમ આંક હોય છે?", "opts": ["૨", "૩", "૪", "૫"], "ans": 2, "exp": "ચાર ક્વોન્ટમ આંક: n, l, m અને s."}, {"group": "std11_12", "std": "ધોરણ ૧૨ (વિજ્ઞાન)", "subject": "Biology", "q": "DNA નું દ્વિ-કુંતલાકાર મોડેલ કોણે રજૂ કર્યું હતું?", "opts": ["મેન્ડેલ", "ડાર્વિન", "વોટસન અને ક્રિક", "લુઈ પાશ્ચર"], "ans": 2, "exp": "ઈ.સ. ૧૯૫૩ માં જેમ્સ વોટસન અને ફ્રાન્સિસ ક્રિકે DNA મોડેલ રજૂ કર્યું."}];
+    const MATCH_SETS = {"balvatika": [{"id": 1, "left": "ટામેટું", "right": "લાલ રંગ"}, {"id": 2, "left": "આકાશ", "right": "વાદળી રંગ"}, {"id": 3, "left": "સાયકલનું પૈડું", "right": "ગોળ આકાર"}, {"id": 4, "left": "તરસ્યો કાગડો", "right": "કાંકરા નાખ્યા"}, {"id": 5, "left": "જમતાં પહેલાં", "right": "હાથ ધોવા"}], "std1_2": [{"id": 1, "left": "૫ + ૩", "right": "૮"}, {"id": 2, "left": "૨ દશક + ૪ એકમ", "right": "૨૪"}, {"id": 3, "left": "ગ થી શબ્દ", "right": "ગાય"}, {"id": 4, "left": "સવારનું અભિવાદન", "right": "Good Morning"}, {"id": 5, "left": "૧૦ - ૪", "right": "૬"}], "std3_5": [{"id": 1, "left": "ઉભયજીવી પ્રાણી", "right": "દેડકો"}, {"id": 2, "left": "૧ કલાક", "right": "૬૦ મિનિટ"}, {"id": 3, "left": "સૂર્યનો સમાનાર્થી", "right": "રવિ / ભાનુ"}, {"id": 4, "left": "ટેબલની નીચે", "right": "Under"}, {"id": 5, "left": "કાચ પર ફૂંક", "right": "વરાળ (ભેજ)"}], "std6_8": [{"id": 1, "left": "ધોળાવીરા (જળસંચય)", "right": "કચ્છ, ગુજરાત"}, {"id": 2, "left": "આડી કાલ્પનિક રેખા", "right": "અક્ષાંશવૃત્ત"}, {"id": 3, "left": "મુઘલ સ્થાપક", "right": "બાબર (૧૫૨૬)"}, {"id": 4, "left": "સૂર્યની ગરમી", "right": "ઉષ્માવિકિરણ"}, {"id": 5, "left": "બંધારણ અમલ", "right": "૨૬ જાન્યુઆરી ૧૯૫૦"}], "std9_10": [{"id": 1, "left": "વૈષ્ણવજન પદ", "right": "નરસિંહ મહેતા"}, {"id": 2, "left": "સૌથી પ્રાચીન પ્રજા", "right": "નેગ્રીટો (હબસી)"}, {"id": 3, "left": "2Mg + O2", "right": "2MgO"}, {"id": 4, "left": "સૌથી વધુ આવૃત્તિ", "right": "બહુલક (Mode)"}, {"id": 5, "left": "ભારતીય નાગરિકત્વ", "right": "એકલ નાગરિકત્વ"}], "std11_12": [{"id": 1, "left": "નાણાકીય નીતિ", "right": "RBI"}, {"id": 2, "left": "આદર્શ સૂચક આંક", "right": "ફિશરનો સૂચક આંક"}, {"id": 3, "left": "વિદ્યુત ફ્લક્સ એકમ", "right": "N·m²/C"}, {"id": 4, "left": "DNA મોડેલ", "right": "વોટસન અને ક્રિક"}, {"id": 5, "left": "ક્વોન્ટમ આંક", "right": "૪ (n, l, m, s)"}]};
+    const FLASH_CARDS = [{"group": "balvatika", "std": "બાલવાટિકા", "q": "મૂળભૂત ત્રણ પ્રાથમિક રંગો કયા છે?", "a": "લાલ (Red), પીળો (Yellow) અને વાદળી (Blue)."}, {"group": "std1_2", "std": "ધોરણ ૧–૨", "q": "૧૦ એકમ ભેગા થાય ત્યારે શું બને?", "a": "૧ દશક (૧૦) બને."}, {"group": "std3_5", "std": "ધોરણ ૩–૫", "q": "પક્ષીઓને ઊડવામાં કયા અંગો મદદ કરે છે?", "a": "પાંખો અને હલકા પોલા હાડકાં."}, {"group": "std6_8", "std": "ધોરણ ૬–૮", "q": "પંચાયતી રાજના ત્રણ સ્તરો કયા છે?", "a": "ગ્રામ પંચાયત, તાલુકા પંચાયત અને જિલ્લા પંચાયત."}, {"group": "std9_10", "std": "ધોરણ ૯–૧૦", "q": "મેગ્નેશિયમની પટ્ટી હવામાં સળગતા શું બને છે?", "a": "મેગ્નેશિયમ ઓક્સાઇડ (MgO) નો સફેદ પાઉડર."}, {"group": "std11_12", "std": "ધોરણ ૧૧–૧૨", "q": "ભારતમાં નાણાકીય નીતિ કોણ ઘડે છે?", "a": "રિઝર્વ બેંક ઓફ ઇન્ડિયા (RBI)."}];
+
+    let activeGroup = 'all', activeSubject = 'all';
+    let quizGroup = 'all', currentQuizList = [], qIdx = 0, qScore = 0, qDone = false;
+    let gameGroup = 'balvatika', mLeft = null, mCount = 0;
+    let fcIdx = 0, fcFlipped = false;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+    function switchView(id) {
+      document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+      const el = document.getElementById('view-' + id); if (el) el.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === id));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openDrawer() { document.getElementById('drawer').classList.add('open'); document.getElementById('drawerOverlay').classList.add('open'); }
+    function closeDrawer() { document.getElementById('drawer').classList.remove('open'); document.getElementById('drawerOverlay').classList.remove('open'); }
+    document.getElementById('menuToggle').addEventListener('click', openDrawer);
+    function drawerGo(v) { closeDrawer(); switchView(v); }
+    function drawerOpenQuiz(g) { closeDrawer(); openQuizForGroup(g); }
+    function drawerOpenGames(g) { closeDrawer(); openGamesForGroup(g); }
+    function drawerOpenNondh(g, m) { closeDrawer(); openNondhSection(g, m); }
+
+    const themeBtn = document.getElementById('themeToggle');
+    if (localStorage.getItem('am_theme') === 'dark') { document.body.classList.add('dark'); themeBtn.textContent = '☀️'; }
+    themeBtn.addEventListener('click', () => {
+      const d = document.body.classList.toggle('dark');
+      themeBtn.textContent = d ? '☀️' : '🌙';
+      localStorage.setItem('am_theme', d ? 'dark' : 'light');
+    });
+
+    /* ===== QUIZ ENGINE ===== */
+    function openQuizForGroup(g) { switchView('quiz'); setQuizGroup(g); }
+    function setQuizGroup(g) {
+      quizGroup = g;
+      document.querySelectorAll('#quizGroupChips .chip').forEach(c => c.classList.toggle('active', c.dataset.qgrp === g));
+      currentQuizList = g === 'all' ? [...QUIZ_BANK] : QUIZ_BANK.filter(q => q.group === g);
+      qIdx = 0; qScore = 0; renderQuiz();
+    }
+    function renderQuiz() {
+      const box = document.getElementById('quizBox');
+      if (!currentQuizList.length) { box.innerHTML = `<div class="empty-state">આ વિભાગમાં પ્રશ્નો ઉપલબ્ધ નથી.</div>`; return; }
+      if (qIdx >= currentQuizList.length) {
+        const pct = Math.round((qScore / currentQuizList.length) * 100);
+        box.innerHTML = `<div style="text-align:center;padding:12px;">
+          <div style="font-size:40px;">🏆</div>
+          <h3>ક્વિઝ પૂર્ણ થઈ!</h3>
+          <p style="font-weight:700;color:var(--primary);margin:8px 0;">તમારો સ્કોર: ${qScore} / ${currentQuizList.length} (${pct}%)</p>
+          <button class="btn btn-primary btn-sm" onclick="setQuizGroup(quizGroup)">🔄 ફરીથી રમો</button>
+        </div>`;
+        return;
+      }
+      qDone = false;
+      const item = currentQuizList[qIdx];
+      document.getElementById('quizScoreBadge').textContent = `સ્કોર: ${qScore}`;
+      box.innerHTML = `
+        <div class="badges"><span class="badge badge-std">${esc(item.std)}</span><span class="badge badge-sub">${esc(item.subject)}</span><span class="badge badge-sem">પ્રશ્ન ${qIdx + 1}/${currentQuizList.length}</span></div>
+        <div class="quiz-q">${esc(item.q)}</div>
+        <div class="quiz-options">${item.opts.map((o, i) => `<button class="quiz-opt" onclick="ansQuiz(${i}, this)">${esc(o)}</button>`).join('')}</div>
+        <div class="quiz-exp" id="qExp"></div>
+        <div style="margin-top:12px;text-align:right;"><button class="btn btn-primary btn-sm" id="qNext" style="display:none;" onclick="qIdx++;renderQuiz()">આગળનો પ્રશ્ન →</button></div>
+      `;
+    }
+    function ansQuiz(i, btn) {
+      if (qDone) return; qDone = true;
+      const item = currentQuizList[qIdx];
+      const btns = document.querySelectorAll('#quizBox .quiz-opt');
+      btns.forEach(b => b.disabled = true);
+      const exp = document.getElementById('qExp');
+      if (i === item.ans) {
+        qScore++; btn.classList.add('correct');
+        exp.style.background = '#dcfce7'; exp.style.color = '#14532d';
+        exp.textContent = '✅ સાચો જવાબ! ' + item.exp;
+      } else {
+        btn.classList.add('wrong'); btns[item.ans].classList.add('correct');
+        exp.style.background = '#fee2e2'; exp.style.color = '#7f1d1d';
+        exp.textContent = '❌ ખોટો જવાબ. ' + item.exp;
+      }
+      exp.style.display = 'block';
+      document.getElementById('quizScoreBadge').textContent = `સ્કોર: ${qScore}`;
+      document.getElementById('qNext').style.display = 'inline-flex';
+    }
+
+    /* ===== MATCH GAME (ALL 6 LEVELS) ===== */
+    function openGamesForGroup(g) { switchView('games'); setGameGroup(g); }
+    function setGameGroup(g) {
+      gameGroup = g;
+      document.querySelectorAll('#gameGroupChips .chip').forEach(c => c.classList.toggle('active', c.dataset.ggrp === g));
+      initMatchGame();
+    }
+    function initMatchGame() {
+      mLeft = null; mCount = 0;
+      const pairs = MATCH_SETS[gameGroup] || MATCH_SETS.balvatika;
+      document.getElementById('matchScore').textContent = `0 / ${pairs.length}`;
+      document.getElementById('matchWinMsg').style.display = 'none';
+      const right = [...pairs].sort(() => Math.random() - 0.5);
+      document.getElementById('matchLeft').innerHTML = pairs.map(p => `<button class="match-btn" onclick="pickL(${p.id}, this)">${esc(p.left)}</button>`).join('');
+      document.getElementById('matchRight').innerHTML = right.map(p => `<button class="match-btn" onclick="pickR(${p.id}, this)">${esc(p.right)}</button>`).join('');
+    }
+    function pickL(id, b) { document.querySelectorAll('#matchLeft .match-btn').forEach(x => x.classList.remove('selected')); b.classList.add('selected'); mLeft = { id, b }; }
+    function pickR(id, b) {
+      if (!mLeft) return;
+      const pairs = MATCH_SETS[gameGroup] || MATCH_SETS.balvatika;
+      if (mLeft.id === id) {
+        mLeft.b.classList.remove('selected'); mLeft.b.classList.add('matched'); b.classList.add('matched');
+        mCount++; document.getElementById('matchScore').textContent = `${mCount} / ${pairs.length}`; mLeft = null;
+        if (mCount === pairs.length) document.getElementById('matchWinMsg').style.display = 'block';
+      } else { showToast('❌ ખોટી જોડી, ફરી પ્રયાસ કરો'); }
+    }
+
+    /* ===== FLASH CARDS ===== */
+    function renderFlashCard() {
+      const c = FLASH_CARDS[fcIdx];
+      document.getElementById('cardIndexBadge').textContent = `કાર્ડ ${fcIdx + 1} / ${FLASH_CARDS.length}`;
+      document.getElementById('fcStd').textContent = c.std;
+      document.getElementById('fcText').textContent = fcFlipped ? c.a : c.q;
+      document.getElementById('fcHint').textContent = fcFlipped ? '✅ જવાબ (ફરી પ્રશ્ન જોવા ટૅપ કરો)' : '👆 જવાબ જોવા કાર્ડ પર ટૅપ કરો';
+    }
+    function flipFlashCard() { fcFlipped = !fcFlipped; renderFlashCard(); }
+    function nextFlashCard() { fcIdx = (fcIdx + 1) % FLASH_CARDS.length; fcFlipped = false; renderFlashCard(); }
+    function prevFlashCard() { fcIdx = (fcIdx - 1 + FLASH_CARDS.length) % FLASH_CARDS.length; fcFlipped = false; renderFlashCard(); }
+
+    /* ===== DAINIK NONDHPOTHI ===== */
+    function openNondhSection(g, m) { switchView('nondh'); switchNondhMode(m); if (g) setGroupFilter(g); }
+    function switchNondhMode(m) {
+      document.getElementById('tabReadyBtn').classList.toggle('active', m === 'ready');
+      document.getElementById('tabTimetableBtn').classList.toggle('active', m === 'timetable');
+      document.getElementById('tabCustomBtn').classList.toggle('active', m === 'custom');
+      document.getElementById('mode-ready').style.display = m === 'ready' ? 'block' : 'none';
+      document.getElementById('mode-timetable').style.display = m === 'timetable' ? 'block' : 'none';
+      document.getElementById('mode-custom').style.display = m === 'custom' ? 'block' : 'none';
+    }
+    function setGroupFilter(g) {
+      activeGroup = g; activeSubject = 'all';
+      document.querySelectorAll('#groupChips .chip').forEach(c => c.classList.toggle('active', c.dataset.grp === g));
+      renderSubjectChips(); renderReadyNondh();
+    }
+    function setSubjectFilter(s) {
+      activeSubject = s;
+      document.querySelectorAll('#subjectChips .chip').forEach(c => c.classList.toggle('active', c.dataset.sub === s));
+      renderReadyNondh();
+    }
+    function renderSubjectChips() {
+      const subs = activeGroup === 'all' ? [...new Set(READY_NONDH.map(x => x.subject))] : (CURRICULUM_GROUPS.find(g => g.group === activeGroup)?.subjects || []);
+      document.getElementById('subjectChips').innerHTML = `<button class="chip chip-sub ${activeSubject==='all'?'active':''}" data-sub="all" onclick="setSubjectFilter('all')">બધા વિષયો</button>` +
+        subs.map(s => `<button class="chip chip-sub ${activeSubject===s?'active':''}" data-sub="${esc(s)}" onclick="setSubjectFilter('${esc(s)}')">${esc(s)}</button>`).join('');
+    }
+    function renderReadyNondh() {
+      const q = (document.getElementById('nondhSearch').value || '').trim().toLowerCase();
+      const list = READY_NONDH.filter(n => (activeGroup==='all'||n.group===activeGroup) && (activeSubject==='all'||n.subject===activeSubject) && (!q || n.unit.toLowerCase().includes(q) || n.subject.toLowerCase().includes(q) || n.std.toLowerCase().includes(q)));
+      document.getElementById('nondhCountBadge').textContent = list.length + ' નોંધ';
+      document.getElementById('readyNondhContainer').innerHTML = list.length ? list.map(n => `
+        <article class="nondh-card">
+          <div class="nondh-head"><div class="badges"><span class="badge badge-std">${esc(n.std)}</span><span class="badge badge-sub">${esc(n.subject)}</span><span class="badge badge-sem">${esc(n.sem)}</span></div><h4>${esc(n.unit)}</h4></div>
+          <table class="nondh-table">
+            <tr><th>🎯 અધ્યયન નિષ્પત્તિ</th><td>${esc(n.outcome)}</td></tr>
+            <tr><th>📝 શૈક્ષણિક કાર્ય</th><td>${esc(n.work)}</td></tr>
+            <tr><th>🧩 TLM</th><td>${esc(n.tlm)}</td></tr>
+            <tr><th>🏠 ગૃહકાર્ય</th><td>${esc(n.hw)}</td></tr>
+          </table>
+          <div class="nondh-actions">
+            <button class="btn btn-primary btn-sm" onclick="openQuizForGroup('${n.group}')">❓ ક્વિઝ</button>
+            <button class="btn btn-soft btn-sm" onclick="openGamesForGroup('${n.group}')">🎮 જોડકાં</button>
+          </div>
+        </article>
+      `).join('') : `<div class="empty-state">આ વિષય માટે કોઈ નોંધ મળી નથી.</div>`;
+    }
+
+    /* ===== 45 PERIOD TIMETABLE ===== */
+    const DAYS = ['સોમવાર', 'મંગળવાર', 'બુધવાર', 'ગુરુવાર', 'શુક્રવાર', 'શનિવાર'];
+    function getTt() { try { return JSON.parse(localStorage.getItem('am_tt_45') || '{}'); } catch(e){ return {}; } }
+    function render45Timetable() {
+      const d = getTt(); let pNum = 0;
+      let html = `<thead><tr><th>તાસ</th>${DAYS.map(day => `<th>${day}</th>`).join('')}</tr></thead><tbody>`;
+      for (let r = 1; r <= 8; r++) {
+        html += `<tr><th>તાસ ${r}</th>`;
+        for (let c = 0; c < 6; c++) {
+          if (c === 5 && r > 5) { html += `<td>—</td>`; continue; }
+          pNum++; const key = `d${c}_p${r}`, cell = d[key];
+          html += `<td class="tt-cell" onclick="openTtEditor('${key}','${DAYS[c]}',${r},${pNum})">${cell ? `<strong>${esc(cell.std)} • ${esc(cell.sub)}</strong><small>${esc(cell.topic)}</small>` : `<span style="color:var(--text-muted);font-size:11px;">+ તાસ ${pNum}</span>`}</td>`;
+        }
+        html += `</tr>`;
+      }
+      document.getElementById('ttTable').innerHTML = html + `</tbody>`;
+    }
+    function openTtEditor(key, day, r, num) {
+      const cell = getTt()[key] || {};
+      document.getElementById('ttSlotKey').value = key;
+      document.getElementById('ttSlotTitle').textContent = `✏️ ${day} — તાસ ${r} (${num}/45)`;
+      document.getElementById('ttSlotStd').value = cell.std || '';
+      document.getElementById('ttSlotSub').value = cell.sub || '';
+      document.getElementById('ttSlotTopic').value = cell.topic || '';
+      document.getElementById('ttSlotEditor').style.display = 'block';
+    }
+    function saveTtSlot() {
+      const d = getTt(), key = document.getElementById('ttSlotKey').value;
+      d[key] = { std: document.getElementById('ttSlotStd').value, sub: document.getElementById('ttSlotSub').value, topic: document.getElementById('ttSlotTopic').value };
+      localStorage.setItem('am_tt_45', JSON.stringify(d));
+      document.getElementById('ttSlotEditor').style.display = 'none';
+      render45Timetable(); showToast('✅ તાસ સેવ થયો!');
+    }
+    function clearTtSlot() {
+      const d = getTt(); delete d[document.getElementById('ttSlotKey').value];
+      localStorage.setItem('am_tt_45', JSON.stringify(d));
+      document.getElementById('ttSlotEditor').style.display = 'none';
+      render45Timetable();
+    }
+    function print45Timetable() { window.print(); }
+
+    /* ===== CUSTOM NOTES ===== */
+    function getCN() { try { return JSON.parse(localStorage.getItem('am_all_std_notes') || '[]'); } catch(e){ return []; } }
+    function saveCustomNote() {
+      const list = getCN();
+      list.unshift({ id: 'cn-' + Date.now(), date: document.getElementById('cDate').value, std: document.getElementById('cStd').value, subject: document.getElementById('cSubject').value, unit: document.getElementById('cUnit').value, work: document.getElementById('cWork').value });
+      localStorage.setItem('am_all_std_notes', JSON.stringify(list));
+      renderCustomNotes(); showToast('✅ નોંધ સેવ થઈ!');
+    }
+    function renderCustomNotes() {
+      const list = getCN();
+      document.getElementById('myNondhCount').textContent = list.length;
+      document.getElementById('customNotesContainer').innerHTML = list.map(n => `
+        <article class="nondh-card">
+          <div class="badges"><span class="badge badge-sky">${esc(n.date)}</span><span class="badge badge-std">${esc(n.std)}</span><span class="badge badge-sub">${esc(n.subject)}</span></div>
+          <h4>${esc(n.unit)}</h4><p style="font-size:13.5px;margin-top:4px;">${esc(n.work)}</p>
+        </article>
+      `).join('');
+    }
+
+    function openLocalHtmlFile(e) {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      document.getElementById('viewerTitle').textContent = '📄 ' + f.name;
+      document.getElementById('viewerFrame').src = URL.createObjectURL(f);
+      document.getElementById('viewerModal').classList.add('open'); e.target.value = '';
+    }
+    function closeViewer() { document.getElementById('viewerModal').classList.remove('open'); document.getElementById('viewerFrame').src = ''; }
+
+    /* INIT */
+    document.getElementById('cDate').value = new Date().toISOString().split('T')[0];
+    setQuizGroup('all');
+    initMatchGame();
+    renderFlashCard();
+    renderSubjectChips();
+    renderReadyNondh();
+    render45Timetable();
+    renderCustomNotes();
+  </script>
+</body>
+</html>
