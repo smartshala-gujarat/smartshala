@@ -213,7 +213,7 @@
     <button class="d-link" onclick="switchView('home');toggleDrawer(false)">🏠 Home / હોમ</button>
     <button class="d-link" onclick="switchView('quiz');toggleDrawer(false)">❓ Live MCQ Quiz (120 MCQ)</button>
     <button class="d-link" onclick="switchView('jodka');toggleDrawer(false)">🎮 Match & Flip / જોડકાં</button>
-    <button class="d-link" onclick="switchView('nondh');toggleDrawer(false)">📓 Daily Planning / દૈનિક આયોજન</button>
+    <a class="d-link" href="daily_plan.html" style="text-decoration:none">📓 Daily Planning / દૈનિક આયોજન (GCERT 2026-27)</a>
     <a class="d-link" href="tools.html" style="text-decoration:none">🛠️ Free Online Tools / ટૂલ્સ</a>
     <hr style="border:none;border-top:1px solid var(--border);margin:4px 0">
     <button class="d-link" onclick="switchView('std6');toggleDrawer(false)">🌍 ધોરણ ૬ — નવું સામાજિક વિજ્ઞાન (70 MCQ)</button>
@@ -235,7 +235,7 @@
       <div class="hero-btns">
         <button class="hbtn hbtn-amber" onclick="switchView('quiz')" id="hb1">❓ લાઇવ ક્વિઝ રમો</button>
         <button class="hbtn hbtn-glass" onclick="switchView('jodka')" id="hb2">🎮 જોડકાં ગેમ</button>
-        <button class="hbtn hbtn-glass" onclick="switchView('nondh')" id="hb3">📓 દૈનિક આયોજન</button>
+        <a class="hbtn hbtn-glass" href="daily_plan.html" id="hb3">📓 દૈનિક આયોજન</a>
         <a class="hbtn hbtn-glass" href="tools.html">🛠️ Tools (ટૂલ્સ)</a>
       </div>
     </div>
@@ -422,7 +422,7 @@
   <button class="bnav-btn active" data-view="home" onclick="switchView('home')"><span class="ico">🏠</span><span id="bn1">હોમ</span></button>
   <button class="bnav-btn" data-view="quiz" onclick="switchView('quiz')"><span class="ico">❓</span><span id="bn2">ક્વિઝ</span></button>
   <button class="bnav-btn" data-view="jodka" onclick="switchView('jodka')"><span class="ico">🎮</span><span id="bn3">જોડકાં</span></button>
-  <button class="bnav-btn" data-view="nondh" onclick="switchView('nondh')"><span class="ico">📓</span><span id="bn4">આયોજન</span></button>
+  <button class="bnav-btn" data-view="nondh" onclick="window.location.href='daily_plan.html'"><span class="ico">📓</span><span id="bn4">આયોજન</span></button>
   <button class="bnav-btn" data-view="info" onclick="switchView('info')"><span class="ico">ℹ️</span><span id="bn5">માહિતી</span></button>
 </nav>
 
