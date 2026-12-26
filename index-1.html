@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>SmartShala.in | બાલવાટિકા થી ધોરણ ૧૨ • ક્વિઝ, જોડકાં અને નોંધપોથી</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-light: #2563eb;
+      --primary-dark: #1e3a8a;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #eff6ff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #dbeafe;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --shadow: 0 6px 20px rgba(29, 78, 216, 0.10);
+    }
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #172554;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Gujarati', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.25);
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .logo-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.2);
+      border: 1.5px solid rgba(255,255,255,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .brand-text p {
+      font-size: 0.72rem;
+      opacity: 0.9;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Container */
+    .container {
+      max-width: 960px;
+      margin: 16px auto 0;
+      padding: 0 14px;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, #1e3a8a, #2563eb);
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero h2 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      font-size: 0.88rem;
+      opacity: 0.92;
+      margin-bottom: 16px;
+    }
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hbtn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .hbtn-amber { background: var(--accent); color: #0f172a; }
+    .hbtn-glass {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.32);
+    }
+
+    /* Section title */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .sec-head h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    .pill {
+      background: var(--surface-2);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* 6 Vibhag Grid */
+    .vibhag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    @media (min-width: 680px) {
+      .vibhag-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .v-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+    .v-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary-light);
+    }
+    .v-icon {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 10px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+    }
+    .v-card h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+    .v-card p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Featured Link Card */
+    .feature-banner {
+      background: var(--surface);
+      border: 2px solid var(--primary-light);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .feature-banner h4 { font-size: 0.98rem; font-weight: 800; color: var(--primary); }
+    .feature-banner p { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* Tabs / Filter */
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    /* Quiz */
+    .q-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--bg);
+    }
+    .q-box h4 { font-size: 0.96rem; margin-bottom: 10px; }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .opt-btn.correct { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .score-bar {
+      background: var(--surface-2);
+      border: 1.5px solid var(--primary-light);
+      color: var(--primary);
+      padding: 10px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+
+    /* Jodka (Matching Game) */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .m-item {
+      padding: 11px 10px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .m-item.selected { border-color: var(--accent); background: #fef3c7; color: #0f172a; }
+    .m-item.matched { border-color: var(--success); background: #dcfce7; color: #14532d; cursor: default; }
+    .m-item.wrong { border-color: var(--danger); background: #fee2e2; color: #7f1d1d; }
+
+    /* Flip Cards */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .flip-card {
+      background: var(--surface-2);
+      border: 1.5px solid var(--primary-light);
+      border-radius: 14px;
+      padding: 16px 12px;
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .flip-card.flipped {
+      background: var(--primary);
+      color: #fff;
+      transform: scale(1.02);
+    }
+
+    /* Nondhpothi (Daily Log) */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 600px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .log-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--bg);
+    }
+    .log-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .del-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Drawer Menu */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      z-index: 300;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      width: 270px;
+      max-width: 82vw;
+      height: 100%;
+      background: var(--surface);
+      padding: 18px 14px;
+      box-shadow: 4px 0 24px rgba(0,0,0,0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+    .d-link {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+    }
+    .d-link:hover { background: var(--surface-2); color: var(--primary); }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1.5px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px 8px;
+      z-index: 150;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    }
+    .bnav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      padding: 4px 2px;
+      border-radius: 10px;
+    }
+    .bnav-btn span.ico { font-size: 1.25rem; }
+    .bnav-btn.active {
+      color: var(--primary);
+      background: var(--surface-2);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Top Header -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-wrap" onclick="switchView('home')">
+      <div class="logo-box">S</div>
+      <div class="brand-text">
+        <h1>SmartShala.in</h1>
+        <p>બાલવાટિકા થી ધોરણ ૧૨ • ક્વિઝ, જોડકાં અને નોંધપોથી</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="darkToggle" title="ડાર્ક મોડ">🌙</button>
+      <button class="icon-btn" id="menuBtn" title="મેનુ">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- Side Menu Drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop">
+  <div class="drawer">
+    <div class="drawer-head">
+      <strong>📘 SmartShala.in મેનુ</strong>
+      <button class="icon-btn" style="background:var(--bg);color:var(--text);width:32px;height:32px;" onclick="toggleDrawer(false)">✕</button>
+    </div>
+    <button class="d-link" onclick="switchView('home');toggleDrawer(false)">🏠 હોમ પેજ</button>
+    <button class="d-link" onclick="switchView('quiz');toggleDrawer(false)">❓ લાઇવ MCQ ક્વિઝ</button>
+    <button class="d-link" onclick="switchView('jodka');toggleDrawer(false)">🎮 જોડકાં અને ફ્લિપ-કાર્ડ ગેમ</button>
+    <button class="d-link" onclick="switchView('nondh');toggleDrawer(false)">📓 ૪૫ તાસની દૈનિક નોંધપોથી</button>
+    <a class="d-link" href="std6_ss_new.html">🌍 ધોરણ ૬ — નવું સામાજિક વિજ્ઞાન (૭૦ MCQ)</a>
+    <button class="d-link" onclick="switchView('info');toggleDrawer(false)">ℹ️ અમારા વિશે (માહિતી)</button>
+  </div>
+</div>
+
+<main class="container">
+
+  <!-- HOME VIEW -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="hero-badge">📚 બાલવાટિકા થી ધોરણ ૧૨ • ઓલ-ઇન-વન પોર્ટલ</div>
+      <h2>દરેક ધોરણની ઓનલાઇન ક્વિઝ, જોડકાં ગેમ અને દૈનિક નોંધપોથી!</h2>
+      <p>બાલવાટિકા, ધોરણ ૧-૨, ૩-૫, ૬-૮, ૯-૧૦ અને ૧૧-૧૨ ના તમામ વિભાગો માટે અલગ-અલગ MCQ ક્વિઝ, જોડકાં રમત, ફ્લિપ-કાર્ડ ગેમ અને ૪૫ તાસની દૈનિક નોંધપોથી.</p>
+      <div class="hero-btns">
+        <button class="hbtn hbtn-amber" onclick="switchView('quiz')">❓ લાઇવ ક્વિઝ રમો</button>
+        <button class="hbtn hbtn-glass" onclick="switchView('jodka')">🎮 જોડકાં ગેમ</button>
+        <button class="hbtn hbtn-glass" onclick="switchView('nondh')">📓 દૈનિક નોંધપોથી</button>
+      </div>
+    </div>
+
+    <!-- Direct Special Module Banner -->
+    <div class="feature-banner">
+      <div>
+        <h4>🌍 ધોરણ ૬ — નવું સામાજિક વિજ્ઞાન (૧૪ પ્રકરણ)</h4>
+        <p>નવા પાઠ્યપુસ્તક (NEP 2020) મુજબ મુખ્ય મુદ્દાઓ અને ૭૦ ઇન્ટરેક્ટિવ MCQ</p>
+      </div>
+      <a href="std6_ss_new.html" class="hbtn hbtn-amber">ખોલો →</a>
+    </div>
+
+    <div class="sec-head">
+      <h3>🎯 વિભાગ પસંદ કરો (ક્વિઝ + જોડકાં + નોંધપોથી)</h3>
+      <span class="pill">૬ વિભાગ</span>
+    </div>
+
+    <div class="vibhag-grid">
+      <div class="v-card" onclick="openVibhag('balvatika')">
+        <div class="v-icon">🧸</div>
+        <h4>બાલવાટિકા</h4>
+        <p>ક્વિઝ અને જોડકાં</p>
+      </div>
+      <div class="v-card" onclick="openVibhag('std12')">
+        <div class="v-icon">📚</div>
+        <h4>ધોરણ ૧-૨</h4>
+        <p>પ્રજ્ઞા ક્વિઝ અને જોડકાં</p>
+      </div>
+      <div class="v-card" onclick="openVibhag('std35')">
+        <div class="v-icon">📖</div>
+        <h4>ધોરણ ૩-૫</h4>
+        <p>પર્યાવરણ, ગણિત, ગુજરાતી</p>
+      </div>
+      <div class="v-card" onclick="openVibhag('std68')">
+        <div class="v-icon">🎓</div>
+        <h4>ધોરણ ૬-૮</h4>
+        <p>સામાજિક વિજ્ઞાન, હિન્દી, વિજ્ઞાન</p>
+      </div>
+      <div class="v-card" onclick="openVibhag('std910')">
+        <div class="v-icon">🏫</div>
+        <h4>ધોરણ ૯-૧૦</h4>
+        <p>બોર્ડ પરીક્ષા ક્વિઝ</p>
+      </div>
+      <div class="v-card" onclick="openVibhag('std1112')">
+        <div class="v-icon">🏆</div>
+        <h4>ધોરણ ૧૧-૧૨</h4>
+        <p>આર્ટ્સ, કોમર્સ અને સાયન્સ</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="view-quiz" class="view">
+    <div class="sec-head">
+      <h3>❓ લાઇવ MCQ ક્વિઝ</h3>
+      <span class="pill" id="quizVibhagLabel">ધોરણ ૬-૮</span>
+    </div>
+    <div class="chips" id="quizChips"></div>
+    <div id="std6Shortcut" class="feature-banner" style="display:none;">
+      <div>
+        <h4>📘 ધોરણ ૬ — નવું સામાજિક વિજ્ઞાન (આખા ૧૪ પ્રકરણ)</h4>
+        <p>દરેક પ્રકરણના ૫ MCQ અને મુખ્ય મુદ્દાઓ અલગ પેજ પર ઉપલબ્ધ છે.</p>
+      </div>
+      <a href="std6_ss_new.html" class="hbtn hbtn-amber">૧૪ પ્રકરણ ખોલો →</a>
+    </div>
+    <div class="panel" id="quizContainer"></div>
+  </section>
+
+  <!-- JODKA + FLIP CARD VIEW -->
+  <section id="view-jodka" class="view">
+    <div class="sec-head">
+      <h3>🎮 જોડકાં ગેમ અને ફ્લિપ-કાર્ડ</h3>
+      <span class="pill" id="gameVibhagLabel">ધોરણ ૬-૮</span>
+    </div>
+    <div class="chips" id="gameChips"></div>
+
+    <div class="panel">
+      <div class="sec-head" style="margin-bottom:6px;">
+        <h3>🔗 જોડકાં જોડો (Match the Pairs)</h3>
+        <button class="chip" onclick="renderJodka()">🔄 નવી રમત</button>
+      </div>
+      <p style="font-size:0.82rem;color:var(--text-muted);">ડાબી બાજુનો શબ્દ પસંદ કરો અને પછી જમણી બાજુનો સાચો જવાબ પસંદ કરો.</p>
+      <div class="match-grid">
+        <div class="match-col" id="matchLeft"></div>
+        <div class="match-col" id="matchRight"></div>
+      </div>
+      <div class="score-bar" id="matchStatus">જોડકાં જોડવાનું શરૂ કરો!</div>
+    </div>
+
+    <div class="panel">
+      <div class="sec-head" style="margin-bottom:6px;">
+        <h3>🃏 ફ્લિપ-કાર્ડ ગેમ (યાદશક્તિ કસોટી)</h3>
+      </div>
+      <p style="font-size:0.82rem;color:var(--text-muted);">જવાબ જોવા માટે કોઈ પણ કાર્ડ પર ટૅપ કરો.</p>
+      <div class="flip-grid" id="flipGrid"></div>
+    </div>
+  </section>
+
+  <!-- NONDHPOTHI VIEW -->
+  <section id="view-nondh" class="view">
+    <div class="sec-head">
+      <h3>📓 ૪૫ તાસની દૈનિક નોંધપોથી</h3>
+      <span class="pill" id="logCountPill">૦ / ૪૫ તાસ</span>
+    </div>
+
+    <div class="panel">
+      <div class="form-grid">
+        <div class="field">
+          <label>તારીખ</label>
+          <input type="date" id="logDate" />
+        </div>
+        <div class="field">
+          <label>ધોરણ</label>
+          <select id="logStd">
+            <option>બાલવાટિકા</option>
+            <option>ધોરણ ૧</option><option>ધોરણ ૨</option>
+            <option>ધોરણ ૩</option><option>ધોરણ ૪</option><option>ધોરણ ૫</option>
+            <option selected>ધોરણ ૬</option><option>ધોરણ ૭</option><option>ધોરણ ૮</option>
+            <option>ધોરણ ૯</option><option>ધોરણ ૧૦</option>
+            <option>ધોરણ ૧૧</option><option>ધોરણ ૧૨</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>વિષય</label>
+          <input type="text" id="logSub" placeholder="દા.ત. સામાજિક વિજ્ઞાન / હિન્દી" />
+        </div>
+        <div class="field">
+          <label>તાસ ક્રમાંક (૧ થી ૪૫)</label>
+          <input type="number" id="logPeriod" min="1" max="45" value="1" />
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label>શિક્ષણકાર્યની વિગત / પ્રકરણ અને મુદ્દો</label>
+        <textarea id="logTopic" rows="2" placeholder="દા.ત. પ્રકરણ ૨: મહાસાગરો અને ખંડો — નકશા દ્વારા સમજૂતી"></textarea>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="hbtn hbtn-amber" onclick="addLog()">💾 નોંધ સેવ કરો</button>
+        <button class="chip" onclick="window.print()">🖨️ પ્રિન્ટ / PDF</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h4 style="margin-bottom:10px;">📋 સેવ કરેલી નોંધો (તમારા ફોનમાં સુરક્ષિત)</h4>
+      <div id="logList"></div>
+    </div>
+  </section>
+
+  <!-- INFO VIEW -->
+  <section id="view-info" class="view">
+    <div class="panel">
+      <h3 style="color:var(--primary);margin-bottom:8px;">ℹ️ SmartShala.in વિશે</h3>
+      <p style="font-size:0.92rem;margin-bottom:10px;">
+        <strong>SmartShala.in</strong> એ ગુજરાતના વિદ્યાર્થીઓ અને શિક્ષકો માટે બનાવેલું એક મફત, ઓલ-ઇન-વન શૈક્ષણિક પોર્ટલ છે. અહીં બાલવાટિકા થી ધોરણ ૧૨ સુધીના વિદ્યાર્થીઓ માટે ઇન્ટરેક્ટિવ ક્વિઝ, જોડકાં ગેમ, ફ્લિપ-કાર્ડ અને શિક્ષકો માટે ૪૫ તાસની દૈનિક નોંધપોથી ઉપલબ્ધ છે.
+      </p>
+      <p style="font-size:0.9rem;margin-bottom:12px;">
+        <strong>નિર્માતા:</strong> મહેશ ચૌધરી (Mahesh Chaudhari)<br/>
+        <strong>વેબસાઈટ:</strong> https://smartshala-gujarat.github.io/smartshala/
+      </p>
+      <a href="std6_ss_new.html" class="hbtn hbtn-amber">📘 ધોરણ ૬ — નવું સામાજિક વિજ્ઞાન ખોલો</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- Bottom Navigation Bar -->
+<nav class="bottom-nav">
+  <button class="bnav-btn active" data-view="home" onclick="switchView('home')">
+    <span class="ico">🏠</span>હોમ
+  </button>
+  <button class="bnav-btn" data-view="quiz" onclick="switchView('quiz')">
+    <span class="ico">❓</span>ક્વિઝ
+  </button>
+  <button class="bnav-btn" data-view="jodka" onclick="switchView('jodka')">
+    <span class="ico">🎮</span>જોડકાં
+  </button>
+  <button class="bnav-btn" data-view="nondh" onclick="switchView('nondh')">
+    <span class="ico">📓</span>નોંધપોથી
+  </button>
+  <button class="bnav-btn" data-view="info" onclick="switchView('info')">
+    <span class="ico">ℹ️</span>માહિતી
+  </button>
+</nav>
+
+<script>
+const vibhags = [
+  { id: 'balvatika', name: 'બાલવાટિકા' },
+  { id: 'std12', name: 'ધોરણ ૧-૨' },
+  { id: 'std35', name: 'ધોરણ ૩-૫' },
+  { id: 'std68', name: 'ધોરણ ૬-૮' },
+  { id: 'std910', name: 'ધોરણ ૯-૧૦' },
+  { id: 'std1112', name: 'ધોરણ ૧૧-૧૨' }
+];
+
+const data = {
+  balvatika: {
+    quiz: [
+      { q: "આપણા રાષ્ટ્રીય પક્ષીનું નામ શું છે?", opts: ["કબૂતર", "મોર", "કાગડો", "ચકલી"], ans: 1 },
+      { q: "સૂર્ય કઈ દિશામાં ઊગે છે?", opts: ["પશ્ચિમ", "ઉત્તર", "પૂર્વ", "દક્ષિણ"], ans: 2 },
+      { q: "એક હાથમાં કેટલી આંગળીઓ હોય છે?", opts: ["૩", "૪", "૫", "૬"], ans: 2 }
+    ],
+    jodka: [
+      ["🦁 સિંહ", "જંગલનો રાજા"],
+      ["🍎 સફરજન", "લાલ ફળ"],
+      ["🐘 હાથી", "લાંબી સૂંઢ"],
+      ["🐄 ગાય", "દૂધ આપે"]
+    ],
+    flips: [
+      ["અ થી શું થાય?", "અજગર"],
+      ["ક થી શું થાય?", "કમળ"],
+      ["૨ + ૨ = ?", "૪"],
+      ["આકાશનો રંગ?", "વાદળી"]
+    ]
+  },
+  std12: {
+    quiz: [
+      { q: "૫ + ૪ બરાબર કેટલા થાય?", opts: ["૭", "૮", "૯", "૧૦"], ans: 2 },
+      { q: "એક અઠવાડિયામાં કેટલા દિવસ હોય છે?", opts: ["૫", "૬", "૭", "૮"], ans: 2 },
+      { q: "ગુજરાતનું રાજ્ય પ્રાણી કયું છે?", opts: ["વાઘ", "સિંહ", "હરણ", "ઘોડો"], ans: 1 }
+    ],
+    jodka: [
+      ["૧૦ - ૩", "૭"],
+      ["૩ × ૨", "૬"],
+      ["વરસાદની ઋતુ", "ચોમાસું"],
+      ["ઠંડીની ઋતુ", "શિયાળો"]
+    ],
+    flips: [
+      ["એક વર્ષમાં મહિના?", "૧૨ મહિના"],
+      ["૧ ડઝન એટલે?", "૧૨ નંગ"],
+      ["રાષ્ટ્રધ્વજમાં રંગ?", "૩ રંગ (કેસરી, સફેદ, લીલો)"],
+      ["૧૦ + ૧૦ = ?", "૨૦"]
+    ]
+  },
+  std35: {
+    quiz: [
+      { q: "ગુજરાતનું પાટનગર કયું છે?", opts: ["અમદાવાદ", "સુરત", "ગાંધીનગર", "વડોદરા"], ans: 2 },
+      { q: "વનસ્પતિ પોતાનો ખોરાક કયા ભાગમાં બનાવે છે?", opts: ["મૂળ", "પર્ણ", "થડ", "ફૂલ"], ans: 1 },
+      { q: "૧ કિલોગ્રામ બરાબર કેટલા ગ્રામ?", opts: ["૧૦૦", "૫૦૦", "૧૦૦૦", "૧૦"], ans: 2 }
+    ],
+    jodka: [
+      ["નર્મદા", "ગુજરાતની સૌથી મોટી નદી"],
+      ["ગીર", "એશિયાઈ સિંહ"],
+      ["ગાંધીનગર", "ગુજરાતનું પાટનગર"],
+      ["સ્ટૅચ્યૂ ઓફ યુનિટી", "કેવડિયા (એકતા નગર)"]
+    ],
+    flips: [
+      ["૧ મીટર = કેટલા સેમી?", "૧૦૦ સેમી"],
+      ["ગુજરાતમાં કુલ જિલ્લા?", "૩૩ જિલ્લા"],
+      ["આપણો રાષ્ટ્રીય તહેવાર?", "૧૫ ઓગસ્ટ અને ૨૬ જાન્યુઆરી"],
+      ["પાણીનું રાસાયણિક સૂત્ર?", "H₂O"]
+    ]
+  },
+  std68: {
+    quiz: [
+      { q: "ભારતીય પ્રમાણ સમય (IST) ગ્રીનિચ સમય કરતાં કેટલો આગળ છે?", opts: ["૪ કલાક ૩૦ મિનિટ", "૫ કલાક ૩૦ મિનિટ", "૬ કલાક", "૩ કલાક"], ans: 1 },
+      { q: "ગુજરાતનું કયું હડપ્પીય સ્થળ જળસંગ્રહ વ્યવસ્થા માટે જાણીતું છે?", opts: ["લોથલ", "ધોળાવીરા", "રંગપુર", "રોજડી"], ans: 1 },
+      { q: "પંચાયતી રાજ વ્યવસ્થા કેટલા સ્તરની છે?", opts: ["૨", "૩", "૪", "૫"], ans: 1 }
+    ],
+    jodka: [
+      ["ધારાસભા", "કાયદા બનાવે"],
+      ["કારોબારી", "કાયદાનો અમલ કરે"],
+      ["ન્યાયતંત્ર", "ન્યાય આપે"],
+      ["અમૂલ (આણંદ)", "સહકારી ક્ષેત્ર"]
+    ],
+    flips: [
+      ["૦° અક્ષાંશવૃત્ત?", "વિષુવવૃત્ત"],
+      ["સૌથી મોટો મહાસાગર?", "પેસિફિક મહાસાગર"],
+      ["ગ્રામ પંચાયતના વડા?", "સરપંચ"],
+      ["મહાનગરપાલિકાના વડા?", "મેયર"]
+    ]
+  },
+  std910: {
+    quiz: [
+      { q: "ભારતનું બંધારણ ક્યારે અમલમાં આવ્યું?", opts: ["૧૫ ઓગસ્ટ ૧૯૪૭", "૨૬ જાન્યુઆરી ૧૯૫૦", "૨૬ નવેમ્બર ૧૯૪૯", "૨ ઓક્ટોબર ૧૯૫૦"], ans: 1 },
+      { q: "કાટકોણ ત્રિકોણમાં કર્ણનો વર્ગ બાકીની બે બાજુના વર્ગના સરવાળા જેટલો હોય છે — આ પ્રમેય કોનો છે?", opts: ["યુક્લિડ", "પાયથાગોરસ", "આર્યભટ્ટ", "ન્યુટન"], ans: 1 },
+      { q: "માનવ શરીરનો સૌથી મોટો અવયવ કયો છે?", opts: ["હૃદય", "ત્વચા", "યકૃત", "મગજ"], ans: 1 }
+    ],
+    jodka: [
+      ["HCl", "હાઇડ્રોક્લોરિક એસિડ"],
+      ["NaCl", "સામાન્ય મીઠું"],
+      ["CO₂", "કાર્બન ડાયોક્સાઇડ"],
+      ["O₃", "ઓઝોન"]
+    ],
+    flips: [
+      ["પ્રકાશની ઝડપ?", "3 × 10⁸ m/s"],
+      ["બળનો SI એકમ?", "ન્યુટન (N)"],
+      ["દાંડી કૂચ ક્યારે થઈ?", "૧૨ માર્ચ ૧૯૩૦"],
+      ["બંધારણના ઘડવૈયા?", "ડો. બાબાસાહેબ આંબેડકર"]
+    ]
+  },
+  std1112: {
+    quiz: [
+      { q: "ભારતીય રિઝર્વ બેંક (RBI) ની સ્થાપના કયા વર્ષે થઈ હતી?", opts: ["૧૯૩૫", "૧૯૪૭", "૧૯૫૦", "૧૯૬૯"], ans: 0 },
+      { q: "નીચેનામાંથી કયો વેક્ટર (સદિશ) રાશિ છે?", opts: ["દળ", "સમય", "વેગ", "તાપમાન"], ans: 2 },
+      { q: "માગના નિયમ મુજબ કિંમત વધતાં માગમાં શું થાય છે?", opts: ["વધે છે", "ઘટે છે", "સ્થિર રહે છે", "શૂન્ય થાય છે"], ans: 1 }
+    ],
+    jodka: [
+      ["GDP", "કુલ ઘરેલુ ઉત્પાદન"],
+      ["RBI", "ભારતની મધ્યસ્થ બેંક"],
+      ["GST", "વસ્તુ અને સેવા કર"],
+      ["SEBI", "શેરબજાર નિયમનકાર"]
+    ],
+    flips: [
+      ["હિસાબી સમીકરણ?", "મિલકતો = મૂડી + દેવાં"],
+      ["વિદ્યુતપ્રવાહનો એકમ?", "એમ્પિયર (A)"],
+      ["રાષ્ટ્રીય આવક માપવાની પદ્ધતિઓ?", "ઉત્પાદન, આવક અને ખર્ચ"],
+      ["HTML નું પૂરું નામ?", "HyperText Markup Language"]
+    ]
+  }
+};
+
+let activeVibhag = 'std68';
+let quizState = { score: 0, total: 0 };
+let selectedLeft = null;
+let matchedCount = 0;
+
+function switchView(viewId) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + viewId).classList.add('active');
+  document.querySelectorAll('.bnav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === viewId);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (viewId === 'quiz') renderQuiz();
+  if (viewId === 'jodka') { renderJodka(); renderFlips(); }
+  if (viewId === 'nondh') renderLogs();
+}
+
+function openVibhag(id) {
+  activeVibhag = id;
+  renderChips();
+  switchView('quiz');
+}
+
+function renderChips() {
+  const html = vibhags.map(v =>
+    `<button class="chip ${v.id === activeVibhag ? 'active' : ''}" onclick="selectVibhag('${v.id}')">${v.name}</button>`
+  ).join('');
+  document.getElementById('quizChips').innerHTML = html;
+  document.getElementById('gameChips').innerHTML = html;
+  const label = vibhags.find(v => v.id === activeVibhag).name;
+  document.getElementById('quizVibhagLabel').textContent = label;
+  document.getElementById('gameVibhagLabel').textContent = label;
+  document.getElementById('std6Shortcut').style.display = activeVibhag === 'std68' ? 'flex' : 'none';
+}
+
+function selectVibhag(id) {
+  activeVibhag = id;
+  renderChips();
+  renderQuiz();
+  renderJodka();
+  renderFlips();
+}
+
+function renderQuiz() {
+  const qList = data[activeVibhag].quiz;
+  quizState = { score: 0, total: qList.length };
+  const box = document.getElementById('quizContainer');
+  box.innerHTML = qList.map((item, qi) => `
+    <div class="q-box" id="qq-${qi}">
+      <h4>${qi + 1}. ${item.q}</h4>
+      ${item.opts.map((o, oi) => `<button class="opt-btn" onclick="checkQuiz(${qi}, ${oi}, this)">${o}</button>`).join('')}
+    </div>
+  `).join('') + `<div class="score-bar" id="qScore">જવાબ પસંદ કરો (૦ / ${qList.length})</div>`;
+}
+
+window.checkQuiz = function(qi, oi, btn) {
+  const qBox = document.getElementById('qq-' + qi);
+  if (qBox.dataset.done) return;
+  qBox.dataset.done = '1';
+  const ans = data[activeVibhag].quiz[qi].ans;
+  const btns = qBox.querySelectorAll('.opt-btn');
+  if (oi === ans) {
+    btn.classList.add('correct');
+    quizState.score++;
+  } else {
+    btn.classList.add('wrong');
+    btns[ans].classList.add('correct');
+  }
+  document.getElementById('qScore').textContent = `તમારો સ્કોર: ${quizState.score} / ${quizState.total}`;
+};
+
+function renderJodka() {
+  const pairs = data[activeVibhag].jodka;
+  selectedLeft = null;
+  matchedCount = 0;
+  const leftCol = document.getElementById('matchLeft');
+  const rightCol = document.getElementById('matchRight');
+  const shuffledRight = pairs.map((p, i) => ({ text: p[1], idx: i })).sort(() => Math.random() - 0.5);
+
+  leftCol.innerHTML = pairs.map((p, i) =>
+    `<button class="m-item" id="ml-${i}" onclick="pickLeft(${i})">${p[0]}</button>`
+  ).join('');
+  rightCol.innerHTML = shuffledRight.map((p, ri) =>
+    `<button class="m-item" id="mr-${ri}" data-idx="${p.idx}" onclick="pickRight(${ri})">${p.text}</button>`
+  ).join('');
+  document.getElementById('matchStatus').textContent = `જોડકાં જોડો (૦ / ${pairs.length})`;
+}
+
+window.pickLeft = function(i) {
+  const el = document.getElementById('ml-' + i);
+  if (el.classList.contains('matched')) return;
+  document.querySelectorAll('#matchLeft .m-item').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedLeft = i;
+};
+
+window.pickRight = function(ri) {
+  if (selectedLeft === null) return;
+  const rEl = document.getElementById('mr-' + ri);
+  const lEl = document.getElementById('ml-' + selectedLeft);
+  if (rEl.classList.contains('matched')) return;
+  const targetIdx = Number(rEl.dataset.idx);
+  const total = data[activeVibhag].jodka.length;
+
+  if (targetIdx === selectedLeft) {
+    lEl.classList.remove('selected');
+    lEl.classList.add('matched');
+    rEl.classList.add('matched');
+    matchedCount++;
+    selectedLeft = null;
+    document.getElementById('matchStatus').textContent =
+      matchedCount === total ? `🎉 શાબાશ! બધાં ${total} જોડકાં સાચાં જોડાયાં!` : `સાચું જોડકું! (${matchedCount} / ${total})`;
+  } else {
+    rEl.classList.add('wrong');
+    setTimeout(() => rEl.classList.remove('wrong'), 450);
+  }
+};
+
+function renderFlips() {
+  const flips = data[activeVibhag].flips;
+  document.getElementById('flipGrid').innerHTML = flips.map((f, i) =>
+    `<div class="flip-card" onclick="toggleFlip(this, '${f[0].replace(/'/g, "\'")}', '${f[1].replace(/'/g, "\'")}')">${f[0]}</div>`
+  ).join('');
+}
+
+window.toggleFlip = function(el, front, back) {
+  const isFlipped = el.classList.toggle('flipped');
+  el.textContent = isFlipped ? back : front;
+};
+
+/* Nondhpothi (localStorage) */
+function getLogs() {
+  try { return JSON.parse(localStorage.getItem('smartshala_logs') || '[]'); }
+  catch { return []; }
+}
+function saveLogs(logs) {
+  localStorage.setItem('smartshala_logs', JSON.stringify(logs));
+}
+function addLog() {
+  const date = document.getElementById('logDate').value || new Date().toISOString().slice(0,10);
+  const std = document.getElementById('logStd').value;
+  const sub = document.getElementById('logSub').value.trim();
+  const period = document.getElementById('logPeriod').value || '1';
+  const topic = document.getElementById('logTopic').value.trim();
+  if (!sub || !topic) { alert('કૃપા કરીને વિષય અને શિક્ષણકાર્યની વિગત લખો.'); return; }
+  const logs = getLogs();
+  logs.unshift({ id: Date.now(), date, std, sub, period, topic });
+  saveLogs(logs);
+  document.getElementById('logTopic').value = '';
+  const nextP = Math.min(45, Number(period) + 1);
+  document.getElementById('logPeriod').value = nextP;
+  renderLogs();
+}
+function deleteLog(id) {
+  const logs = getLogs().filter(l => l.id !== id);
+  saveLogs(logs);
+  renderLogs();
+}
+function renderLogs() {
+  const logs = getLogs();
+  document.getElementById('logCountPill').textContent = `${logs.length} / ૪૫ તાસ`;
+  const list = document.getElementById('logList');
+  if (!logs.length) {
+    list.innerHTML = '<p style="font-size:0.86rem;color:var(--text-muted);">હજી કોઈ નોંધ સેવ કરી નથી. ઉપરથી નવી નોંધ ઉમેરો.</p>';
+    return;
+  }
+  list.innerHTML = logs.map(l => `
+    <div class="log-item">
+      <div class="log-top">
+        <span>તાસ ${l.period} • ${l.std} • ${l.sub} (${l.date})</span>
+        <button class="del-btn" onclick="deleteLog(${l.id})">કાઢો</button>
+      </div>
+      <div style="font-size:0.9rem;">${l.topic}</div>
+    </div>
+  `).join('');
+}
+
+/* Dark Mode & Drawer */
+const darkBtn = document.getElementById('darkToggle');
+if (localStorage.getItem('smartshala_dark') === '1') {
+  document.body.classList.add('dark');
+  darkBtn.textContent = '☀️';
+}
+darkBtn.onclick = () => {
+  const isDark = document.body.classList.toggle('dark');
+  darkBtn.textContent = isDark ? '☀️' : '🌙';
+  localStorage.setItem('smartshala_dark', isDark ? '1' : '0');
+};
+function toggleDrawer(open) {
+  document.getElementById('drawerBackdrop').classList.toggle('open', open);
+}
+document.getElementById('menuBtn').onclick = () => toggleDrawer(true);
+document.getElementById('drawerBackdrop').onclick = (e) => {
+  if (e.target.id === 'drawerBackdrop') toggleDrawer(false);
+};
+
+/* Init */
+document.getElementById('logDate').value = new Date().toISOString().slice(0,10);
+renderChips();
+renderQuiz();
+renderJodka();
+renderFlips();
+renderLogs();
+</script>
+</body>
+</html>
