@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1d4ed8" />
-  <title>SmartShala.in | 28+ Free Online Tools (Teacher, Student, Image, PDF, Math & Finance)</title>
-  <meta name="description" content="SmartShala.in 28+ Free Online Tools — Student Result & Grade Calculator, Attendance Calculator, Timer/Stopwatch, Unit Converter, Image Converter/Compressor/Cropper/Resizer, Image to PDF, Text to Speech, Gujarati-English Translator, EMI, SIP, FD, GST & Income Tax Calculator, QR Code Generator." />
+  <title>SmartShala.in | 32+ Free Online Tools (Teacher, Student, Image, PDF, Math & Finance)</title>
+  <meta name="description" content="SmartShala.in 32+ Free Online Tools — Student Result & Grade Calculator, Attendance Calculator, Timer/Stopwatch, Unit Converter, Image Converter/Compressor/Cropper/Resizer, Image to PDF, Text to Speech, Gujarati-English Translator, EMI, SIP, FD, GST & Income Tax Calculator, QR Code Generator." />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
     :root{--primary:#1d4ed8;--primary-light:#2563eb;--primary-dark:#1e3a8a;--accent:#f59e0b;--bg:#f1f5f9;--surface:#fff;--surface-2:#eff6ff;--text:#0f172a;--muted:#475569;--border:#dbeafe;--shadow:0 6px 18px rgba(29,78,216,.09)}
@@ -70,7 +70,7 @@
     <a href="index.html" class="brand">
       <div class="logo">S</div>
       <div>
-        <h1>SmartShala Tools (28+)</h1>
+        <h1>SmartShala Tools (32+)</h1>
         <p>શિક્ષકો, વિદ્યાર્થીઓ અને રોજિંદા ઉપયોગ માટે મફત ઓનલાઇન ટૂલ્સ</p>
       </div>
     </a>
@@ -87,6 +87,9 @@
   <!-- 1. School, Teacher & Student Tools (NEW!) -->
   <div class="cat-bar c-indigo">🏫 School, Teacher & Student Tools (શાળા અને વિદ્યાર્થી ટૂલ્સ)</div>
   <div class="tgrid">
+    <div class="tcard b-green" onclick="openTool('pmPoshan')"><div class="ico">🍲</div><h4>PM-POSHAN કેલ્ક્યુલેટર<br><small>મધ્યાહ્ન ભોજન અનાજ-દાળ હિસાબ</small></h4></div>
+    <div class="tcard b-amber" onclick="openTool('certMaker')"><div class="ico">🏆</div><h4>Certificate Maker<br><small>પ્રશસ્તિપત્ર બનાવો (PNG/PDF)</small></h4></div>
+    <div class="tcard b-pink" onclick="openTool('paperGen')"><div class="ico">📝</div><h4>ઓટો પ્રશ્નપત્ર જનરેટર<br><small>A4 MCQ પેપર + આન્સર-કી</small></h4></div>
     <div class="tcard b-blue" onclick="openTool('resultCalc')"><div class="ico">🎓</div><h4>Result & Grade Calculator<br><small>પરીક્ષા પરિણામ અને ગ્રેડ</small></h4></div>
     <div class="tcard b-amber" onclick="openTool('attCalc')"><div class="ico">📋</div><h4>Attendance % Calculator<br><small>હાજરી ટકાવારી</small></h4></div>
     <div class="tcard b-green" onclick="openTool('randPick')"><div class="ico">🎲</div><h4>Random Roll Picker<br><small>ક્વિઝ/પ્રશ્ન માટે નંબર</small></h4></div>
@@ -179,8 +182,47 @@ function filterTools(){
 
 window.openTool=function(t){
   let title='', html='';
-  /* 1. SCHOOL & TEACHER TOOLS */
-  if(t==='resultCalc'){
+  /* 0. NEW HIGH-DEMAND TEACHER TOOLS */
+  if(t==='pmPoshan'){
+    title='🍲 PM-POSHAN (મધ્યાહ્ન ભોજન) અનાજ-દાળ કેલ્ક્યુલેટર';
+    html=`<div class="row2">
+        <div class="field"><label>બાલવાટિકા + ધો. ૧–૫ હાજરી (Primary)</label><input type="number" id="pmP" value="65" min="0"></div>
+        <div class="field"><label>ધોરણ ૬–૮ હાજરી (Upper Primary)</label><input type="number" id="pmU" value="45" min="0"></div>
+      </div>
+      <div class="field"><label>કુલ દિવસ (રોજ માટે 1, માસિક માટે કુલ દિવસ)</label><input type="number" id="pmD" value="1" min="1"></div>
+      <button class="btn" onclick="runPmPoshan()">📊 અનાજ, દાળ, તેલનો હિસાબ ગણો</button>
+      <div id="pmOut"></div>
+      <p style="font-size:.76rem;color:var(--muted);margin-top:8px">માપદંડ: ધો. ૧–૫: અનાજ 100g, દાળ 20g, શાકભાજી 50g, તેલ 5g | ધો. ૬–૮: અનાજ 150g, દાળ 30g, શાકભાજી 75g, તેલ 7.5g</p>`;
+  } else if(t==='certMaker'){
+    title='🏆 ઇન્સ્ટન્ટ પ્રશસ્તિપત્ર (Certificate Maker)';
+    html=`<div class="field"><label>શાળાનું નામ (School Name)</label><input type="text" id="ctSch" value="સેગુવાડા પ્રાથમિક શાળા, તા. ડભોઇ, જિ. વડોદરા"></div>
+      <div class="field"><label>વિદ્યાર્થીનું પૂરું નામ (Student Name)</label><input type="text" id="ctStu" placeholder="દા.ત. ચૌધરી રિદ્ધેશ મહેશભાઈ" value="ચૌધરી રિદ્ધેશ મહેશભાઈ"></div>
+      <div class="row2">
+        <div class="field"><label>ધોરણ (Std)</label><input type="text" id="ctStd" value="ધોરણ ૮"></div>
+        <div class="field"><label>તારીખ (Date)</label><input type="text" id="ctDt" value="27/12/2026"></div>
+      </div>
+      <div class="field"><label>પ્રમાણપત્ર શેના માટે છે? (Achievement)</label><input type="text" id="ctEvent" value="SmartShala ઓનલાઇન ક્વિઝ અને શૈક્ષણિક પ્રવૃત્તિમાં ઉત્કૃષ્ટ દેખાવ બદલ"></div>
+      <button class="btn btn-amber" onclick="drawCert()">🎨 પ્રશસ્તિપત્ર બનાવો (Preview & Download)</button>
+      <div style="text-align:center;margin-top:12px">
+        <canvas id="certCanvas" width="900" height="620" style="max-width:100%;border-radius:12px;border:2px solid var(--border);display:none"></canvas>
+        <a id="certDl" class="btn" style="display:none;text-decoration:none;margin-top:8px" download="SmartShala_Certificate.png">⬇️ પ્રમાણપત્ર ડાઉનલોડ કરો (PNG)</a>
+      </div>`;
+  } else if(t==='paperGen'){
+    title='📝 ઓટો MCQ પ્રશ્નપત્ર જનરેટર (A4 Print / PDF)';
+    html=`<div class="field"><label>શાળાનું નામ</label><input type="text" id="pgSch" value="સેગુવાડા પ્રાથમિક શાળા"></div>
+      <div class="field"><label>વિષય અને ધોરણ પસંદ કરો</label><select id="pgSub">
+        <option>ધોરણ ૬ — નવું સામાજિક વિજ્ઞાન</option>
+        <option>ધોરણ ૭ — સામાજિક વિજ્ઞાન</option>
+        <option>ધોરણ ૮ — સામાજિક વિજ્ઞાન</option>
+        <option>હિન્દી — ધોરણ ૬, ૭ અને ૮</option>
+        <option>સામાન્ય જ્ઞાન અને ગણિત (ધોરણ ૩ થી ૫)</option>
+      </select></div>
+      <div class="row2">
+        <div class="field"><label>પ્રશ્નોની સંખ્યા (MCQs)</label><select id="pgCnt"><option value="5">5 પ્રશ્નો (5 ગુણ)</option><option value="10" selected>10 પ્રશ્નો (10 ગુણ)</option><option value="15">15 પ્રશ્નો (15 ગુણ)</option></select></div>
+        <div class="field"><label>કસોટીનું નામ / તારીખ</label><input type="text" id="pgTitle" value="એકમ કસોટી • 2026-27"></div>
+      </div>
+      <button class="btn" onclick="runPaperGen()">🖨️ પ્રશ્નપત્ર અને આન્સર-કી બનાવો (A4 PDF)</button>`;
+  } else if(t==='resultCalc'){
     title='🎓 Student Result & Grade Calculator';
     html=`<div class="row2">
         <div class="field"><label>વિષય ૧ ગુણ (Gujarati)</label><input type="number" id="m1" value="85"></div>
@@ -358,6 +400,115 @@ window.openTool=function(t){
 };
 
 /* LOGIC FUNCTIONS */
+
+const paperBank = {"ધોરણ ૬ — નવું સામાજિક વિજ્ઞાન": [{"q": "ભારતીય પ્રમાણ સમય (IST) ગ્રીનિચ સમય કરતાં કેટલો આગળ છે?", "o": ["૪ કલાક ૩૦ મિનિટ", "૫ કલાક ૩૦ મિનિટ", "૬ કલાક", "૩ કલાક ૩૦ મિનિટ"], "a": "બ"}, {"q": "૦° અક્ષાંશવૃત્તને શું કહેવામાં આવે છે?", "o": ["કર્કવૃત્ત", "મકરવૃત્ત", "વિષુવવૃત્ત", "ગ્રીનિચ રેખા"], "a": "ક"}, {"q": "વિશ્વનો સૌથી મોટો મહાસાગર કયો છે?", "o": ["હિંદ મહાસાગર", "એટલાન્ટિક મહાસાગર", "પેસિફિક મહાસાગર", "આર્કટિક મહાસાગર"], "a": "ક"}, {"q": "વિસ્તારની દૃષ્ટિએ વિશ્વનો સૌથી મોટો ખંડ કયો છે?", "o": ["આફ્રિકા", "એશિયા", "યુરોપ", "ઓસ્ટ્રેલિયા"], "a": "બ"}, {"q": "ભારતની સૌથી પ્રાચીન પર્વતમાળા કઈ છે?", "o": ["હિમાલય", "અરવલ્લી", "વિંધ્યાચળ", "સાતપુડા"], "a": "બ"}, {"q": "કયા ઉચ્ચપ્રદેશને 'વિશ્વનું છાપરું' કહેવામાં આવે છે?", "o": ["દખ્ખણનો", "તિબેટનો", "માળવાનો", "છોટાનાગપુરનો"], "a": "બ"}, {"q": "પ્રાચીન અવશેષોનું ઉત્ખનન અને અભ્યાસ કરનારને શું કહેવાય?", "o": ["ભૂગોળવિદ્", "પુરાતત્ત્વવિદ્", "ખગોળશાસ્ત્રી", "અર્થશાસ્ત્રી"], "a": "બ"}, {"q": "ઋગ્વેદમાં સાત નદીઓના પ્રદેશ માટે કયો શબ્દ વપરાયો છે?", "o": ["જંબુદ્વીપ", "સપ્તસિંધુ", "આર્યાવર્ત", "દક્ષિણાપથ"], "a": "બ"}, {"q": "ગુજરાતનું કયું હડપ્પીય સ્થળ જળસંગ્રહ વ્યવસ્થા માટે જાણીતું છે?", "o": ["લોથલ", "ધોળાવીરા", "રંગપુર", "રોજડી"], "a": "બ"}, {"q": "હડપ્પીય સભ્યતાનું કયું સ્થળ પ્રાચીન બંદર (ગોદી) માટે પ્રખ્યાત હતું?", "o": ["ધોળાવીરા", "લોથલ", "રાખીગઢી", "બનાવલી"], "a": "બ"}, {"q": "ચાર વેદોમાં સૌથી પ્રાચીન વેદ કયો છે?", "o": ["યજુર્વેદ", "સામવેદ", "ઋગ્વેદ", "અથર્વવેદ"], "a": "ક"}, {"q": "ગ્રામ પંચાયતના વડાને શું કહેવામાં આવે છે?", "o": ["મેયર", "સરપંચ", "કલેક્ટર", "મામલતદાર"], "a": "બ"}, {"q": "મહાનગરપાલિકાના વડાને શું કહેવામાં આવે છે?", "o": ["સરપંચ", "મેયર", "તલાટી", "સચિવ"], "a": "બ"}, {"q": "ખેતી અને પશુપાલન કયા આર્થિક ક્ષેત્રમાં આવે છે?", "o": ["પ્રાથમિક ક્ષેત્ર", "દ્વિતીયક ક્ષેત્ર", "તૃતીયક ક્ષેત્ર", "સેવા ક્ષેત્ર"], "a": "અ"}, {"q": "ગુજરાતની પ્રખ્યાત 'અમૂલ' (AMUL) ડેરી કયા શહેરમાં આવેલી છે?", "o": ["વડોદરા", "આણંદ", "સુરત", "રાજકોટ"], "a": "બ"}], "ધોરણ ૭ — સામાજિક વિજ્ઞાન": [{"q": "ગુજરાતમાં સોલંકી વંશની સ્થાપના કોણે કરી હતી?", "o": ["સિદ્ધરાજ જયસિંહ", "મૂળરાજ સોલંકી", "ભીમદેવ પહેલો", "કુમારપાળ"], "a": "બ"}, {"q": "પાટણની પ્રખ્યાત 'રાણીની વાવ' કોણે બંધાવી હતી?", "o": ["મીનળદેવી", "રાણી ઉદયમતી", "નાયિકાદેવી", "રાણી લક્ષ્મીબાઈ"], "a": "બ"}, {"q": "દિલ્લીની ગાદીએ બેસનાર પ્રથમ મહિલા શાસક કોણ હતાં?", "o": ["રઝિયા સુલ્તાના", "નૂરજહાં", "ચાંદબીબી", "મુમતાઝ"], "a": "અ"}, {"q": "અમદાવાદ શહેરની સ્થાપના કોણે કરી હતી?", "o": ["મુઝફ્ફરશાહ", "અહમદશાહ", "મહમૂદ બેગડો", "બહાદુરશાહ"], "a": "બ"}, {"q": "ભારતમાં મુઘલ સામ્રાજ્યની સ્થાપના કોણે કરી?", "o": ["અકબર", "બાબર", "હુમાયુ", "શાહજહાં"], "a": "બ"}, {"q": "મોઢેરાનું સૂર્યમંદિર ગુજરાતના કયા જિલ્લામાં આવેલું છે?", "o": ["પાટણ", "મહેસાણા", "કચ્છ", "બનાસકાંઠા"], "a": "બ"}, {"q": "'વૈષ્ણવજન તો તેને કહીએ' પદની રચના કોણે કરી?", "o": ["મીરાંબાઈ", "નરસિંહ મહેતા", "કબીર", "તુલસીદાસ"], "a": "બ"}, {"q": "મરાઠા સામ્રાજ્યના સ્થાપક કોણ હતા?", "o": ["બાજીરાવ", "છત્રપતિ શિવાજી મહારાજ", "સંભાજી", "શાહુજી"], "a": "બ"}, {"q": "વિશ્વ પર્યાવરણ દિવસ ક્યારે ઉજવવામાં આવે છે?", "o": ["૨૨ એપ્રિલ", "૫ જૂન", "૧૬ સપ્ટેમ્બર", "૧ મે"], "a": "બ"}, {"q": "વાતાવરણમાં ઓક્સિજનનું પ્રમાણ કેટલા ટકા છે?", "o": ["૭૮%", "૨૧%", "૧%", "૫૦%"], "a": "બ"}, {"q": "ભૂકંપની તીવ્રતા માપવા માટે કયા સાધનનો ઉપયોગ થાય છે?", "o": ["થર્મોમીટર", "સિસ્મોગ્રાફ", "બેરોમીટર", "કંપાસ"], "a": "બ"}, {"q": "ગુજરાત વિધાનસભાની કુલ બેઠકો કેટલી છે?", "o": ["૧૫૦", "૧૮૨", "૨૦૦", "૧૬૨"], "a": "બ"}, {"q": "લોકશાહીનો ચોથો સ્તંભ કોને કહેવામાં આવે છે?", "o": ["પોલીસ", "સંચાર માધ્યમો", "બેંક", "બજાર"], "a": "બ"}, {"q": "પંજાબનું પ્રખ્યાત લોકનૃત્ય કયું છે?", "o": ["ગરબા", "ભાંગડા", "લાવણી", "ઘૂમર"], "a": "બ"}, {"q": "એશિયાઈ સિંહ ગુજરાતના કયા રાષ્ટ્રીય ઉદ્યાનમાં જોવા મળે છે?", "o": ["વેળાવદર", "ગીર", "વાંસદા", "નળસરોવર"], "a": "બ"}], "ધોરણ ૮ — સામાજિક વિજ્ઞાન": [{"q": "ભારત આવવાનો નવો જળમાર્ગ કોણે શોધ્યો?", "o": ["કોલંબસ", "વાસ્કો-દ-ગામા", "મેગેલન", "ડુપ્લે"], "a": "બ"}, {"q": "પ્લાસીનું યુદ્ધ ક્યારે થયું હતું?", "o": ["ઈ.સ. ૧૭૫૭", "ઈ.સ. ૧૭૬૪", "ઈ.સ. ૧૮૫૭", "ઈ.સ. ૧૬૦૦"], "a": "અ"}, {"q": "સહાયકારી યોજના કોણે દાખલ કરી?", "o": ["લોર્ડ વેલેસ્લી", "લોર્ડ ડેલહાઉસી", "લોર્ડ કેનિંગ", "રોબર્ટ ક્લાઇવ"], "a": "અ"}, {"q": "ખાલસા નીતિ કોણે અપનાવી હતી?", "o": ["લોર્ડ ડેલહાઉસી", "લોર્ડ બેન્ટિંક", "લોર્ડ રિપન", "લોર્ડ કર્ઝન"], "a": "અ"}, {"q": "૧૮૫૭ ના સંગ્રામના પ્રથમ શહીદ કોણ હતા?", "o": ["તાત્યા ટોપે", "મંગલ પાંડે", "નાનાસાહેબ", "કુંવરસિંહ"], "a": "બ"}, {"q": "ભારતમાં પ્રથમ રેલવે ક્યાંથી ક્યાં વચ્ચે શરૂ થઈ?", "o": ["મુંબઈ થી થાણે", "દિલ્લી થી આગ્રા", "અમદાવાદ થી વડોદરા", "કોલકાતા થી હાવડા"], "a": "અ"}, {"q": "આર્યસમાજની સ્થાપના કોણે કરી હતી?", "o": ["સ્વામી વિવેકાનંદ", "સ્વામી દયાનંદ સરસ્વતી", "રામકૃષ્ણ પરમહંસ", "મહાદેવ રાનડે"], "a": "બ"}, {"q": "ગાંધીજીએ દાંડી કૂચની શરૂઆત ક્યારે કરી?", "o": ["૧૨ માર્ચ ૧૯૩૦", "૬ એપ્રિલ ૧૯૩૦", "૮ ઓગસ્ટ ૧૯૪૨", "૨ ઓક્ટોબર ૧૯૨૦"], "a": "અ"}, {"q": "ભારતના ૫૬૨ દેશી રજવાડાઓનું એકીકરણ કોણે કર્યું?", "o": ["જવાહરલાલ નેહરુ", "સરદાર વલ્લભભાઈ પટેલ", "ડો. રાજેન્દ્ર પ્રસાદ", "મૌલાના આઝાદ"], "a": "બ"}, {"q": "ગુજરાત રાજ્યની સ્થાપના ક્યારે થઈ?", "o": ["૧ મે ૧૯૬૦", "૧૫ ઓગસ્ટ ૧૯૪૭", "૨૬ જાન્યુઆરી ૧૯૫૦", "૧ નવેમ્બર ૧૯૫૬"], "a": "અ"}, {"q": "કયા ખનિજને 'કાળું સોનું' કહેવામાં આવે છે?", "o": ["લોખંડ", "પેટ્રોલિયમ (ખનિજ તેલ)", "તાંબું", "બોક્સાઇટ"], "a": "બ"}, {"q": "ભારતનું 'માન્ચેસ્ટર' કયા શહેરને કહેવામાં આવે છે?", "o": ["સુરત", "અમદાવાદ", "મુંબઈ", "વડોદરા"], "a": "બ"}, {"q": "ભારતીય બંધારણની ખરડા સમિતિના અધ્યક્ષ કોણ હતા?", "o": ["ડો. રાજેન્દ્ર પ્રસાદ", "ડો. બી. આર. આંબેડકર", "જવાહરલાલ નેહરુ", "સરદાર પટેલ"], "a": "બ"}, {"q": "ભારતનું બંધારણ ક્યારે અમલમાં આવ્યું?", "o": ["૧૫ ઓગસ્ટ ૧૯૪૭", "૨૬ જાન્યુઆરી ૧૯૫૦", "૨૬ નવેમ્બર ૧૯૪૯", "૨ ઓક્ટોબર ૧૯૫૦"], "a": "બ"}, {"q": "અસ્પૃશ્યતા નાબૂદી ભારતીય બંધારણની કઈ કલમમાં છે?", "o": ["કલમ ૧૪", "કલમ ૧૭", "કલમ ૨૧", "કલમ ૩૨"], "a": "બ"}], "હિન્દી — ધોરણ ૬, ૭ અને ૮": [{"q": "शिकारी ने किस पशु को गोली मारी थी?", "o": ["शेरनी", "हिरनी", "भालू", "खरगोश"], "a": "ब"}, {"q": "नन्ही ने किसे डूबने से बचाया?", "o": ["मेढक को", "बिच्छू को", "साँप को", "चूहे को"], "a": "ब"}, {"q": "हिन्दी में '45' को क्या कहते हैं?", "o": ["पैंतीस", "पैंतालीस", "पचपन", "पच्चीस"], "a": "ब"}, {"q": "लाखा बंजारा किसके पास रुपए उधार लेने गया?", "o": ["राजा", "सेठ", "किसान", "मित्र"], "a": "ब"}, {"q": "डॉ. विक्रम साराभाई को किसका जनक कहा जाता है?", "o": ["भारतीय अंतरिक्ष कार्यक्रम", "रेलवे", "बैंकिंग", "क्रिकेट"], "a": "अ"}, {"q": "'बड़ा हुआ तो क्या हुआ, जैसे पेड़ खजूर' — यह दोहा किसका है?", "o": ["कबीरदास", "रहीम", "तुलसीदास", "मीराबाई"], "a": "अ"}, {"q": "हामिद ने मेले से दादी के लिए क्या खरीदा?", "o": ["खिलौना", "चिमटा", "मिठाई", "गेंद"], "a": "ब"}, {"q": "सुनीता विलियम्स का संबंध गुजरात के किस गाँव से है?", "o": ["झुलासन (मेहसाणा)", "लोथल", "पोरबंदर", "करमसद"], "a": "अ"}, {"q": "डॉ. ए.पी.जे. अब्दुल कलाम को किस नाम से जाना जाता है?", "o": ["मिसाइल मैन", "लौह पुरुष", "राष्ट्रपिता", "चाचा"], "a": "अ"}, {"q": "बालक भरत किसके साथ खेल रहा था?", "o": ["सिंह-शावक", "हिरन", "खरगोश", "कुत्ते"], "a": "अ"}], "સામાન્ય જ્ઞાન અને ગણિત (ધોરણ ૩ થી ૫)": [{"q": "ગુજરાતનું પાટનગર કયું છે?", "o": ["અમદાવાદ", "સુરત", "ગાંધીનગર", "વડોદરા"], "a": "ક"}, {"q": "ગુજરાતની સૌથી મોટી નદી કઈ છે?", "o": ["તાપી", "નર્મદા", "સાબરમતી", "મહી"], "a": "બ"}, {"q": "૧ કિલોગ્રામ બરાબર કેટલા ગ્રામ થાય?", "o": ["૧૦૦ ગ્રામ", "૫૦૦ ગ્રામ", "૧૦૦૦ ગ્રામ", "૧૦ ગ્રામ"], "a": "ક"}, {"q": "સૌરમંડળમાં કુલ કેટલા ગ્રહો છે?", "o": ["૭", "૮", "૯", "૧૦"], "a": "બ"}, {"q": "આપણું રાષ્ટ્રીય પક્ષી કયું છે?", "o": ["કબૂતર", "મોર", "કાગડો", "ચકલી"], "a": "બ"}, {"q": "૧ મીટર બરાબર કેટલા સેન્ટિમીટર થાય?", "o": ["૧૦ સેમી", "૫૦ સેમી", "૧૦૦ સેમી", "૧૦૦૦ સેમી"], "a": "ક"}, {"q": "ગુજરાતમાં કુલ કેટલા જિલ્લાઓ છે?", "o": ["૨૬", "૩૦", "૩૩", "૩૫"], "a": "ક"}, {"q": "એશિયાઈ સિંહોનું નિવાસસ્થાન ક્યાં છે?", "o": ["ગીર", "નળસરોવર", "વેળાવદર", "વાંસદા"], "a": "અ"}, {"q": "પાણીનું રાસાયણિક સૂત્ર કયું છે?", "o": ["CO₂", "H₂O", "O₂", "NaCl"], "a": "બ"}, {"q": "એક વર્ષમાં કુલ કેટલા મહિના હોય છે?", "o": ["૧૦", "૧૧", "૧૨", "૧૩"], "a": "ક"}]};
+
+window.runPmPoshan = () => {
+  const p = Number(document.getElementById('pmP').value)||0;
+  const u = Number(document.getElementById('pmU').value)||0;
+  const d = Number(document.getElementById('pmD').value)||1;
+  const totStu = (p + u) * d;
+  const grain = ((p*100 + u*150)*d)/1000;
+  const dal = ((p*20 + u*30)*d)/1000;
+  const veg = ((p*50 + u*75)*d)/1000;
+  const oil = ((p*5 + u*7.5)*d)/1000;
+  document.getElementById('pmOut').innerHTML = `<div class="res">
+    કુલ લાભાર્થી ભોજન સંખ્યા: <strong>${totStu}</strong> (${d} દિવસ)<br>
+    🌾 અનાજ (ઘઉં / ચોખા): <strong>${grain.toFixed(3)} કિલોગ્રામ</strong><br>
+    🫘 દાળ / કઠોળ: <strong>${dal.toFixed(3)} કિલોગ્રામ</strong><br>
+    🥬 લીલા શાકભાજી: <strong>${veg.toFixed(3)} કિલોગ્રામ</strong><br>
+    🫗 ખાદ્યતેલ: <strong>${oil.toFixed(3)} કિલોગ્રામ (લિટર)</strong>
+  </div>`;
+};
+
+window.drawCert = () => {
+  const sch = document.getElementById('ctSch').value.trim() || 'SmartShala.in';
+  const stu = document.getElementById('ctStu').value.trim() || 'વિદ્યાર્થીનું નામ';
+  const std = document.getElementById('ctStd').value.trim();
+  const dt = document.getElementById('ctDt').value.trim();
+  const ev = document.getElementById('ctEvent').value.trim();
+
+  const c = document.getElementById('certCanvas');
+  const ctx = c.getContext('2d');
+  // Background
+  ctx.fillStyle = '#fffbeb';
+  ctx.fillRect(0,0,900,620);
+  // Outer & Inner Borders
+  ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = 14; ctx.strokeRect(18,18,864,584);
+  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 4; ctx.strokeRect(34,34,832,552);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#1e3a8a';
+  ctx.font = 'bold 26px "Noto Sans Gujarati", sans-serif';
+  ctx.fillText(sch, 450, 95);
+
+  ctx.fillStyle = '#d97706';
+  ctx.font = 'bold 42px "Noto Sans Gujarati", sans-serif';
+  ctx.fillText('🏆 પ્રશસ્તિપત્ર (CERTIFICATE) 🏆', 450, 165);
+
+  ctx.fillStyle = '#334155';
+  ctx.font = '600 21px "Noto Sans Gujarati", sans-serif';
+  ctx.fillText('આથી પ્રમાણપત્ર આપવામાં આવે છે કે,', 450, 225);
+
+  ctx.fillStyle = '#0f172a';
+  ctx.font = 'bold 34px "Noto Sans Gujarati", sans-serif';
+  ctx.fillText(stu + (std ? ' (' + std + ')' : ''), 450, 285);
+
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(190,302); ctx.lineTo(710,302); ctx.stroke();
+
+  ctx.fillStyle = '#1e293b';
+  ctx.font = '600 21px "Noto Sans Gujarati", sans-serif';
+  ctx.fillText(ev, 450, 355, 760);
+  ctx.fillText('આપના ઉજ્જવળ ભવિષ્ય માટે ખૂબ ખૂબ શુભેચ્છાઓ.', 450, 400);
+
+  ctx.fillStyle = '#475569';
+  ctx.font = 'bold 18px "Noto Sans Gujarati", sans-serif';
+  ctx.textAlign = 'left'; ctx.fillText('તારીખ: ' + dt, 85, 520);
+  ctx.textAlign = 'center'; ctx.fillText('SmartShala.in', 450, 520);
+  ctx.textAlign = 'right'; ctx.fillText('આચાર્ય / વર્ગશિક્ષક સહી', 815, 520);
+
+  c.style.display = 'inline-block';
+  const dl = document.getElementById('certDl');
+  dl.href = c.toDataURL('image/png');
+  dl.style.display = 'inline-block';
+};
+
+window.runPaperGen = () => {
+  const sch = document.getElementById('pgSch').value.trim() || 'શાળાનું નામ';
+  const sub = document.getElementById('pgSub').value;
+  const cnt = Number(document.getElementById('pgCnt').value) || 10;
+  const ttl = document.getElementById('pgTitle').value.trim() || 'એકમ કસોટી';
+  const pool = [...(paperBank[sub] || [])].sort(() => Math.random() - 0.5).slice(0, cnt);
+
+  const w = window.open('', '_blank');
+  let qHtml = pool.map((item, i) => `
+    <div style="margin-bottom:12px;page-break-inside:avoid">
+      <div><strong>${i+1}. ${item.q}</strong></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px;padding-left:16px">
+        <div>(અ) ${item.o[0]}</div><div>(બ) ${item.o[1]}</div>
+        <div>(ક) ${item.o[2]}</div><div>(ડ) ${item.o[3]}</div>
+      </div>
+    </div>`).join('');
+  let ansHtml = pool.map((item, i) => `<span style="margin-right:14px"><strong>${i+1}:</strong> (${item.a})</span>`).join('');
+
+  w.document.write(`<html><head><title>${sub} - પ્રશ્નપત્ર</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>body{font-family:'Noto Sans Gujarati',sans-serif;padding:24px;color:#000;line-height:1.55} .box{border:2px solid #000;padding:12px;margin-bottom:16px;text-align:center} .meta{display:flex;justify-content:space-between;border-top:1px solid #000;padding-top:8px;margin-top:8px;font-weight:700;font-size:14px}</style>
+    </head><body>
+    <div class="box">
+      <div style="font-size:20px;font-weight:800">${sch}</div>
+      <div style="font-size:16px;font-weight:700;margin-top:2px">${ttl} — ${sub}</div>
+      <div class="meta"><span>વિદ્યાર્થીનું નામ: ______________________</span><span>રોલ નં.: _____</span><span>કુલ ગુણ: ${pool.length}</span></div>
+    </div>
+    ${qHtml}
+    <hr style="margin:24px 0 12px;border:1px dashed #666">
+    <div style="font-size:13px"><strong>✅ આન્સર-કી (શિક્ષકો માટે):</strong> ${ansHtml}</div>
+    <script>setTimeout(()=>window.print(), 500);</script>
+    </body></html>`);
+  w.document.close();
+};
+
 window.runResult=()=>{
   const sum=['m1','m2','m3','m4','m5'].reduce((a,id)=>a+(Number(document.getElementById(id).value)||0),0);
   const tot=(Number(document.getElementById('mMax').value)||100)*5;
