@@ -3,264 +3,110 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1d4ed8" />
-  <title>SmartShala | શૈક્ષણિક પોર્ટલ, ટૂલ્સ અને દૈનિક આયોજન</title>
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>SmartShala | શૈક્ષણિક પોર્ટલ, ટૂલ્સ અને દૈનિક નોંધપોથી</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --primary: #1d4ed8;
-      --primary-dark: #1e3a8a;
-      --primary-light: #2563eb;
-      --accent: #f59e0b;
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-2: #eff6ff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #dbeafe;
-      --shadow: 0 8px 24px rgba(29, 78, 216, 0.09);
-    }
-
-    body.dark {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #172554;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #334155;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Noto Sans Gujarati', 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding-bottom: 48px;
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
-      color: #fff;
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 4px 16px rgba(30, 58, 138, 0.25);
-    }
-
-    .hi {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: #fff;
-    }
-
-    .logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.3rem;
-    }
-
-    .brand h1 { font-size: 1.15rem; font-weight: 800; line-height: 1.2; }
-    .brand p { font-size: 0.78rem; opacity: 0.92; }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .nav a {
-      color: #fff;
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 7px 13px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-    }
-
-    .nav a:hover { background: rgba(255, 255, 255, 0.26); }
-
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-
-    .container { max-width: 1040px; margin: 20px auto 0; padding: 0 14px; }
-
-    .hero {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
-    }
-
-    .hero h2 { font-size: 1.4rem; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
-    .hero p { color: var(--muted); font-size: 0.96rem; margin-bottom: 14px; }
-
-    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-
-    .btn {
-      display: inline-block;
-      text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-amber { background: var(--accent); color: #0f172a; }
-    .btn-outline { background: var(--surface-2); color: var(--primary); border: 1.5px solid var(--border); }
-
-    .sec-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      margin: 20px 0 12px;
-      color: var(--text);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      text-decoration: none;
-      color: var(--text);
-      box-shadow: var(--shadow);
-      transition: transform 0.16s ease, border-color 0.16s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .card:hover { transform: translateY(-3px); border-color: var(--primary-light); }
-    .card .ico { font-size: 2rem; line-height: 1; }
-    .card h3 { font-size: 1rem; font-weight: 800; color: var(--primary); }
-    .card p { font-size: 0.86rem; color: var(--muted); }
-
-    footer {
-      text-align: center;
-      margin-top: 34px;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
+    :root { --primary:#1d4ed8; --primary-dark:#1e3a8a; --primary-light:#2563eb; --accent:#f59e0b; --bg:#eef2ff; --surface:#fff; --surface-2:#eff6ff; --text:#0f172a; --muted:#475569; --border:#bfdbfe; --shadow:0 8px 22px rgba(30,58,138,.10); }
+    body.dark { --bg:#0f172a; --surface:#1e293b; --surface-2:#172554; --text:#f8fafc; --muted:#94a3b8; --border:#334155; --shadow:0 8px 22px rgba(0,0,0,.40); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Noto Sans Gujarati','Inter',sans-serif; background:var(--bg); color:var(--text); line-height:1.6; padding-bottom:56px; }
+    header { background:linear-gradient(135deg,#0f172a,var(--primary-dark),var(--primary-light)); color:#fff; padding:14px 16px; position:sticky; top:0; z-index:100; box-shadow:0 6px 18px rgba(15,23,42,.25); }
+    .hi { max-width:1080px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff; }
+    .logo { width:44px; height:44px; border-radius:14px; background:linear-gradient(135deg,#fbbf24,#f97316); color:#0f172a; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.35rem; box-shadow:0 4px 12px rgba(0,0,0,.2); }
+    .brand h1 { font-size:1.18rem; font-weight:800; line-height:1.15; } .brand p { font-size:.76rem; opacity:.92; }
+    .nav { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+    .nav a { color:#fff; text-decoration:none; font-size:.84rem; font-weight:700; padding:7px 12px; border-radius:999px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.26); }
+    .nav a.active,.nav a:hover { background:var(--accent); color:#0f172a; border-color:var(--accent); }
+    .icon-btn { width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.16); color:#fff; font-size:1rem; cursor:pointer; }
+    .container { max-width:1080px; margin:18px auto 0; padding:0 14px; }
+    .banner { background:linear-gradient(135deg,var(--primary-dark),#0284c7); color:#fff; border-radius:22px; padding:22px; box-shadow:var(--shadow); margin-bottom:16px; display:grid; gap:12px; }
+    .banner h2 { font-size:1.45rem; font-weight:800; } .banner p { font-size:.96rem; opacity:.96; max-width:820px; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; } .chip { background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.3); padding:5px 12px; border-radius:999px; font-size:.8rem; font-weight:700; }
+    .search-box { display:flex; gap:8px; margin:14px 0 18px; flex-wrap:wrap; }
+    .search-box input { flex:1; min-width:220px; padding:12px 15px; border-radius:14px; border:2px solid var(--border); background:var(--surface); color:var(--text); font-family:inherit; font-size:.96rem; outline:none; }
+    .filter-tabs { display:flex; gap:8px; flex-wrap:wrap; }
+    .ftab { padding:10px 14px; border-radius:12px; border:2px solid var(--border); background:var(--surface); color:var(--text); font-family:inherit; font-weight:800; font-size:.85rem; cursor:pointer; }
+    .ftab.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .sec-bar { padding:10px 15px; border-radius:14px; color:#fff; font-weight:800; font-size:1rem; margin:20px 0 12px; background:linear-gradient(135deg,var(--primary-dark),var(--primary-light)); }
+    .sec-bar.green { background:linear-gradient(135deg,#15803d,#0d9488); } .sec-bar.amber { background:linear-gradient(135deg,#b45309,#ea580c); } .sec-bar.purple { background:linear-gradient(135deg,#6d28d9,#9333ea); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:13px; }
+    .card { background:var(--surface); border:2px solid var(--border); border-radius:18px; padding:18px 16px; text-decoration:none; color:var(--text); box-shadow:var(--shadow); transition:transform .16s ease,border-color .16s ease; display:flex; flex-direction:column; gap:7px; }
+    .card:hover { transform:translateY(-3px); border-color:var(--primary-light); } .card .ico { font-size:2.1rem; line-height:1; } .card h3 { font-size:1.02rem; font-weight:800; color:var(--primary); } .card p { font-size:.86rem; color:var(--muted); }
+    .badge { align-self:flex-start; font-size:.74rem; font-weight:800; padding:3px 9px; border-radius:999px; background:var(--surface-2); color:var(--primary-dark); border:1px solid var(--border); }
+    .b-green { border-color:#86efac; } .b-amber { border-color:#fcd34d; } .b-pink { border-color:#f9a8d4; } .b-sky { border-color:#7dd3fc; } .b-purple { border-color:#c4b5fd; }
+    .quick-note { margin-top:22px; background:var(--surface); border:2px dashed var(--border); border-radius:18px; padding:16px; font-size:.9rem; color:var(--muted); }
+    footer { text-align:center; margin-top:34px; font-size:.86rem; color:var(--muted); }
   </style>
 </head>
 <body>
-  <header>
-    <div class="hi">
-      <a href="./index.html" class="brand">
-        <div class="logo">S</div>
-        <div>
-          <h1>SmartShala</h1>
-          <p>શિક્ષકો અને વિદ્યાર્થીઓ માટે ડિજિટલ મંચ</p>
-        </div>
-      </a>
-      <nav class="nav">
-        <a href="./tools.html">ટૂલ્સ (32+)</a>
-        <a href="./daily_plan.html">દૈનિક આયોજન</a>
-        <a href="./circulars.html">પરિપત્રો</a>
-        <button class="icon-btn" id="darkToggle" title="Dark Mode" aria-label="Dark Mode">🌙</button>
-      </nav>
-    </div>
-  </header>
-
+  <header><div class="hi">
+    <a href="./index.html" class="brand"><div class="logo">S</div><div><h1>SmartShala</h1><p>શિક્ષકો, વિદ્યાર્થીઓ અને શાળાકીય કામગીરી માટે પોર્ટલ</p></div></a>
+    <nav class="nav">
+      <a href="./index.html" class="active">હોમ</a><a href="./tools.html">ટૂલ્સ (32+)</a><a href="./daily_plan.html">દૈનિક નોંધપોથી</a><a href="./circulars.html">પરિપત્રો</a>
+      <button class="icon-btn" id="darkToggle" title="Dark Mode" aria-label="Dark Mode">🌙</button>
+    </nav>
+  </div></header>
   <main class="container">
-    <section class="hero">
+    <section class="banner">
       <h2>સ્માર્ટશાળા — ગુજરાત શૈક્ષણિક પોર્ટલ</h2>
-      <p>PM-POSHAN કેલ્ક્યુલેટર, પ્રશસ્તિપત્ર નિર્માતા, MCQ પ્રશ્નપત્ર જનરેટર, દૈનિક નોંધપોથી અને વિષયવાર અભ્યાસ સામગ્રી એક જ જગ્યાએ.</p>
-      <div class="hero-actions">
-        <a href="./tools.html" class="btn btn-amber">🛠️ 32+ ટૂલ્સ ખોલો</a>
-        <a href="./daily_plan.html" class="btn">📘 દૈનિક નોંધપોથી</a>
-        <a href="./circulars.html" class="btn btn-outline">📢 પરિપત્રો અને મંતવ્ય</a>
-      </div>
+      <p>દૈનિક નોંધપોથી, PM-POSHAN કેલ્ક્યુલેટર, પ્રશસ્તિપત્ર નિર્માતા, MCQ પ્રશ્નપત્ર જનરેટર, પરિપત્રો અને ઇન્ટરેક્ટિવ અભ્યાસ સામગ્રી એક જ જગ્યાએ.</p>
+      <div class="chips"><span class="chip">🍲 PM-POSHAN ગણતરી</span><span class="chip">🏆 Certificate Maker</span><span class="chip">📝 ઓટો MCQ પેપર</span><span class="chip">📘 દૈનિક આયોજન</span><span class="chip">📢 પરિપત્રો અને મંતવ્ય</span><span class="chip">🌙 Dark Mode</span></div>
     </section>
-
-    <h3 class="sec-title">મુખ્ય વિભાગો</h3>
-    <div class="grid">
-      <a href="./tools.html" class="card">
-        <div class="ico">🧮</div>
-        <h3>SmartShala Tools (32+)</h3>
-        <p>PM-POSHAN હિસાબ, Certificate Maker, ઓટો MCQ પેપર, Result/Grade અને ઉપયોગી કેલ્ક્યુલેટર.</p>
-      </a>
-
-      <a href="./daily_plan.html" class="card">
-        <div class="ico">🗓️</div>
-        <h3>દૈનિક આયોજન / નોંધપોથી</h3>
-        <p>વર્ગખંડ શિક્ષણ, પ્રવૃત્તિઓ અને દૈનિક નોંધ માટેનું આયોજન.</p>
-      </a>
-
-      <a href="./circulars.html" class="card">
-        <div class="ico">📄</div>
-        <h3>પરિપત્રો અને મંતવ્ય</h3>
-        <p>શાળાકીય સૂચનાઓ, માર્ગદર્શિકા અને અપડેટ્સ.</p>
-      </a>
-
-      <a href="./std6_ss_new.html" class="card">
-        <div class="ico">🌍</div>
-        <h3>ધોરણ ૬ — સામાજિક વિજ્ઞાન</h3>
-        <p>નવા અભ્યાસક્રમ મુજબના પાઠ, પ્રશ્નો અને અભ્યાસ સામગ્રી.</p>
-      </a>
+    <div class="search-box">
+      <input type="text" id="homeSearch" placeholder="🔍 વિભાગ કે ટૂલ શોધો (દા.ત. POSHAN, Certificate, MCQ, નોંધપોથી, બંધારણ, સૂર્ય)..." oninput="applyFilter()" />
+      <div class="filter-tabs">
+        <button class="ftab active" data-cat="all" onclick="setCat('all', this)">બધું</button>
+        <button class="ftab" data-cat="teacher" onclick="setCat('teacher', this)">શિક્ષક ટૂલ્સ</button>
+        <button class="ftab" data-cat="study" onclick="setCat('study', this)">અભ્યાસ અને નોંધ</button>
+      </div>
     </div>
-
-    <footer>
-      Created by <strong>Mahesh Chaudhari</strong> | SmartShala
-    </footer>
+    <div class="sec-bar green">🏫 શિક્ષક અને શાળાકીય ઉપયોગી વિભાગો</div>
+    <div class="grid">
+      <a href="./tools.html" class="card b-green" data-cat="teacher"><span class="badge">32+ Tools</span><div class="ico">🛠️</div><h3>SmartShala Tools</h3><p>PM-POSHAN કેલ્ક્યુલેટર, Certificate Maker, ઓટો MCQ પેપર, Result/Grade અને હાજરી ટકાવારી.</p></a>
+      <a href="./daily_plan.html" class="card b-sky" data-cat="study"><span class="badge">રોજિંદું</span><div class="ico">📘</div><h3>દૈનિક આયોજન / નોંધપોથી</h3><p>વર્ગખંડ શિક્ષણ, પ્રવૃત્તિઓ, નિપુણ કાર્યક્રમ અને દૈનિક નોંધ માટેનું પેજ.</p></a>
+      <a href="./circulars.html" class="card b-amber" data-cat="teacher"><span class="badge">અપડેટ્સ</span><div class="ico">📢</div><h3>પરિપત્રો અને મંતવ્ય</h3><p>શિક્ષણ વિભાગના પરિપત્રો, સૂચનાઓ અને શાળાકીય માર્ગદર્શિકા.</p></a>
+    </div>
+    <div class="sec-bar amber">📚 અભ્યાસક્રમ, ક્વિઝ અને વિષયવાર સામગ્રી</div>
+    <div class="grid">
+      <a href="./std6_ss_new.html" class="card b-pink" data-cat="study"><span class="badge">નવો અભ્યાસક્રમ</span><div class="ico">🌍</div><h3>ધોરણ ૬ — સામાજિક વિજ્ઞાન</h3><p>નવા પાઠ્યપુસ્તક મુજબના મુદ્દા, પ્રશ્નો અને અભ્યાસ સામગ્રી.</p></a>
+      <a href="./tools.html" class="card b-amber" data-cat="teacher"><span class="badge">A4 Print</span><div class="ico">📝</div><h3>ઓટો MCQ પ્રશ્નપત્ર</h3><p>ધોરણ ૬–૮ સામાજિક વિજ્ઞાન, હિન્દી અને સામાન્ય જ્ઞાનના પ્રશ્નપત્ર + આન્સર-કી.</p></a>
+      <a href="./tools.html" class="card b-green" data-cat="teacher"><span class="badge">PNG</span><div class="ico">🏆</div><h3>ઇન્સ્ટન્ટ પ્રશસ્તિપત્ર</h3><p>શાળા અને વિદ્યાર્થીની વિગતો ભરીને તરત PNG સર્ટિફિકેટ બનાવો.</p></a>
+    </div>
+    <div class="sec-bar purple">🎨 ઇન્ટરેક્ટિવ કોમિક અને ક્વિઝ બંડલ (જો ફાઇલ અપલોડ કરો ત્યારે સક્રિય)</div>
+    <div class="grid">
+      <a href="./std8_constitution.html" class="card b-purple" data-cat="study"><span class="badge">ધોરણ ૮</span><div class="ico">⚖️</div><h3>આપણું બંધારણ (કોમિક + ક્વિઝ)</h3><p>૧૧-પેજ કોમિક, માઈન્ડ-મેપ, વર્કશીટ અને ૧૫-પ્રશ્નની ક્વિઝ.</p></a>
+      <a href="./surya_parivar.html" class="card b-sky" data-cat="study"><span class="badge">ધોરણ ૮</span><div class="ico">🪐</div><h3>સૂર્ય અને તેનો પરિવાર</h3><p>સૌરમંડળ કોમિક બંડલ અને ઇન્ટરેક્ટિવ ક્વિઝ.</p></a>
+    </div>
+    <div class="quick-note"><strong>નોંધ:</strong> <code>sitemap.xml</code> અને Google Search Console માટે <code>daily_plan.html</code>, <code>tools.html</code>, <code>circulars.html</code> સાથે આ હોમ પેજ સુસંગત છે. જો <code>std8_constitution.html</code> કે <code>surya_parivar.html</code> હજી અપલોડ ન કર્યાં હોય તો પહેલાં તે ફાઇલો રિપોઝિટરીમાં ઉમેરજો.</div>
+    <footer>Created by <strong>Mahesh Chaudhari</strong> | SmartShala</footer>
   </main>
-
   <script>
     const darkBtn = document.getElementById('darkToggle');
-    if (localStorage.getItem('smartshala_dark') === '1') {
-      document.body.classList.add('dark');
-      darkBtn.textContent = '☀️';
-    }
+    if (localStorage.getItem('smartshala_dark') === '1') { document.body.classList.add('dark'); darkBtn.textContent = '☀️'; }
     darkBtn.addEventListener('click', () => {
       const isDark = document.body.classList.toggle('dark');
       darkBtn.textContent = isDark ? '☀️' : '🌙';
       localStorage.setItem('smartshala_dark', isDark ? '1' : '0');
     });
+    let activeCat = 'all';
+    function setCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilter();
+    }
+    function applyFilter() {
+      const q = document.getElementById('homeSearch').value.trim().toLowerCase();
+      document.querySelectorAll('.card').forEach(card => {
+        const catOk = activeCat === 'all' || card.dataset.cat === activeCat;
+        const txtOk = !q || card.textContent.toLowerCase().includes(q);
+        card.style.display = (catOk && txtOk) ? 'flex' : 'none';
+      });
+    }
   </script>
 </body>
 </html>
