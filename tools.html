@@ -1,447 +1,135 @@
 <!DOCTYPE html>
 <html lang="gu">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1d4ed8" />
-  <title>SmartShala | 32+ Free Online Tools</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--primary:#1d4ed8;--primary-light:#2563eb;--primary-dark:#1e3a8a;--accent:#f59e0b;--bg:#f1f5f9;--surface:#fff;--surface-2:#eff6ff;--text:#0f172a;--muted:#475569;--border:#dbeafe;--shadow:0 6px 18px rgba(29,78,216,.09)}
-    body.dark{--bg:#0f172a;--surface:#1e293b;--surface-2:#172554;--text:#f8fafc;--muted:#94a3b8;--border:#334155;--shadow:0 6px 18px rgba(0,0,0,.35)}
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:'Noto Sans Gujarati','Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding-bottom:48px}
-    header{background:linear-gradient(135deg,var(--primary-dark),var(--primary-light));color:#fff;padding:12px 16px;position:sticky;top:0;z-index:100;box-shadow:0 4px 14px rgba(30,58,138,.25)}
-    .hi{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
-    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
-    .logo{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem}
-    .brand h1{font-size:1.1rem;font-weight:800;line-height:1.15}
-    .brand p{font-size:.72rem;opacity:.9}
-    .h-acts{display:flex;align-items:center;gap:8px}
-    .home-btn{background:rgba(255,255,255,.18);color:#fff;text-decoration:none;padding:7px 13px;border-radius:999px;font-size:.82rem;font-weight:700;border:1px solid rgba(255,255,255,.35)}
-    .icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.16);color:#fff;font-size:1rem;cursor:pointer}
-    .container{max-width:980px;margin:16px auto 0;padding:0 14px}
-    .search-bar{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);font-family:inherit;font-size:.95rem;margin-bottom:6px;outline:none}
-    .cat-bar{color:#fff;padding:10px 14px;border-radius:12px;font-weight:800;font-size:.96rem;margin:18px 0 12px;display:flex;align-items:center;gap:8px}
-    .c-indigo{background:linear-gradient(135deg,#1e3a8a,#2563eb)}
-    .c-purple{background:linear-gradient(135deg,#7c3aed,#9333ea)}
-    .c-red{background:linear-gradient(135deg,#dc2626,#ef4444)}
-    .c-teal{background:linear-gradient(135deg,#0284c7,#0891b2)}
-    .c-green{background:linear-gradient(135deg,#15803d,#16a34a)}
-    .c-orange{background:linear-gradient(135deg,#d97706,#ea580c)}
-    .tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-    @media(min-width:680px){.tgrid{grid-template-columns:repeat(4,1fr)}}
-    .tcard{background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:15px 10px;text-align:center;box-shadow:var(--shadow);cursor:pointer;transition:transform .16s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
-    .tcard:hover{transform:translateY(-3px);border-color:var(--primary-light)}
-    .tcard .ico{font-size:1.95rem;line-height:1}
-    .tcard h4{font-size:.87rem;font-weight:800;color:var(--text)}
-    .tcard small{color:var(--muted);font-weight:600;font-size:.73rem}
-    .b-blue{border-color:#93c5fd}.b-amber{border-color:#fdba74}.b-green{border-color:#86efac}.b-pink{border-color:#f9a8d4}.b-yellow{border-color:#fde047}
-    .mb{position:fixed;inset:0;background:rgba(15,23,42,.68);display:none;align-items:center;justify-content:center;padding:12px;z-index:250}
-    .mb.open{display:flex}
-    .modal{background:var(--surface);color:var(--text);width:100%;max-width:580px;max-height:90vh;overflow-y:auto;border-radius:18px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-    .mh{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--border);padding-bottom:10px;margin-bottom:14px;position:sticky;top:0;background:var(--surface);z-index:10}
-    .mt{font-size:1.05rem;font-weight:800;color:var(--primary)}
-    .cb{background:var(--bg);color:var(--text);border:none;width:34px;height:34px;border-radius:50%;font-size:1.1rem;cursor:pointer}
-    .field{margin-bottom:11px}
-    .field label{display:block;font-size:.82rem;font-weight:700;margin-bottom:4px;color:var(--muted)}
-    .field input,.field select,.field textarea{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);font-family:inherit;font-size:.94rem}
-    .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .btn{width:100%;padding:11px;border-radius:11px;border:none;background:var(--primary);color:#fff;font-family:inherit;font-size:.94rem;font-weight:800;cursor:pointer;margin-top:4px}
-    .btn-amber{background:var(--accent);color:#0f172a}
-    .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-    .btn-sm{flex:1;min-width:100px;padding:9px;border-radius:9px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--primary);font-family:inherit;font-size:.82rem;font-weight:800;cursor:pointer}
-    .res{margin-top:12px;padding:12px;border-radius:12px;background:var(--surface-2);border:1.5px solid var(--primary-light);font-weight:700;font-size:.92rem;line-height:1.65}
-    .big-timer{font-size:2.3rem;font-weight:800;text-align:center;color:var(--primary);padding:14px;background:var(--bg);border-radius:14px;margin-bottom:10px;letter-spacing:1px}
-    footer{text-align:center;margin-top:28px;font-size:.82rem;color:var(--muted)}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b75">
+<title>SmartShala Tools Pro | Created by Mahesh Chaudhari</title>
+<style>
+:root{--navy:#123b75;--blue:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#64748b;--line:#dbe4f0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Gujarati",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(125deg,#102b55,#2563eb);color:#fff;padding:28px 16px 24px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(25px,5vw,38px)}header p{margin:4px auto;max-width:720px;opacity:.92}
+.wrap{max-width:1100px;margin:auto;padding:18px 14px 40px}
+.notice{background:#fff7df;border:1px solid #f5d98b;border-radius:12px;padding:12px 14px;margin:0 0 18px;font-size:14px}
+.search{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;font-size:16px;margin-bottom:18px;background:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 3px 12px #142b4b0a}
+.card h3{margin:0 0 7px;font-size:18px}.card p{margin:0 0 13px;color:var(--muted);font-size:13px;min-height:36px}
+button,.btn{border:0;border-radius:9px;background:var(--blue);color:#fff;padding:10px 13px;font-size:14px;font-weight:650;cursor:pointer}
+button.secondary{background:#e8efff;color:#17418b}button:active{transform:scale(.98)}
+.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:18px;box-shadow:0 5px 20px #142b4b0c}
+.panel.active{display:block}.panel h2{margin:0 0 14px;color:var(--navy)}
+label{display:block;font-weight:600;margin:10px 0 5px;font-size:14px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:#fff}
+textarea{min-height:90px;resize:vertical}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.output{margin-top:14px;background:#f1f5f9;border-radius:10px;padding:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{font-size:12px;color:var(--muted)}.hidden{display:none!important}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+@media print{header,.wrap>.notice,.search,.grid,.panel:not(.active),.actions,.close,footer{display:none!important}.panel.active{display:block;border:0;box-shadow:none}}
+</style>
 </head>
 <body>
 <header>
-  <div class="hi">
-    <a href="./index.html" class="brand">
-      <div class="logo">S</div>
-      <div><h1>SmartShala Tools (32+)</h1><p>શિક્ષકો, વિદ્યાર્થીઓ અને રોજિંદા ઉપયોગ માટે મફત ટૂલ્સ</p></div>
-    </a>
-    <div class="h-acts">
-      <a href="./index.html" class="home-btn">← હોમ પેજ</a>
-      <button class="icon-btn" id="darkToggle" title="Dark Mode">🌙</button>
-    </div>
-  </div>
+<h1>🎓 SmartShala Tools Pro</h1>
+<p>શિક્ષકો અને વિદ્યાર્થીઓ માટે ઉપયોગી ડિજિટલ ટૂલ્સ</p>
+<p class="small" style="color:#e6efff">Created by Mahesh Chaudhari</p>
 </header>
-
-<main class="container">
-  <input type="text" id="toolSearch" class="search-bar" placeholder="🔍 ટૂલ શોધો (PM-POSHAN, Certificate, Paper, Result, Age, EMI, QR)..." oninput="filterTools()" />
-
-  <div class="cat-bar c-indigo">🏫 School, Teacher & Student Tools</div>
-  <div class="tgrid">
-    <div class="tcard b-green" onclick="openTool('pmPoshan')"><div class="ico">🍲</div><h4>PM-POSHAN કેલ્ક્યુલેટર<br><small>મધ્યાહ્ન ભોજન અનાજ-દાળ</small></h4></div>
-    <div class="tcard b-amber" onclick="openTool('certMaker')"><div class="ico">🏆</div><h4>Certificate Maker<br><small>પ્રશસ્તિપત્ર બનાવો (PNG)</small></h4></div>
-    <div class="tcard b-pink" onclick="openTool('paperGen')"><div class="ico">📝</div><h4>ઓટો પ્રશ્નપત્ર જનરેટર<br><small>A4 MCQ પેપર + આન્સર-કી</small></h4></div>
-    <div class="tcard b-blue" onclick="openTool('resultCalc')"><div class="ico">🎓</div><h4>Result & Grade<br><small>પરિણામ અને ગ્રેડ</small></h4></div>
-    <div class="tcard b-amber" onclick="openTool('attCalc')"><div class="ico">📋</div><h4>Attendance %<br><small>હાજરી ટકાવારી</small></h4></div>
-    <div class="tcard b-green" onclick="openTool('randPick')"><div class="ico">🎲</div><h4>Random Roll Picker<br><small>ક્વિઝ માટે નંબર</small></h4></div>
-    <div class="tcard b-pink" onclick="openTool('studyTimer')"><div class="ico">⏱️</div><h4>Exam Timer<br><small>ટાઈમર / સ્ટોપવૉચ</small></h4></div>
-    <div class="tcard b-yellow" onclick="openTool('tablesGen')"><div class="ico">✖️</div><h4>Multiplication Tables<br><small>ઘડિયા (1–100)</small></h4></div>
-    <div class="tcard b-blue" onclick="openTool('numWords')"><div class="ico">🔢</div><h4>Number to Words<br><small>રકમ શબ્દોમાં</small></h4></div>
-  </div>
-
-  <div class="cat-bar c-purple">🖼️ Image Tools</div>
-  <div class="tgrid">
-    <div class="tcard b-blue" onclick="openTool('imgConvert')"><div class="ico">🔄</div><h4>Image Converter<br><small>PNG / JPG / WEBP</small></h4></div>
-    <div class="tcard b-amber" onclick="openTool('imgCompress')"><div class="ico">🗜️</div><h4>Image Compressor<br><small>KB ઘટાડો</small></h4></div>
-    <div class="tcard b-green" onclick="openTool('imgResize')"><div class="ico">📏</div><h4>Image Resizer<br><small>સાઇઝ બદલો</small></h4></div>
-    <div class="tcard b-pink" onclick="openTool('imgCrop')"><div class="ico">✂️</div><h4>Image Cropper<br><small>સ્ક્વેર / પાસપોર્ટ</small></h4></div>
-  </div>
-
-  <div class="cat-bar c-red">📄 PDF, Text & Document Tools</div>
-  <div class="tgrid">
-    <div class="tcard b-pink" onclick="openTool('imgToPdf')"><div class="ico">📄</div><h4>Image to PDF<br><small>ફોટામાંથી PDF</small></h4></div>
-    <div class="tcard b-amber" onclick="openTool('wordCount')"><div class="ico">✍️</div><h4>Word Counter<br><small>શબ્દો અને અક્ષરો</small></h4></div>
-    <div class="tcard b-blue" onclick="openTool('caseConv')"><div class="ico">🔠</div><h4>Case Converter<br><small>UPPER / lower / Title</small></h4></div>
-    <div class="tcard b-green" onclick="openTool('ttsTool')"><div class="ico">🔊</div><h4>Text to Speech<br><small>લખાણ વાંચી સંભળાવે</small></h4></div>
-  </div>
-
-  <div class="cat-bar c-teal">📐 Math & Utility</div>
-  <div class="tgrid">
-    <div class="tcard b-blue" onclick="openTool('ageCalc')"><div class="ico">📅</div><h4>Age Calculator<br><small>ઉંમર ગણતરી</small></h4></div>
-    <div class="tcard b-amber" onclick="openTool('bmiCalc')"><div class="ico">⚖️</div><h4>BMI Calculator<br><small>વજન અને ઊંચાઈ</small></h4></div>
-    <div class="tcard b-green" onclick="openTool('pctCalc')"><div class="ico">%</div><h4>Percentage<br><small>ટકાવારી</small></h4></div>
-    <div class="tcard b-pink" onclick="openTool('dateDiff')"><div class="ico">⏳</div><h4>Date Difference<br><small>દિવસ ગણતરી</small></h4></div>
-    <div class="tcard b-yellow" onclick="openTool('unitConv')"><div class="ico">📐</div><h4>Unit Converter<br><small>એકમ પરિવર્તક</small></h4></div>
-    <div class="tcard b-blue" onclick="openTool('sciCalc')"><div class="ico">🧮</div><h4>Quick Calculator<br><small>ઝડપી ગણતરી</small></h4></div>
-  </div>
-
-  <div class="cat-bar c-green">💰 Financial Calculators</div>
-  <div class="tgrid">
-    <div class="tcard b-blue" onclick="openTool('emiCalc')"><div class="ico">🏦</div><h4>Loan EMI<br><small>લોન હપ્તો</small></h4></div>
-    <div class="tcard b-amber" onclick="openTool('ciCalc')"><div class="ico">📈</div><h4>Compound Interest<br><small>ચક્રવૃદ્ધિ વ્યાજ</small></h4></div>
-    <div class="tcard b-green" onclick="openTool('fdCalc')"><div class="ico">💰</div><h4>Fixed Deposit<br><small>FD વળતર</small></h4></div>
-    <div class="tcard b-pink" onclick="openTool('sipCalc')"><div class="ico">📊</div><h4>SIP Return<br><small>SIP કેલ્ક્યુલેટર</small></h4></div>
-    <div class="tcard b-yellow" onclick="openTool('gstCalc')"><div class="ico">🧾</div><h4>GST Calculator<br><small>5/12/18/28%</small></h4></div>
-    <div class="tcard b-blue" onclick="openTool('taxCalc')"><div class="ico">🏛️</div><h4>Income Tax<br><small>અંદાજિત ટેક્સ</small></h4></div>
-  </div>
-
-  <div class="cat-bar c-orange">🛠️ Utilities</div>
-  <div class="tgrid">
-    <div class="tcard b-blue" onclick="openTool('qrGen')"><div class="ico">📱</div><h4>QR Generator<br><small>QR કોડ</small></h4></div>
-    <div class="tcard b-amber" onclick="openTool('passGen')"><div class="ico">🔐</div><h4>Password Maker<br><small>મજબૂત પાસવર્ડ</small></h4></div>
-    <div class="tcard b-green" onclick="openTool('langTrans')"><div class="ico">🌐</div><h4>Translator<br><small>ગુજરાતી ↔ English</small></h4></div>
-  </div>
-
-  <footer>Created by <strong>Mahesh Chaudhari</strong> | SmartShala</footer>
-</main>
-
-<div class="mb" id="mb">
-  <div class="modal">
-    <div class="mh">
-      <div class="mt" id="mt">Tool</div>
-      <button class="cb" id="cb">✕</button>
-    </div>
-    <div id="mbody"></div>
-  </div>
+<main class="wrap">
+<div class="notice">ℹ️ આ પેજના મુખ્ય ટૂલ્સ બ્રાઉઝરમાં જ કામ કરે છે. શ્રેષ્ઠ પરિણામ માટે ફાઇલને <b>Google Chrome</b>માં ખોલો. PDF/પ્રિન્ટ માટે બ્રાઉઝરનું Print → Save as PDF વાપરો.</div>
+<input id="search" class="search" placeholder="🔎 ટૂલ શોધો... (જેમ કે MCQ, BMI, પ્રમાણપત્ર)" oninput="filterCards()">
+<div class="grid" id="cards">
+<div class="card" data-key="mcq પ્રશ્નપત્ર quiz"><h3>📝 MCQ પ્રશ્નપત્ર</h3><p>પ્રશ્નો અને વિકલ્પો લખીને પ્રિન્ટ કરી શકાય તેવું પેપર બનાવો.</p><button onclick="openTool('mcq')">ટૂલ ખોલો</button></div>
+<div class="card" data-key="certificate પ્રમાણપત્ર"><h3>🏅 પ્રમાણપત્ર બનાવો</h3><p>વિદ્યાર્થીનું નામ અને પ્રસંગ દાખલ કરીને પ્રમાણપત્ર તૈયાર કરો.</p><button onclick="openTool('certificate')">ટૂલ ખોલો</button></div>
+<div class="card" data-key="attendance હાજરી"><h3>📋 હાજરી ગણતરી</h3><p>કુલ દિવસ અને હાજરીના દિવસ પરથી ટકાવારી મેળવો.</p><button onclick="openTool('attendance')">ટૂલ ખોલો</button></div>
+<div class="card" data-key="marks પરિણામ ગુણ"><h3>📊 ગુણ ટકાવારી</h3><p>મેળવેલ ગુણ અને કુલ ગુણ પરથી ટકા અને ગ્રેડ મેળવો.</p><button onclick="openTool('marks')">ટૂલ ખોલો</button></div>
+<div class="card" data-key="bmi શરીર"><h3>⚖️ BMI કેલ્ક્યુલેટર</h3><p>ઊંચાઈ અને વજન પરથી BMI ગણો.</p><button onclick="openTool('bmi')">ટૂલ ખોલો</button></div>
+<div class="card" data-key="age ઉંમર જન્મ તારીખ"><h3>🎂 ઉંમર ગણતરી</h3><p>જન્મતારીખ પ્રમાણે વર્ષ, મહિના અને દિવસમાં ઉંમર.</p><button onclick="openTool('age')">ટૂલ ખોલો</button></div>
+<div class="card" data-key="percentage ટકા"><h3>％ ટકાવારી કેલ્ક્યુલેટર</h3><p>કોઈપણ સંખ્યાની ટકાવારી ગણો.</p><button onclick="openTool('percent')">ટૂલ ખોલો</button></div>
+<div class="card" data-key="average સરેરાશ"><h3>➗ સરેરાશ</h3><p>ઘણી સંખ્યાઓની સરેરાશ મેળવો.</p><button onclick="openTool('average')">ટૂલ ખોલો</button></div>
+<div class="card" data-key="unit એકમ રૂપાંતર"><h3>📏 એકમ રૂપાંતર</h3><p>મીટર, સેન્ટીમીટર, કિલોમીટર અને ગ્રામ/કિલોગ્રામ.</p><button onclick="openTool('units')">ટૂલ ખોલો</button></div>
+<div class="card" data-key="text word character શબ્દ અક્ષર"><h3>🔤 શબ્દ અને અક્ષર ગણતરી</h3><p>ગુજરાતી સહિત લખાણના શબ્દો અને અક્ષરો ગણો.</p><button onclick="openTool('text')">ટૂલ ખોલો</button></div>
+<div class="card" data-key="case uppercase lowercase"><h3>🔠 લખાણ Upper/Lowercase</h3><p>અંગ્રેજી લખાણના અક્ષરોનું case બદલો.</p><button onclick="openTool('case')">ટૂલ ખોલો</button></div>
+<div class="card" data-key="timer stopwatch સમય"><h3>⏱️ સ્ટોપવોચ</h3><p>સમય શરૂ, રોકો અને ફરીથી શરૂ કરો.</p><button onclick="openTool('stopwatch')">ટૂલ ખોલો</button></div>
+<div class="card" data-key="countdown timer કાઉન્ટડાઉન"><h3>⏳ કાઉન્ટડાઉન ટાઈમર</h3><p>મિનિટ અને સેકન્ડ પ્રમાણે ટાઈમર ચલાવો.</p><button onclick="openTool('countdown')">ટૂલ ખોલો</button></div>
+<div class="card" data-key="random number રેન્ડમ"><h3>🎲 રેન્ડમ નંબર</h3><p>આપેલી મર્યાદામાંથી રેન્ડમ નંબર મેળવો.</p><button onclick="openTool('random')">ટૂલ ખોલો</button></div>
+<div class="card" data-key="password પાસવર્ડ"><h3>🔐 પાસવર્ડ જનરેટર</h3><p>મજબૂત રેન્ડમ પાસવર્ડ બનાવો.</p><button onclick="openTool('password')">ટૂલ ખોલો</button></div>
+<div class="card" data-key="qr code ક્યુઆર"><h3>🔳 QR કોડ</h3><p>લિંક અથવા લખાણ માટે QR કોડ બનાવો (ઇન્ટરનેટ જરૂરી).</p><button onclick="openTool('qr')">ટૂલ ખોલો</button></div>
+<div class="card" data-key="image resize compress ફોટો"><h3>🖼️ ઈમેજ રિસાઈઝ</h3><p>ફોટોનું માપ બદલો અને JPG/PNG તરીકે સાચવો.</p><button onclick="openTool('image')">ટૂલ ખોલો</button></div>
+<div class="card" data-key="notes નોંધ"><h3>📒 ઝડપી નોંધ</h3><p>નોંધ લખો, કોપી કરો અથવા ટેક્સ્ટ ફાઇલ ડાઉનલોડ કરો.</p><button onclick="openTool('notes')">ટૂલ ખોલો</button></div>
 </div>
 
+<section class="panel" id="mcq"><button class="secondary close" onclick="closeTools()">← પાછા</button><h2>📝 MCQ પ્રશ્નપત્ર</h2><label>શાળાનું નામ</label><input id="mcqSchool" value="સેગુવાડા પ્રાથમિક શાળા"><div class="row"><div><label>વિષય</label><input id="mcqSubject" placeholder="વિષય"></div><div><label>ધોરણ</label><input id="mcqClass" placeholder="ધોરણ"></div></div><label>પ્રશ્નો (દરેક પ્રશ્ન નવી લાઇનમાં; વિકલ્પો અલગ લાઇનમાં લખો)</label><textarea id="mcqText" placeholder="પ્ર.1 ભારતની રાજધાની કઈ છે?\nA) અમદાવાદ  B) દિલ્હી  C) મુંબઈ  D) સુરત"></textarea><div class="actions"><button onclick="makeMCQ()">પેપર તૈયાર કરો</button><button class="secondary" onclick="printOutput('mcqOut')">પ્રિન્ટ / PDF</button></div><div id="mcqOut" class="output"></div></section>
+
+<section class="panel" id="certificate"><button class="secondary close" onclick="closeTools()">← પાછા</button><h2>🏅 પ્રમાણપત્ર બનાવો</h2><label>વિદ્યાર્થીનું નામ</label><input id="certName" placeholder="વિદ્યાર્થીનું પૂરું નામ"><label>પ્રસંગ / સિદ્ધિ</label><input id="certEvent" value="ઉત્તમ કામગીરી બદલ"><label>શાળાનું નામ</label><input id="certSchool" value="સેગુવાડા પ્રાથમિક શાળા"><label>તારીખ</label><input id="certDate" type="date"><div class="actions"><button onclick="makeCertificate()">પ્રમાણપત્ર જુઓ</button><button class="secondary" onclick="printOutput('certOut')">પ્રિન્ટ / PDF</button></div><div id="certOut" class="output"></div></section>
+
+<section class="panel" id="attendance"><button class="secondary close" onclick="closeTools()">← પાછા</button><h2>📋 હાજરી ગણતરી</h2><div class="row"><div><label>કુલ કાર્યદિવસ</label><input id="attTotal" type="number" min="0"></div><div><label>હાજર દિવસ</label><input id="attPresent" type="number" min="0"></div></div><button onclick="calcAttendance()">ગણતરી કરો</button><div id="attOut" class="output"></div></section>
+
+<section class="panel" id="marks"><button class="secondary close" onclick="closeTools()">← પાછા</button><h2>📊 ગુણ ટકાવારી</h2><div class="row"><div><label>મેળવેલ ગુણ</label><input id="markGot" type="number" min="0"></div><div><label>કુલ ગુણ</label><input id="markTotal" type="number" min="1"></div></div><button onclick="calcMarks()">પરિણામ જુઓ</button><div id="markOut" class="output"></div></section>
+
+<section class="panel" id="bmi"><button class="secondary close" onclick="closeTools()">← પાછા</button><h2>⚖️ BMI કેલ્ક્યુલેટર</h2><div class="row"><div><label>વજન (કિલોગ્રામ)</label><input id="bmiWeight" type="number" step=".1"></div><div><label>ઊંચાઈ (સેન્ટીમીટર)</label><input id="bmiHeight" type="number" step=".1"></div></div><button onclick="calcBMI()">BMI ગણો</button><div id="bmiOut" class="output"></div><p class="small">નોંધ: BMI માત્ર સામાન્ય સ્ક્રીનિંગ માપ છે; બાળકો, ગર્ભાવસ્થા અને ખાસ આરોગ્ય પરિસ્થિતિમાં તેનું અર્થઘટન અલગ હોય છે.</p></section>
+
+<section class="panel" id="age"><button class="secondary close" onclick="closeTools()">← પાછા</button><h2>🎂 ઉંમર ગણતરી</h2><label>જન્મ તારીખ</label><input id="birthDate" type="date"><button onclick="calcAge()">ઉંમર ગણો</button><div id="ageOut" class="output"></div></section>
+
+<section class="panel" id="percent"><button class="secondary close" onclick="closeTools()">← પાછા</button><h2>％ ટકાવારી</h2><div class="row"><div><label>સંખ્યા</label><input id="pctBase" type="number"></div><div><label>ટકા (%)</label><input id="pctRate" type="number"></div></div><button onclick="calcPercent()">ગણો</button><div id="pctOut" class="output"></div></section>
+
+<section class="panel" id="average"><button class="secondary close" onclick="closeTools()">← પાછા</button><h2>➗ સરેરાશ</h2><label>સંખ્યાઓ (કોમા અથવા જગ્યા વડે અલગ કરો)</label><input id="avgNums" placeholder="10, 20, 30, 40"><button onclick="calcAverage()">સરેરાશ ગણો</button><div id="avgOut" class="output"></div></section>
+
+<section class="panel" id="units"><button class="secondary close" onclick="closeTools()">← પાછા</button><h2>📏 એકમ રૂપાંતર</h2><div class="row"><div><label>મૂલ્ય</label><input id="unitVal" type="number"></div><div><label>રૂપાંતર</label><select id="unitType"><option value="mcm">મીટર → સેન્ટીમીટર</option><option value="cmm">સેન્ટીમીટર → મીટર</option><option value="km m">કિલોમીટર → મીટર</option><option value="mkm">મીટર → કિલોમીટર</option><option value="kg g">કિલોગ્રામ → ગ્રામ</option><option value="gkg">ગ્રામ → કિલોગ્રામ</option><option value="lml">લિટર → મિલિલિટર</option><option value="mll">મિલિલિટર → લિટર</option></select></div></div><button onclick="convertUnit()">રૂપાંતર કરો</button><div id="unitOut" class="output"></div></section>
+
+<section class="panel" id="text"><button class="secondary close" onclick="closeTools()">← પાછા</button><h2>🔤 શબ્દ અને અક્ષર ગણતરી</h2><textarea id="textCount" placeholder="અહીં લખાણ લખો..."></textarea><button onclick="countText()">ગણતરી કરો</button><div id="textOut" class="output"></div></section>
+
+<section class="panel" id="case"><button class="secondary close" onclick="closeTools()">← પાછા</button><h2>🔠 લખાણ Case Converter</h2><textarea id="caseText" placeholder="Enter English text..."></textarea><div class="actions"><button onclick="changeCase('upper')">UPPERCASE</button><button onclick="changeCase('lower')">lowercase</button><button class="secondary" onclick="changeCase('title')">Title Case</button></div><div id="caseOut" class="output"></div></section>
+
+<section class="panel" id="stopwatch"><button class="secondary close" onclick="closeTools()">← પાછા</button><h2>⏱️ સ્ટોપવોચ</h2><div id="swDisplay" style="font-size:38px;font-weight:800;margin:15px 0">00:00.0</div><div class="actions"><button onclick="swStart()">શરૂ</button><button onclick="swPause()">રોકો</button><button class="secondary" onclick="swReset()">રીસેટ</button></div></section>
+
+<section class="panel" id="countdown"><button class="secondary close" onclick="closeTools()">← પાછા</button><h2>⏳ કાઉન્ટડાઉન ટાઈમર</h2><div class="row"><div><label>મિનિટ</label><input id="cdMin" type="number" min="0" value="1"></div><div><label>સેકન્ડ</label><input id="cdSec" type="number" min="0" max="59" value="0"></div></div><div id="cdDisplay" style="font-size:36px;font-weight:800;margin:14px 0">01:00</div><div class="actions"><button onclick="cdStart()">શરૂ / ચાલુ</button><button onclick="cdPause()">રોકો</button><button class="secondary" onclick="cdReset()">રીસેટ</button></div></section>
+
+<section class="panel" id="random"><button class="secondary close" onclick="closeTools()">← પાછા</button><h2>🎲 રેન્ડમ નંબર</h2><div class="row"><div><label>ન્યૂનતમ</label><input id="randMin" type="number" value="1"></div><div><label>મહત્તમ</label><input id="randMax" type="number" value="100"></div></div><button onclick="randomNum()">નંબર મેળવો</button><div id="randOut" class="output"></div></section>
+
+<section class="panel" id="password"><button class="secondary close" onclick="closeTools()">← પાછા</button><h2>🔐 પાસવર્ડ જનરેટર</h2><label>પાસવર્ડની લંબાઈ (8 થી 64)</label><input id="passLen" type="number" min="8" max="64" value="16"><button onclick="generatePass()">પાસવર્ડ બનાવો</button><div id="passOut" class="output"></div><button class="secondary" onclick="copyText(document.getElementById('passOut').textContent)">કોપી કરો</button></section>
+
+<section class="panel" id="qr"><button class="secondary close" onclick="closeTools()">← પાછા</button><h2>🔳 QR કોડ જનરેટર</h2><label>લિંક અથવા લખાણ</label><input id="qrText" placeholder="https://... અથવા લખાણ"><button onclick="makeQR()">QR બનાવો</button><div id="qrOut" class="output"></div><p class="small">QR બનાવવા માટે ઇન્ટરનેટ કનેક્શન જરૂરી છે. લખાણ તૃતીય-પક્ષ QR સેવા સુધી મોકલાય છે.</p></section>
+
+<section class="panel" id="image"><button class="secondary close" onclick="closeTools()">← પાછા</button><h2>🖼️ ઈમેજ રિસાઈઝ અને JPG</h2><label>ફોટો પસંદ કરો</label><input id="imgFile" type="file" accept="image/*"><div class="row"><div><label>પહોળાઈ (px)</label><input id="imgWidth" type="number" value="800"></div><div><label>ઊંચાઈ (px)</label><input id="imgHeight" type="number" value="800"></div><div><label>ફોર્મેટ</label><select id="imgFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div></div><button onclick="resizeImage()">ઈમેજ તૈયાર કરો</button><div id="imgOut" class="output"></div></section>
+
+<section class="panel" id="notes"><button class="secondary close" onclick="closeTools()">← પાછા</button><h2>📒 ઝડપી નોંધ</h2><textarea id="noteText" placeholder="તમારી નોંધ અહીં લખો..."></textarea><div class="actions"><button onclick="copyText(document.getElementById('noteText').value)">કોપી કરો</button><button onclick="downloadNotes()">TXT ડાઉનલોડ</button><button class="secondary" onclick="document.getElementById('noteText').value=''">સાફ કરો</button></div></section>
+</main>
+<footer>SmartShala Tools Pro · Created by Mahesh Chaudhari</footer>
 <script>
-const paperBank = {
-  "ધોરણ ૬ — નવું સામાજિક વિજ્ઞાન": [
-    {"q": "ભારતીય પ્રમાણ સમય (IST) ગ્રીનિચ સમય કરતાં કેટલો આગળ છે?", "o": ["૪ કલાક ૩૦ મિનિટ", "૫ કલાક ૩૦ મિનિટ", "૬ કલાક", "૩ કલાક ૩૦ મિનિટ"], "a": "બ"},
-    {"q": "૦° અક્ષાંશવૃત્તને શું કહેવામાં આવે છે?", "o": ["કર્કવૃત્ત", "મકરવૃત્ત", "વિષુવવૃત્ત", "ગ્રીનિચ રેખા"], "a": "ક"},
-    {"q": "વિશ્વનો સૌથી મોટો મહાસાગર કયો છે?", "o": ["હિંદ મહાસાગર", "એટલાન્ટિક મહાસાગર", "પેસિફિક મહાસાગર", "આર્કટિક મહાસાગર"], "a": "ક"},
-    {"q": "વિસ્તારની દૃષ્ટિએ વિશ્વનો સૌથી મોટો ખંડ કયો છે?", "o": ["આફ્રિકા", "એશિયા", "યુરોપ", "ઓસ્ટ્રેલિયા"], "a": "બ"},
-    {"q": "ભારતની સૌથી પ્રાચીન પર્વતમાળા કઈ છે?", "o": ["હિમાલય", "અરવલ્લી", "વિંધ્યાચળ", "સાતપુડા"], "a": "બ"},
-    {"q": "કયા ઉચ્ચપ્રદેશને 'વિશ્વનું છાપરું' કહેવામાં આવે છે?", "o": ["દખ્ખણનો", "તિબેટનો", "માળવાનો", "છોટાનાગપુરનો"], "a": "બ"},
-    {"q": "પ્રાચીન અવશેષોનું ઉત્ખનન અને અભ્યાસ કરનારને શું કહેવાય?", "o": ["ભૂગોળવિદ્", "પુરાતત્ત્વવિદ્", "ખગોળશાસ્ત્રી", "અર્થશાસ્ત્રી"], "a": "બ"},
-    {"q": "ઋગ્વેદમાં સાત નદીઓના પ્રદેશ માટે કયો શબ્દ વપરાયો છે?", "o": ["જંબુદ્વીપ", "સપ્તસિંધુ", "આર્યાવર્ત", "દક્ષિણાપથ"], "a": "બ"},
-    {"q": "ગુજરાતનું કયું હડપ્પીય સ્થળ જળસંગ્રહ વ્યવસ્થા માટે જાણીતું છે?", "o": ["લોથલ", "ધોળાવીરા", "રંગપુર", "રોજડી"], "a": "બ"},
-    {"q": "હડપ્પીય સભ્યતાનું કયું સ્થળ પ્રાચીન બંદર (ગોદી) માટે પ્રખ્યાત હતું?", "o": ["ધોળાવીરા", "લોથલ", "રાખીગઢી", "બનાવલી"], "a": "બ"}
-  ],
-  "ધોરણ ૭ — સામાજિક વિજ્ઞાન": [
-    {"q": "ગુજરાતમાં સોલંકી વંશની સ્થાપના કોણે કરી હતી?", "o": ["સિદ્ધરાજ જયસિંહ", "મૂળરાજ સોલંકી", "ભીમદેવ પહેલો", "કુમારપાળ"], "a": "બ"},
-    {"q": "પાટણની પ્રખ્યાત 'રાણીની વાવ' કોણે બંધાવી હતી?", "o": ["મીનળદેવી", "રાણી ઉદયમતી", "નાયિકાદેવી", "રાણી લક્ષ્મીબાઈ"], "a": "બ"},
-    {"q": "દિલ્લીની ગાદીએ બેસનાર પ્રથમ મહિલા શાસક કોણ હતાં?", "o": ["રઝિયા સુલ્તાના", "નૂરજહાં", "ચાંદબીબી", "મુમતાઝ"], "a": "અ"},
-    {"q": "અમદાવાદ શહેરની સ્થાપના કોણે કરી હતી?", "o": ["મુઝફ્ફરશાહ", "અહમદશાહ", "મહમૂદ બેગડો", "બહાદુરશાહ"], "a": "બ"},
-    {"q": "ભારતમાં મુઘલ સામ્રાજ્યની સ્થાપના કોણે કરી?", "o": ["અકબર", "બાબર", "હુમાયુ", "શાહજહાં"], "a": "બ"},
-    {"q": "મોઢેરાનું સૂર્યમંદિર ગુજરાતના કયા જિલ્લામાં આવેલું છે?", "o": ["પાટણ", "મહેસાણા", "કચ્છ", "બનાસકાંઠા"], "a": "બ"},
-    {"q": "'વૈષ્ણવજન તો તેને કહીએ' પદની રચના કોણે કરી?", "o": ["મીરાંબાઈ", "નરસિંહ મહેતા", "કબીર", "તુલસીદાસ"], "a": "બ"},
-    {"q": "મરાઠા સામ્રાજ્યના સ્થાપક કોણ હતા?", "o": ["બાજીરાવ", "છત્રપતિ શિવાજી મહારાજ", "સંભાજી", "શાહુજી"], "a": "બ"},
-    {"q": "વિશ્વ પર્યાવરણ દિવસ ક્યારે ઉજવવામાં આવે છે?", "o": ["૨૨ એપ્રિલ", "૫ જૂન", "૧૬ સપ્ટેમ્બર", "૧ મે"], "a": "બ"},
-    {"q": "વાતાવરણમાં ઓક્સિજનનું પ્રમાણ કેટલા ટકા છે?", "o": ["૭૮%", "૨૧%", "૧%", "૫૦%"], "a": "બ"}
-  ],
-  "ધોરણ ૮ — સામાજિક વિજ્ઞાન": [
-    {"q": "ભારત આવવાનો નવો જળમાર્ગ કોણે શોધ્યો?", "o": ["કોલંબસ", "વાસ્કો-દ-ગામા", "મેગેલન", "ડુપ્લે"], "a": "બ"},
-    {"q": "પ્લાસીનું યુદ્ધ ક્યારે થયું હતું?", "o": ["ઈ.સ. ૧૭૫૭", "ઈ.સ. ૧૭૬૪", "ઈ.સ. ૧૮૫૭", "ઈ.સ. ૧૬૦૦"], "a": "અ"},
-    {"q": "સહાયકારી યોજના કોણે દાખલ કરી?", "o": ["લોર્ડ વેલેસ્લી", "લોર્ડ ડેલહાઉસી", "લોર્ડ કેનિંગ", "રોબર્ટ ક્લાઇવ"], "a": "અ"},
-    {"q": "ખાલસા નીતિ કોણે અપનાવી હતી?", "o": ["લોર્ડ ડેલહાઉસી", "લોર્ડ બેન્ટિંક", "લોર્ડ રિપન", "લોર્ડ કર્ઝન"], "a": "અ"},
-    {"q": "૧૮૫૭ ના સંગ્રામના પ્રથમ શહીદ કોણ હતા?", "o": ["તાત્યા ટોપે", "મંગલ પાંડે", "નાનાસાહેબ", "કુંવરસિંહ"], "a": "બ"},
-    {"q": "ગાંધીજીએ દાંડી કૂચની શરૂઆત ક્યારે કરી?", "o": ["૧૨ માર્ચ ૧૯૩૦", "૬ એપ્રિલ ૧૯૩૦", "૮ ઓગસ્ટ ૧૯૪૨", "૨ ઓક્ટોબર ૧૯૨૦"], "a": "અ"},
-    {"q": "ભારતના ૫૬૨ દેશી રજવાડાઓનું એકીકરણ કોણે કર્યું?", "o": ["જવાહરલાલ નેહરુ", "સરદાર વલ્લભભાઈ પટેલ", "ડો. રાજેન્દ્ર પ્રસાદ", "મૌલાના આઝાદ"], "a": "બ"},
-    {"q": "ગુજરાત રાજ્યની સ્થાપના ક્યારે થઈ?", "o": ["૧ મે ૧૯૬૦", "૧૫ ઓગસ્ટ ૧૯૪૭", "૨૬ જાન્યુઆરી ૧૯૫૦", "૧ નવેમ્બર ૧૯૫૬"], "a": "અ"},
-    {"q": "ભારતીય બંધારણની ખરડા સમિતિના અધ્યક્ષ કોણ હતા?", "o": ["ડો. રાજેન્દ્ર પ્રસાદ", "ડો. બી. આર. આંબેડકર", "જવાહરલાલ નેહરુ", "સરદાર પટેલ"], "a": "બ"},
-    {"q": "ભારતનું બંધારણ ક્યારે અમલમાં આવ્યું?", "o": ["૧૫ ઓગસ્ટ ૧૯૪૭", "૨૬ જાન્યુઆરી ૧૯૫૦", "૨૬ નવેમ્બર ૧૯૪૯", "૨ ઓક્ટોબર ૧૯૫૦"], "a": "બ"}
-  ],
-  "હિન્દી — ધોરણ ૬, ૭ અને ૮": [
-    {"q": "शिकारी ने किस पशु को गोली मारी थी?", "o": ["शेरनी", "हिरनी", "भालू", "खरगोश"], "a": "ब"},
-    {"q": "नन्ही ने किसे डूबने से बचाया?", "o": ["मेढक को", "बिच्छू को", "साँप को", "चूहे को"], "a": "ब"},
-    {"q": "हिन्दी में '45' को क्या कहते हैं?", "o": ["पैंतीस", "पैंतालीस", "पचपन", "पच्चीस"], "a": "ब"},
-    {"q": "डॉ. विक्रम साराभाई को किसका जनक कहा जाता है?", "o": ["भारतीय अंतरिक्ष कार्यक्रम", "रेलवे", "बैंकिंग", "क्रिकेट"], "a": "अ"},
-    {"q": "हामिद ने मेले से दादी के लिए क्या खरीदा?", "o": ["खिलौना", "चिमटा", "मिठाई", "गेंद"], "a": "ब"}
-  ],
-  "સામાન્ય જ્ઞાન અને ગણિત (ધોરણ ૩ થી ૫)": [
-    {"q": "ગુજરાતનું પાટનગર કયું છે?", "o": ["અમદાવાદ", "સુરત", "ગાંધીનગર", "વડોદરા"], "a": "ક"},
-    {"q": "ગુજરાતની સૌથી મોટી નદી કઈ છે?", "o": ["તાપી", "નર્મદા", "સાબરમતી", "મહી"], "a": "બ"},
-    {"q": "૧ કિલોગ્રામ બરાબર કેટલા ગ્રામ થાય?", "o": ["૧૦૦ ગ્રામ", "૫૦૦ ગ્રામ", "૧૦૦૦ ગ્રામ", "૧૦ ગ્રામ"], "a": "ક"},
-    {"q": "સૌરમંડળમાં કુલ કેટલા ગ્રહો છે?", "o": ["૭", "૮", "૯", "૧૦"], "a": "બ"},
-    {"q": "આપણું રાષ્ટ્રીય પક્ષી કયું છે?", "o": ["કબૂતર", "મોર", "કાગડો", "ચકલી"], "a": "બ"}
-  ]
-};
-
-const mb = document.getElementById('mb'), mt = document.getElementById('mt'), mbody = document.getElementById('mbody');
-let timerInt = null, tmSec = 0;
-
-function closeModal(){ mb.classList.remove('open'); if(timerInt){clearInterval(timerInt); timerInt=null;} if(window.speechSynthesis) speechSynthesis.cancel(); }
-document.getElementById('cb').onclick = closeModal;
-mb.onclick = e => { if(e.target===mb) closeModal(); };
-
-const darkBtn = document.getElementById('darkToggle');
-if(localStorage.getItem('smartshala_dark')==='1'){ document.body.classList.add('dark'); darkBtn.textContent='☀️'; }
-darkBtn.onclick = ()=>{ const d=document.body.classList.toggle('dark'); darkBtn.textContent=d?'☀️':'🌙'; localStorage.setItem('smartshala_dark',d?'1':'0'); };
-
-const fmt = n => Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
-
-function filterTools(){
-  const q = document.getElementById('toolSearch').value.trim().toLowerCase();
-  document.querySelectorAll('.tcard').forEach(c => c.style.display = c.textContent.toLowerCase().includes(q) ? 'flex' : 'none');
-}
-
-window.openTool = function(t){
-  let title='', html='';
-  if(t==='pmPoshan'){
-    title='🍲 PM-POSHAN (મધ્યાહ્ન ભોજન) કેલ્ક્યુલેટર';
-    html='<div class="row2"><div class="field"><label>બાલવાટિકા + ધો. ૧–૫ હાજરી</label><input type="number" id="pmP" value="65" min="0"></div><div class="field"><label>ધોરણ ૬–૮ હાજરી</label><input type="number" id="pmU" value="45" min="0"></div></div>'
-       + '<div class="field"><label>કુલ દિવસ</label><input type="number" id="pmD" value="1" min="1"></div>'
-       + '<button class="btn" onclick="runPmPoshan()">📊 હિસાબ ગણો</button><div id="pmOut"></div>';
-  } else if(t==='certMaker'){
-    title='🏆 ઇન્સ્ટન્ટ પ્રશસ્તિપત્ર (Certificate Maker)';
-    html='<div class="field"><label>શાળાનું નામ</label><input type="text" id="ctSch" value="સેગુવાડા પ્રાથમિક શાળા, તા. ડભોઇ, જિ. વડોદરા"></div>'
-       + '<div class="field"><label>વિદ્યાર્થીનું નામ</label><input type="text" id="ctStu" value="ચૌધરી રિદ્ધેશ મહેશભાઈ"></div>'
-       + '<div class="row2"><div class="field"><label>ધોરણ</label><input type="text" id="ctStd" value="ધોરણ ૮"></div><div class="field"><label>તારીખ</label><input type="text" id="ctDt" value="27/12/2026"></div></div>'
-       + '<div class="field"><label>સિદ્ધિ / પ્રસંગ</label><input type="text" id="ctEvent" value="SmartShala ઓનલાઇન ક્વિઝમાં ઉત્કૃષ્ટ દેખાવ બદલ"></div>'
-       + '<button class="btn btn-amber" onclick="drawCert()">🎨 પ્રશસ્તિપત્ર બનાવો</button>'
-       + '<div id="certStatus" class="res" style="display:none"></div>'
-       + '<div style="text-align:center;margin-top:12px"><canvas id="certCanvas" width="900" height="620" style="max-width:100%;border-radius:12px;border:2px solid var(--border);display:none"></canvas><a id="certDl" class="btn" style="display:none;text-decoration:none;margin-top:8px" download="SmartShala_Certificate.png">⬇️ PNG ડાઉનલોડ કરો</a></div>';
-  } else if(t==='paperGen'){
-    title='📝 ઓટો MCQ પ્રશ્નપત્ર જનરેટર';
-    html='<div class="field"><label>શાળાનું નામ</label><input type="text" id="pgSch" value="સેગુવાડા પ્રાથમિક શાળા"></div>'
-       + '<div class="field"><label>વિષય</label><select id="pgSub"><option>ધોરણ ૬ — નવું સામાજિક વિજ્ઞાન</option><option>ધોરણ ૭ — સામાજિક વિજ્ઞાન</option><option>ધોરણ ૮ — સામાજિક વિજ્ઞાન</option><option>હિન્દી — ધોરણ ૬, ૭ અને ૮</option><option>સામાન્ય જ્ઞાન અને ગણિત (ધોરણ ૩ થી ૫)</option></select></div>'
-       + '<div class="row2"><div class="field"><label>પ્રશ્નો</label><select id="pgCnt"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option></select></div><div class="field"><label>કસોટી</label><input type="text" id="pgTitle" value="એકમ કસોટી • 2026-27"></div></div>'
-       + '<button class="btn" onclick="runPaperGen()">🖨️ પ્રશ્નપત્ર બનાવો</button><div id="pgOut"></div>';
-  } else if(t==='resultCalc'){
-    title='🎓 Result & Grade Calculator';
-    html='<div class="row2"><div class="field"><label>વિષય ૧</label><input type="number" id="m1" value="85"></div><div class="field"><label>વિષય ૨</label><input type="number" id="m2" value="80"></div><div class="field"><label>વિષય ૩</label><input type="number" id="m3" value="90"></div><div class="field"><label>વિષય ૪</label><input type="number" id="m4" value="82"></div><div class="field"><label>વિષય ૫</label><input type="number" id="m5" value="88"></div><div class="field"><label>કુલ ગુણ (પ્રતિ વિષય)</label><input type="number" id="mMax" value="100"></div></div>'
-       + '<button class="btn" onclick="runResult()">પરિણામ ગણો</button><div id="resOut"></div>';
-  } else if(t==='attCalc'){
-    title='📋 Attendance % Calculator';
-    html='<div class="row2"><div class="field"><label>કુલ દિવસ</label><input type="number" id="attTot" value="220"></div><div class="field"><label>હાજર દિવસ</label><input type="number" id="attPres" value="198"></div></div>'
-       + '<button class="btn" onclick="runAtt()">ટકાવારી ગણો</button><div id="attOut"></div>';
-  } else if(t==='randPick'){
-    title='🎲 Random Roll Picker';
-    html='<div class="row2"><div class="field"><label>શરૂઆત</label><input type="number" id="rpMin" value="1"></div><div class="field"><label>અંત</label><input type="number" id="rpMax" value="45"></div></div>'
-       + '<button class="btn btn-amber" onclick="runRand()">🎯 નંબર પસંદ કરો</button><div id="rpOut"></div>';
-  } else if(t==='studyTimer'){
-    title='⏱️ Exam Timer / Stopwatch';
-    html='<div class="big-timer" id="tmDisp">00:00:00</div><div class="row2"><div class="field"><label>મિનિટ</label><input type="number" id="tmMin" value="10"></div><div class="field"><label>મોડ</label><select id="tmMode"><option value="down">Countdown</option><option value="up">Stopwatch</option></select></div></div>'
-       + '<div class="btn-row"><button class="btn-sm" onclick="startTm()">▶️ Start</button><button class="btn-sm" onclick="stopTm()">⏸️ Pause</button><button class="btn-sm" onclick="resetTm()">🔄 Reset</button></div>';
-  } else if(t==='tablesGen'){
-    title='✖️ ઘડિયા જનરેટર';
-    html='<div class="field"><label>અંક (1–100)</label><input type="number" id="tbNum" value="12"></div><button class="btn" onclick="runTable()">ઘડિયો બનાવો</button><div id="tbOut"></div>';
-  } else if(t==='numWords'){
-    title='🔢 Number to Words';
-    html='<div class="field"><label>રકમ (₹)</label><input type="number" id="nwNum" value="12500"></div><button class="btn" onclick="runNumWords()">ફેરવો</button><div id="nwOut"></div>';
-  } else if(t==='imgConvert'){
-    title='🔄 Image Converter';
-    html='<div class="field"><label>ફોટો</label><input type="file" id="icFile" accept="image/*"></div><div class="field"><label>ફોર્મેટ</label><select id="icFmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select></div><button class="btn" onclick="runImgConvert()">Convert & Download</button><div id="icRes"></div>';
-  } else if(t==='imgCompress'){
-    title='🗜️ Image Compressor';
-    html='<div class="field"><label>ફોટો</label><input type="file" id="cmpFile" accept="image/*"></div><div class="field"><label>ક્વોલિટી: <span id="qVal">55%</span></label><input type="range" id="cmpQ" min="10" max="95" value="55" oninput="document.getElementById('qVal').textContent=this.value+'%'"></div><button class="btn" onclick="runImgCompress()">Compress</button><div id="cmpRes"></div>';
-  } else if(t==='imgResize'){
-    title='📏 Image Resizer';
-    html='<div class="field"><label>ફોટો</label><input type="file" id="rsFile" accept="image/*"></div><div class="row2"><div class="field"><label>Width</label><input type="number" id="rsW" value="800"></div><div class="field"><label>Height</label><input type="number" id="rsH" value="600"></div></div><button class="btn" onclick="runImgResize()">Resize</button><div id="rsRes"></div>';
-  } else if(t==='imgCrop'){
-    title='✂️ Image Cropper';
-    html='<div class="field"><label>ફોટો</label><input type="file" id="crFile" accept="image/*"></div><div class="field"><label>Ratio</label><select id="crRatio"><option value="1">1:1 Square</option><option value="0.78">Passport</option><option value="1.77">16:9</option></select></div><button class="btn" onclick="runImgCrop()">Crop</button><div id="crRes"></div>';
-  } else if(t==='imgToPdf'){
-    title='📄 Image to PDF';
-    html='<div class="field"><label>ફોટા પસંદ કરો</label><input type="file" id="pdfImgs" accept="image/*" multiple></div><button class="btn" onclick="runImgToPdf()">Create PDF</button>';
-  } else if(t==='wordCount'){
-    title='✍️ Word Counter';
-    html='<div class="field"><textarea id="wcTxt" rows="5" oninput="runWordCount()"></textarea></div><div class="res" id="wcRes">શબ્દો: 0 | અક્ષરો: 0 | લાઇન: 0</div>';
-  } else if(t==='caseConv'){
-    title='🔠 Case Converter';
-    html='<div class="field"><textarea id="ccTxt" rows="4"></textarea></div><div class="btn-row"><button class="btn-sm" onclick="runCase('upper')">UPPER</button><button class="btn-sm" onclick="runCase('lower')">lower</button><button class="btn-sm" onclick="runCase('title')">Title</button></div>';
-  } else if(t==='ttsTool'){
-    title='🔊 Text to Speech';
-    html='<div class="field"><textarea id="ttsTxt" rows="4"></textarea></div><div class="field"><select id="ttsLang"><option value="gu-IN">ગુજરાતી</option><option value="hi-IN">हिन्दी</option><option value="en-IN">English</option></select></div><div class="btn-row"><button class="btn-sm" onclick="runTTS()">🔊 Speak</button><button class="btn-sm" onclick="speechSynthesis.cancel()">⏹️ Stop</button></div>';
-  } else if(t==='ageCalc'){
-    title='📅 Age Calculator';
-    html='<div class="field"><label>જન્મ તારીખ</label><input type="date" id="dob"></div><button class="btn" onclick="runAge()">ગણો</button><div id="ageRes"></div>';
-  } else if(t==='bmiCalc'){
-    title='⚖️ BMI Calculator';
-    html='<div class="row2"><div class="field"><label>વજન (kg)</label><input type="number" id="bmiW" value="65"></div><div class="field"><label>ઊંચાઈ (cm)</label><input type="number" id="bmiH" value="170"></div></div><button class="btn" onclick="runBMI()">ગણો</button><div id="bmiRes"></div>';
-  } else if(t==='pctCalc'){
-    title='% Percentage Calculator';
-    html='<div class="row2"><div class="field"><label>મેળવેલ ગુણ</label><input type="number" id="pObt" value="420"></div><div class="field"><label>કુલ ગુણ</label><input type="number" id="pTot" value="500"></div></div><button class="btn" onclick="runPct()">ગણો</button><div id="pctRes"></div>';
-  } else if(t==='dateDiff'){
-    title='⏳ Date Difference';
-    html='<div class="row2"><div class="field"><label>શરૂઆત</label><input type="date" id="d1"></div><div class="field"><label>અંત</label><input type="date" id="d2"></div></div><button class="btn" onclick="runDateDiff()">ગણો</button><div id="ddRes"></div>';
-  } else if(t==='unitConv'){
-    title='📐 Unit Converter';
-    html='<div class="field"><input type="number" id="uVal" value="1"></div><div class="field"><select id="uType"><option value="km_m">km → m</option><option value="m_cm">m → cm</option><option value="kg_g">kg → g</option><option value="ft_m">ft → m</option><option value="c_f">°C → °F</option><option value="acre_vigha">Acre → Vigha</option></select></div><button class="btn" onclick="runUnit()">Convert</button><div id="uOut"></div>';
-  } else if(t==='sciCalc'){
-    title='🧮 Quick Calculator';
-    html='<div class="field"><input type="text" id="scExp" value="25*14+150"></div><button class="btn" onclick="runSciCalc()">=</button><div id="scOut"></div>';
-  } else if(t==='emiCalc'){
-    title='🏦 Loan EMI';
-    html='<div class="field"><label>રકમ (₹)</label><input type="number" id="eP" value="500000"></div><div class="row2"><div class="field"><label>વ્યાજ %</label><input type="number" id="eR" value="9" step="0.1"></div><div class="field"><label>વર્ષ</label><input type="number" id="eY" value="5"></div></div><button class="btn" onclick="runEMI()">ગણો</button><div id="emiRes"></div>';
-  } else if(t==='ciCalc'){
-    title='📈 Compound Interest';
-    html='<div class="field"><label>મૂળ (₹)</label><input type="number" id="cP" value="100000"></div><div class="row2"><div class="field"><label>વ્યાજ %</label><input type="number" id="cR" value="8" step="0.1"></div><div class="field"><label>વર્ષ</label><input type="number" id="cT" value="5"></div></div><button class="btn" onclick="runCI()">ગણો</button><div id="ciRes"></div>';
-  } else if(t==='fdCalc'){
-    title='💰 Fixed Deposit';
-    html='<div class="field"><label>રકમ (₹)</label><input type="number" id="fP" value="100000"></div><div class="row2"><div class="field"><label>વ્યાજ %</label><input type="number" id="fR" value="7" step="0.1"></div><div class="field"><label>વર્ષ</label><input type="number" id="fT" value="3"></div></div><button class="btn" onclick="runFD()">ગણો</button><div id="fdRes"></div>';
-  } else if(t==='sipCalc'){
-    title='📊 SIP Return';
-    html='<div class="field"><label>માસિક (₹)</label><input type="number" id="sM" value="5000"></div><div class="row2"><div class="field"><label>વ્યાજ %</label><input type="number" id="sR" value="12" step="0.1"></div><div class="field"><label>વર્ષ</label><input type="number" id="sY" value="10"></div></div><button class="btn" onclick="runSIP()">ગણો</button><div id="sipRes"></div>';
-  } else if(t==='gstCalc'){
-    title='🧾 GST Calculator';
-    html='<div class="field"><label>રકમ (₹)</label><input type="number" id="gA" value="1000"></div><div class="row2"><div class="field"><select id="gR"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select></div><div class="field"><select id="gType"><option value="add">Add (+)</option><option value="rem">Remove (-)</option></select></div></div><button class="btn" onclick="runGST()">ગણો</button><div id="gstRes"></div>';
-  } else if(t==='taxCalc'){
-    title='🏛️ Income Tax Estimator';
-    html='<div class="field"><label>વાર્ષિક આવક (₹)</label><input type="number" id="txInc" value="1200000"></div><button class="btn" onclick="runTax()">ગણો</button><div id="txOut"></div>';
-  } else if(t==='qrGen'){
-    title='📱 QR Generator';
-    html='<div class="field"><input type="text" id="qrTxt" value="https://smartshala-gujarat.github.io/smartshala/"></div><button class="btn" onclick="runQR()">બનાવો</button><div id="qrRes" style="text-align:center;margin-top:12px"></div>';
-  } else if(t==='passGen'){
-    title='🔐 Password Maker';
-    html='<div class="field"><label>લંબાઈ: <span id="pLenV">12</span></label><input type="range" id="pLen" min="8" max="24" value="12" oninput="document.getElementById('pLenV').textContent=this.value"></div><button class="btn" onclick="runPass()">બનાવો</button><div id="passOut"></div>';
-  } else if(t==='langTrans'){
-    title='🌐 Translator';
-    html='<div class="field"><textarea id="trTxt" rows="4"></textarea></div><div class="field"><select id="trTo"><option value="gu">ગુજરાતી</option><option value="en">English</option><option value="hi">हिन्दी</option></select></div><button class="btn" onclick="runTrans()">Google Translate ↗</button>';
-  }
-  mt.textContent = title;
-  mbody.innerHTML = html;
-  mb.classList.add('open');
-  if(t==='pmPoshan') runPmPoshan();
-};
-
-window.runPmPoshan = function(){
-  const p = Number(document.getElementById('pmP').value)||0;
-  const u = Number(document.getElementById('pmU').value)||0;
-  const d = Number(document.getElementById('pmD').value)||1;
-  const tot = (p+u)*d;
-  const grain = ((p*100+u*150)*d)/1000;
-  const dal = ((p*20+u*30)*d)/1000;
-  const veg = ((p*50+u*75)*d)/1000;
-  const oil = ((p*5+u*7.5)*d)/1000;
-  document.getElementById('pmOut').innerHTML = '<div class="res">'
-    + 'કુલ ભોજન: <b>' + tot + '</b> (' + d + ' દિવસ)<br>'
-    + '🌾 અનાજ: <b>' + grain.toFixed(3) + ' kg</b><br>'
-    + '🫘 દાળ: <b>' + dal.toFixed(3) + ' kg</b><br>'
-    + '🥬 શાકભાજી: <b>' + veg.toFixed(3) + ' kg</b><br>'
-    + '🫗 તેલ: <b>' + oil.toFixed(3) + ' kg</b></div>';
-};
-
-window.drawCert = function(){
-  const sch = document.getElementById('ctSch').value.trim() || 'SmartShala';
-  const stu = document.getElementById('ctStu').value.trim() || 'વિદ્યાર્થી';
-  const std = document.getElementById('ctStd').value.trim();
-  const dt = document.getElementById('ctDt').value.trim();
-  const ev = document.getElementById('ctEvent').value.trim();
-  const c = document.getElementById('certCanvas');
-  const ctx = c.getContext('2d');
-  ctx.fillStyle='#fffbeb'; ctx.fillRect(0,0,900,620);
-  ctx.strokeStyle='#1e3a8a'; ctx.lineWidth=14; ctx.strokeRect(18,18,864,584);
-  ctx.strokeStyle='#f59e0b'; ctx.lineWidth=4; ctx.strokeRect(34,34,832,552);
-  ctx.textAlign='center';
-  ctx.fillStyle='#1e3a8a'; ctx.font='bold 26px sans-serif'; ctx.fillText(sch,450,95);
-  ctx.fillStyle='#d97706'; ctx.font='bold 38px sans-serif'; ctx.fillText('CERTIFICATE / પ્રશસ્તિપત્ર',450,165);
-  ctx.fillStyle='#334155'; ctx.font='600 20px sans-serif'; ctx.fillText('આથી પ્રમાણપત્ર આપવામાં આવે છે કે,',450,225);
-  ctx.fillStyle='#0f172a'; ctx.font='bold 34px sans-serif'; ctx.fillText(stu + (std?' ('+std+')':''),450,285);
-  ctx.fillStyle='#1e293b'; ctx.font='600 20px sans-serif'; ctx.fillText(ev,450,355,760);
-  ctx.fillStyle='#475569'; ctx.font='bold 18px sans-serif';
-  ctx.textAlign='left'; ctx.fillText('તારીખ: '+dt,85,520);
-  ctx.textAlign='center'; ctx.fillText('SmartShala',450,520);
-  ctx.textAlign='right'; ctx.fillText('આચાર્ય સહી',815,520);
-  c.style.display='inline-block';
-  const dl = document.getElementById('certDl');
-  dl.href = c.toDataURL('image/png');
-  dl.style.display='inline-block';
-  const st = document.getElementById('certStatus');
-  st.style.display='block'; st.textContent='✅ પ્રશસ્તિપત્ર તૈયાર છે!';
-};
-
-window.runPaperGen = function(){
-  const sch = document.getElementById('pgSch').value.trim() || 'શાળા';
-  const sub = document.getElementById('pgSub').value;
-  const cnt = Number(document.getElementById('pgCnt').value) || 10;
-  const ttl = document.getElementById('pgTitle').value.trim() || 'એકમ કસોટી';
-  const pool = (paperBank[sub] || []).slice().sort(()=>Math.random()-0.5).slice(0,cnt);
-  const w = window.open('', '_blank');
-  if(!w){ alert('Popup બ્લોક છે; Allow Popups કરો.'); return; }
-  let qHtml = pool.map((it,i)=>'<div style="margin-bottom:10px"><b>'+(i+1)+'. '+it.q+'</b><br>(અ) '+it.o[0]+' &nbsp; (બ) '+it.o[1]+' &nbsp; (ક) '+it.o[2]+' &nbsp; (ડ) '+it.o[3]+'</div>').join('');
-  let ansHtml = pool.map((it,i)=>'<b>'+(i+1)+':</b>('+it.a+') ').join(' ');
-  w.document.write('<html><body style="font-family:sans-serif;padding:20px"><h2 style="text-align:center">'+sch+'</h2><h3 style="text-align:center">'+ttl+' — '+sub+'</h3><hr>'+qHtml+'<hr><div><b>આન્સર-કી:</b> '+ansHtml+'</div><script>setTimeout(()=>window.print(),400)<\/script></body></html>');
-  w.document.close();
-};
-
-window.runResult = function(){
-  const sum = ['m1','m2','m3','m4','m5'].reduce((a,id)=>a+(Number(document.getElementById(id).value)||0),0);
-  const tot = (Number(document.getElementById('mMax').value)||100)*5;
-  const pct = ((sum/tot)*100).toFixed(2);
-  const gr = pct>=91?'A1':pct>=81?'A2':pct>=71?'B1':pct>=61?'B2':pct>=51?'C1':pct>=41?'C2':pct>=33?'D':'E';
-  document.getElementById('resOut').innerHTML = '<div class="res">કુલ ગુણ: <b>'+sum+'/'+tot+'</b><br>ટકાવારી: <b>'+pct+'%</b><br>ગ્રેડ: <b>'+gr+'</b></div>';
-};
-window.runAtt = function(){
-  const t = Number(document.getElementById('attTot').value), p = Number(document.getElementById('attPres').value);
-  if(!t) return;
-  const pct = ((p/t)*100).toFixed(2);
-  document.getElementById('attOut').innerHTML = '<div class="res">હાજરી: <b>'+pct+'%</b> ('+(pct>=75?'✅ નિયમિત':'⚠️ ૭૫% થી ઓછી')+')</div>';
-};
-window.runRand = function(){
-  const min = Number(document.getElementById('rpMin').value)||1, max = Number(document.getElementById('rpMax').value)||45;
-  const r = Math.floor(Math.random()*(max-min+1))+min;
-  document.getElementById('rpOut').innerHTML = '<div class="res" style="text-align:center;font-size:1.3rem">🎯 નંબર: <b>'+r+'</b></div>';
-};
-function updTm(){ const h=String(Math.floor(tmSec/3600)).padStart(2,'0'),m=String(Math.floor((tmSec%3600)/60)).padStart(2,'0'),s=String(tmSec%60).padStart(2,'0'); document.getElementById('tmDisp').textContent=h+':'+m+':'+s; }
-window.startTm = function(){ if(timerInt)return; const mode=document.getElementById('tmMode').value; if(tmSec===0&&mode==='down') tmSec=(Number(document.getElementById('tmMin').value)||1)*60; timerInt=setInterval(()=>{ if(mode==='down'){ if(tmSec>0){tmSec--;updTm();}else{clearInterval(timerInt);timerInt=null;alert('⏰ સમય પૂરો!');} }else{tmSec++;updTm();} },1000); };
-window.stopTm = function(){ clearInterval(timerInt); timerInt=null; };
-window.resetTm = function(){ stopTm(); tmSec=0; updTm(); };
-window.runTable = function(){ const n=Number(document.getElementById('tbNum').value)||1; let r=''; for(let i=1;i<=10;i++) r+=n+' × '+i+' = <b>'+(n*i)+'</b><br>'; document.getElementById('tbOut').innerHTML='<div class="res" style="columns:2">'+r+'</div>'; };
-window.runNumWords = function(){ const n=Number(document.getElementById('nwNum').value)||0; document.getElementById('nwOut').innerHTML='<div class="res"><b>'+n.toLocaleString('en-IN')+' Rupees Only</b></div>'; };
-function procImg(id,cb){ const f=document.getElementById(id).files[0]; if(!f){alert('ફોટો પસંદ કરો.');return;} const img=new Image(); img.onload=()=>cb(img,f); img.src=URL.createObjectURL(f); }
-window.runImgConvert = ()=>procImg('icFile',img=>{ const fmtT=document.getElementById('icFmt').value; const c=document.createElement('canvas'); c.width=img.width; c.height=img.height; c.getContext('2d').drawImage(img,0,0); const a=document.createElement('a'); a.href=c.toDataURL(fmtT,0.92); a.download='smartshala.'+fmtT.split('/')[1]; a.click(); document.getElementById('icRes').innerHTML='<div class="res">✅ ડાઉનલોડ થયું!</div>'; });
-window.runImgCompress = ()=>procImg('cmpFile',(img,f)=>{ const q=Number(document.getElementById('cmpQ').value)/100; const c=document.createElement('canvas'); c.width=img.width; c.height=img.height; c.getContext('2d').drawImage(img,0,0); const a=document.createElement('a'); a.href=c.toDataURL('image/jpeg',q); a.download='compressed.jpg'; a.click(); document.getElementById('cmpRes').innerHTML='<div class="res">✅ ('+(f.size/1024).toFixed(1)+' KB)</div>'; });
-window.runImgResize = ()=>procImg('rsFile',img=>{ const w=Number(document.getElementById('rsW').value)||img.width, h=Number(document.getElementById('rsH').value)||img.height; const c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); const a=document.createElement('a'); a.href=c.toDataURL('image/jpeg',0.92); a.download='resized.jpg'; a.click(); document.getElementById('rsRes').innerHTML='<div class="res">✅ '+w+'×'+h+'</div>'; });
-window.runImgCrop = ()=>procImg('crFile',img=>{ const r=Number(document.getElementById('crRatio').value); let cw=img.width,ch=img.width/r; if(ch>img.height){ch=img.height;cw=img.height*r;} const c=document.createElement('canvas'); c.width=cw; c.height=ch; c.getContext('2d').drawImage(img,(img.width-cw)/2,(img.height-ch)/2,cw,ch,0,0,cw,ch); const a=document.createElement('a'); a.href=c.toDataURL('image/jpeg',0.94); a.download='cropped.jpg'; a.click(); document.getElementById('crRes').innerHTML='<div class="res">✅ Cropped!</div>'; });
-window.runImgToPdf = ()=>{ const fs=document.getElementById('pdfImgs').files; if(!fs.length)return; const w=window.open('','_blank'); w.document.write('<html><body>'); let done=0; Array.from(fs).forEach(f=>{ const rd=new FileReader(); rd.onload=e=>{ w.document.write('<img src="'+e.target.result+'" style="max-width:100%;display:block;margin-bottom:12px">'); done++; if(done===fs.length){ w.document.write('</body></html>'); w.document.close(); setTimeout(()=>w.print(),400); } }; rd.readAsDataURL(f); }); };
-window.runWordCount = ()=>{ const s=document.getElementById('wcTxt').value; const w=s.trim()?s.trim().split(/\s+/).length:0; document.getElementById('wcRes').textContent='શબ્દો: '+w+' | અક્ષરો: '+s.length+' | લાઇન: '+(s?s.split('\n').length:0); };
-window.runCase = tp=>{ const el=document.getElementById('ccTxt'); el.value=tp==='upper'?el.value.toUpperCase():tp==='lower'?el.value.toLowerCase():el.value.replace(/\b\w/g,c=>c.toUpperCase()); };
-window.runTTS = ()=>{ const t=document.getElementById('ttsTxt').value.trim(); if(!t)return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang=document.getElementById('ttsLang').value; speechSynthesis.speak(u); };
-window.runAge = ()=>{ const d=document.getElementById('dob').value; if(!d)return; const b=new Date(d),n=new Date(); let y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth(); if(m<0){y--;m+=12;} document.getElementById('ageRes').innerHTML='<div class="res">🎂 <b>'+y+' વર્ષ, '+m+' મહિના</b></div>'; };
-window.runBMI = ()=>{ const w=Number(document.getElementById('bmiW').value),h=Number(document.getElementById('bmiH').value)/100; if(!w||!h)return; document.getElementById('bmiRes').innerHTML='<div class="res">BMI: <b>'+(w/(h*h)).toFixed(1)+'</b></div>'; };
-window.runPct = ()=>{ const o=Number(document.getElementById('pObt').value),t=Number(document.getElementById('pTot').value); if(!t)return; document.getElementById('pctRes').innerHTML='<div class="res"><b>'+((o/t)*100).toFixed(2)+'%</b></div>'; };
-window.runDateDiff = ()=>{ const a=document.getElementById('d1').value,b=document.getElementById('d2').value; if(!a||!b)return; const d=Math.abs(Math.round((new Date(b)-new Date(a))/86400000)); document.getElementById('ddRes').innerHTML='<div class="res"><b>'+d+' દિવસ</b></div>'; };
-window.runUnit = ()=>{ const v=Number(document.getElementById('uVal').value),tp=document.getElementById('uType').value; const map={km_m:v*1000,m_cm:v*100,kg_g:v*1000,ft_m:(v*0.3048).toFixed(3),c_f:((v*9/5)+32).toFixed(2),acre_vigha:(v*1.7).toFixed(2)}; document.getElementById('uOut').innerHTML='<div class="res"><b>'+map[tp]+'</b></div>'; };
-window.runSciCalc = ()=>{{ try{{ const ans=Function('"use strict";return ('+document.getElementById('scExp').value.replace(/[^0-9+\-*/().%]/g,'')+')')(); document.getElementById('scOut').innerHTML='<div class="res"><b>'+fmt(ans)+'</b></div>'; }}catch{{ document.getElementById('scOut').innerHTML='<div class="res">❌</div>'; }} }};
-window.runEMI = ()=>{ const P=Number(document.getElementById('eP').value),r=Number(document.getElementById('eR').value)/1200,n=Number(document.getElementById('eY').value)*12; const emi=(P*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1); document.getElementById('emiRes').innerHTML='<div class="res">EMI: <b>₹ '+fmt(emi)+'</b></div>'; };
-window.runCI = ()=>{ const P=Number(document.getElementById('cP').value),r=Number(document.getElementById('cR').value)/100,t=Number(document.getElementById('cT').value); const A=P*Math.pow(1+r,t); document.getElementById('ciRes').innerHTML='<div class="res">કુલ: <b>₹ '+fmt(A)+'</b></div>'; };
-window.runFD = ()=>{ const P=Number(document.getElementById('fP').value),r=Number(document.getElementById('fR').value)/100,t=Number(document.getElementById('fT').value); const A=P*Math.pow(1+r/4,4*t); document.getElementById('fdRes').innerHTML='<div class="res">મેચ્યોરિટી: <b>₹ '+fmt(A)+'</b></div>'; };
-window.runSIP = ()=>{ const M=Number(document.getElementById('sM').value),i=Number(document.getElementById('sR').value)/1200,n=Number(document.getElementById('sY').value)*12; const fv=M*((Math.pow(1+i,n)-1)/i)*(1+i); document.getElementById('sipRes').innerHTML='<div class="res">કુલ: <b>₹ '+fmt(fv)+'</b></div>'; };
-window.runGST = ()=>{ const a=Number(document.getElementById('gA').value),r=Number(document.getElementById('gR').value),tp=document.getElementById('gType').value; const res=tp==='add'?a+(a*r/100):a/(1+r/100); document.getElementById('gstRes').innerHTML='<div class="res"><b>₹ '+fmt(res)+'</b></div>'; };
-window.runTax = ()=>{ const inc=Number(document.getElementById('txInc').value)||0; const tax=inc<=1275000?0:inc*0.15; document.getElementById('txOut').innerHTML='<div class="res">અંદાજિત: <b>₹ '+fmt(tax)+'</b></div>'; };
-window.runQR = ()=>{ const u='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(document.getElementById('qrTxt').value); document.getElementById('qrRes').innerHTML='<img src="'+u+'">'; };
-window.runPass = ()=>{ const l=Number(document.getElementById('pLen').value)||12,ch='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789@#$%&*!'; let p=''; for(let i=0;i<l;i++) p+=ch[Math.floor(Math.random()*ch.length)]; document.getElementById('passOut').innerHTML='<div class="res"><code>'+p+'</code></div>'; };
-window.runTrans = ()=>{ window.open('https://translate.google.com/?sl=auto&tl='+document.getElementById('trTo').value+'&text='+encodeURIComponent(document.getElementById('trTxt').value)+'&op=translate','_blank'); };
+const $=id=>document.getElementById(id);
+function openTool(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');$(id).scrollIntoView({behavior:'smooth',block:'start'});}
+function closeTools(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));}
+function filterCards(){let q=$('search').value.toLowerCase().trim();document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.key.toLowerCase().includes(q)||c.innerText.toLowerCase().includes(q)?'':'none');}
+function val(id){return Number($(id).value)}
+function out(id,s){$(id).textContent=s}
+function printOutput(id){let el=$(id);if(!el||!el.innerHTML.trim()){alert('પહેલા પરિણામ તૈયાર કરો.');return}let w=window.open('','_blank');if(!w){alert('Pop-up મંજૂર કરો.');return}w.document.write('<html lang="gu"><meta charset="UTF-8"><title>SmartShala Print</title><style>body{font-family:Arial,sans-serif;padding:28px;color:#111}.certificate{border:8px double #b8860b;padding:35px;text-align:center;min-height:400px}h1{color:#123b75}</style><body>'+el.innerHTML+'</body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),400)}
+function makeMCQ(){let s=$('mcqSchool').value,sub=$('mcqSubject').value,cl=$('mcqClass').value,t=$('mcqText').value.trim();if(!t){alert('પ્રશ્નો લખો.');return}out('mcqOut',`${s}\nવિષય: ${sub}     ધોરણ: ${cl}\n\n${t}`);$('mcqOut').style.whiteSpace='pre-wrap'}
+function makeCertificate(){let n=$('certName').value.trim();if(!n){alert('વિદ્યાર્થીનું નામ લખો.');return}let d=$('certDate').value||new Date().toLocaleDateString('gu-IN');$('certOut').innerHTML=`<div class="certificate"><h1>🏅 પ્રમાણપત્ર 🏅</h1><h2>${escapeHTML($('certSchool').value)}</h2><p>આ પ્રમાણપત્ર</p><h2>${escapeHTML(n)}</h2><p>ને ${escapeHTML($('certEvent').value)} બદલ એનાયત કરવામાં આવે છે.</p><p>તારીખ: ${escapeHTML(d)}</p><br><p>____________________<br>આચાર્યશ્રી / શિક્ષકશ્રી</p></div>`}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function calcAttendance(){let t=val('attTotal'),p=val('attPresent');if(t<=0||p<0||p>t){out('attOut','કૃપા કરીને યોગ્ય આંકડા દાખલ કરો.');return}out('attOut',`હાજરી: ${(p/t*100).toFixed(2)}%\nગેરહાજર દિવસ: ${t-p}`)}
+function calcMarks(){let g=val('markGot'),t=val('markTotal');if(t<=0||g<0||g>t){out('markOut','મેળવેલ ગુણ કુલ ગુણ કરતાં વધુ ન હોવા જોઈએ.');return}let p=g/t*100,grade=p>=90?'A1':p>=80?'A2':p>=70?'B1':p>=60?'B2':p>=50?'C1':p>=થી? '':'';let gr=p>=90?'A1':p>=80?'A2':p>=70?'B1':p>=60?'B2':p>=50?'C1':p>=40?'C2':p>=33?'D':'E';out('markOut',`ટકાવારી: ${p.toFixed(2)}%\nગ્રેડ (સામાન્ય સૂચક): ${gr}`)}
+function calcBMI(){let w=val('bmiWeight'),h=val('bmiHeight')/100;if(w<=0||h<=0){out('bmiOut','યોગ્ય વજન અને ઊંચાઈ દાખલ કરો.');return}let b=w/(h*h),c=b<18.5?'ઓછું વજન':b<25?'સામાન્ય શ્રેણી':b<30?'વધુ વજન':'સ્થૂળતા શ્રેણી';out('bmiOut',`BMI: ${b.toFixed(1)}\nશ્રેણી: ${c}`)}
+function calcAge(){let d=new Date($('birthDate').value),now=new Date();if(!$('birthDate').value||d>now){out('ageOut','યોગ્ય જન્મતારીખ પસંદ કરો.');return}let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),day=now.getDate()-d.getDate();if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(m<0){y--;m+=12}out('ageOut',`ઉંમર: ${y} વર્ષ, ${m} મહિના, ${day} દિવસ`)}
+function calcPercent(){let a=val('pctBase'),b=val('pctRate');out('pctOut',`${a} નો ${b}% = ${(a*b/100).toLocaleString('en-IN',{maximumFractionDigits:4})}`)}
+function calcAverage(){let a=$('avgNums').value.split(/[,\s]+/).filter(Boolean).map(Number);if(!a.length||a.some(n=>!Number.isFinite(n))){out('avgOut','યોગ્ય સંખ્યાઓ લખો.');return}out('avgOut',`કુલ સંખ્યાઓ: ${a.length}\nસરવાળો: ${a.reduce((x,y)=>x+y,0)}\nસરેરાશ: ${(a.reduce((x,y)=>x+y,0)/a.length).toFixed(2)}`)}
+function convertUnit(){let v=val('unitVal'),t=$('unitType').value,m={mcm:[100,'સેન્ટીમીટર'],cmm:[.01,'મીટર'],'km m':[1000,'મીટર'],mkm:[.001,'કિલોમીટર'],'kg g':[1000,'ગ્રામ'],gkg:[.001,'કિલોગ્રામ'],lml:[1000,'મિલિલિટર'],mll:[.001,'લિટર']}[t];out('unitOut',`${v} × ${m[0]} = ${v*m[0]} ${m[1]}`)}
+function countText(){let t=$('textCount').value;let words=t.trim()?t.trim().split(/\s+/u).length:0;out('textOut',`શબ્દો: ${words}\nઅક્ષરો (સ્પેસ સહિત): ${[...t].length}\nઅક્ષરો (સ્પેસ વગર): ${[...t.replace(/\s/g,'')].length}\nલાઈનો: ${t? t.split(/\r\n|\r|\n/).length:0}`)}
+function changeCase(type){let t=$('caseText').value,r=type==='upper'?t.toUpperCase():type==='lower'?t.toLowerCase():t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());out('caseOut',r)}
+function copyText(t){if(!t){alert('કોપી કરવા લખાણ નથી.');return}if(navigator.clipboard&&location.protocol!=='file:'){navigator.clipboard.writeText(t).then(()=>alert('કોપી થઈ ગયું.')).catch(()=>fallbackCopy(t))}else fallbackCopy(t)}
+function fallbackCopy(t){let a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');alert('કોપી થઈ ગયું.')}catch(e){alert('કોપી ન થઈ શક્યું; લખાણ પસંદ કરીને કોપી કરો.')}a.remove()}
+let swElapsed=0,swStartAt=0,swInterval=null;
+function swRender(){let ms=swElapsed+(swInterval?Date.now()-swStartAt:0),d=Math.floor(ms/100),s=Math.floor(d/10),m=Math.floor(s/60);$('swDisplay').textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')+'.'+(d%10)}
+function swStart(){if(swInterval)return;swStartAt=Date.now();swInterval=setInterval(swRender,100)}function swPause(){if(!swInterval)return;swElapsed+=Date.now()-swStartAt;clearInterval(swInterval);swInterval=null;swRender()}function swReset(){swPause();swElapsed=0;swRender()}
+let cdRemaining=0,cdInterval=null;
+function cdShow(){$('cdDisplay').textContent=String(Math.floor(cdRemaining/60)).padStart(2,'0')+':'+String(cdRemaining%60).padStart(2,'0')}
+function cdStart(){if(cdInterval)return;if(cdRemaining<=0){cdRemaining=Math.max(0,val('cdMin')*60+val('cdSec'));if(!cdRemaining){alert('સમય દાખલ કરો.');return}}cdShow();cdInterval=setInterval(()=>{cdRemaining--;cdShow();if(cdRemaining<=0){clearInterval(cdInterval);cdInterval=null;alert('સમય પૂર્ણ થયો!')}},1000)}
+function cdPause(){clearInterval(cdInterval);cdInterval=null}function cdReset(){cdPause();cdRemaining=Math.max(0,val('cdMin')*60+val('cdSec'));cdShow()}
+function randomNum(){let a=val('randMin'),b=val('randMax');if(!Number.isInteger(a)||!Number.isInteger(b)||b<a){out('randOut','યોગ્ય પૂર્ણાંક મર્યાદા આપો.');return}out('randOut',String(Math.floor(Math.random()*(b-a+1))+a))}
+function generatePass(){let n=Math.min(64,Math.max(8,val('passLen'))),chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*+-_';let a=new Uint32Array(n);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else for(let i=0;i<n;i++)a[i]=Math.floor(Math.random()*1e9);out('passOut',Array.from(a,x=>chars[x%chars.length]).join(''))}
+function makeQR(){let t=$('qrText').value.trim();if(!t){alert('લખાણ અથવા લિંક દાખલ કરો.');return}let u='https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent(t);$('qrOut').innerHTML=`<img alt="QR Code" width="240" height="240" src="${u}"><br><a href="${u}" target="_blank" rel="noopener">QR ઇમેજ ખોલો</a>`}
+function resizeImage(){let f=$('imgFile').files[0],w=val('imgWidth'),h=val('imgHeight');if(!f){alert('ફોટો પસંદ કરો.');return}if(w<1||h<1||w>5000||h>5000){alert('માપ 1 થી 5000 px વચ્ચે રાખો.');return}let url=URL.createObjectURL(f),im=new Image();im.onload=()=>{let c=document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);let scale=Math.min(w/im.width,h/im.height),nw=im.width*scale,nh=im.height*scale;x.drawImage(im,(w-nw)/2,(h-nh)/2,nw,nh);let mime=$('imgFormat').value,data=c.toDataURL(mime,mime==='image/jpeg'?.88:undefined);let a=document.createElement('a');a.href=data;a.download='smartshala-image.'+(mime==='image/jpeg'?'jpg':'png');a.textContent='તૈયાર ફોટો ડાઉનલોડ કરો';$('imgOut').innerHTML=`<img src="${data}" style="max-width:100%;height:auto;display:block;margin:10px 0">`; $('imgOut').appendChild(a);URL.revokeObjectURL(url)};im.onerror=()=>{URL.revokeObjectURL(url);out('imgOut','ફોટો વાંચી શકાયો નથી. બીજી ઇમેજ પસંદ કરો.')};im.src=url}
+function downloadNotes(){let t=$('noteText').value;if(!t){alert('પહેલા નોંધ લખો.');return}let b=new Blob([t],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='SmartShala-Notes.txt';a.click();URL.revokeObjectURL(u)}
 </script>
-</body>
-</html>
+</body></html>
