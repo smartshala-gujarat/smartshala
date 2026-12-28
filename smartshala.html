@@ -1,265 +1,320 @@
-```html
-<!DOCTYPE html>
-<html lang="gu">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>સ્માર્ટ શાળા (Smart Shala) - આધુનિક ડિજિટલ શિક્ષણ પોર્ટલ</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts for Gujarati -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        * {
-            font-family: 'Noto Sans Gujarati', sans-serif;
-        }
-        /* કસ્ટમ સ્ક્રોલબાર */
-        .date-slider::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar {
-            height: 5px;
-        }
-        .date-slider::-webkit-scrollbar-track {
-            background: #e0f2fe;
-            border-radius: 10px;
-        }
-        .date-slider::-webkit-scrollbar-thumb {
-            background: #38bdf8;
-            border-radius: 10px;
-        }
-        /* ગ્લાસમોર્ફિઝમ અને સ્મૂધ કાર્ડ એનિમેશન */
-        .glass-header {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-        .smart-card {
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .smart-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 24px -8px rgba(2, 132, 199, 0.22);
-        }
-        /* પ્રિન્ટ માટે */
-        @media print {
-            body { background: white !important; }
-            nav, .hero-banner, .filter-panel, .action-bar, footer, .bottom-nav {
-                display: none !important;
-            }
-            .main-container {
-                max-width: 100% !important;
-                margin: 0 !important;
-                padding: 0 !important;
-            }
-            .plan-header {
-                background-color: #0284c7 !important;
-                color: white !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-        }
-        #wheelCanvas {
-            transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
-        }
-    </style>
-</head>
-<body class="bg-[#f0f8ff] text-slate-800 antialiased pb-24 md:pb-8 min-h-screen selection:bg-sky-200 selection:text-sky-950">
-
-    <!-- ઓરિજિનલ મોડર્ન ફ્લોટિંગ નેવિગેશન બાર -->
-    <nav class="glass-header border-b border-sky-200/80 sticky top-0 z-50 shadow-sm">
-        <div class="max-w-5xl mx-auto px-4">
-            <div class="flex justify-between items-center py-3">
-                <!-- યુનિક બ્રાન્ડ આઇડેન્ટિટી -->
-                <a href="#" onclick="switchMainTab('home')" class="flex items-center space-x-3 group">
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-600 to-cyan-400 text-white flex items-center justify-center text-xl shadow-md shadow-sky-200 group-hover:scale-105 transition">
-                        🎓
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-xl font-extrabold bg-gradient-to-r from-sky-900 to-blue-600 bg-clip-text text-transparent">સ્માર્ટ શાળા</span>
-                            <span class="text-[10px] font-extrabold bg-sky-100 text-sky-700 px-2 py-0.5 rounded-full border border-sky-200">PRO</span>
-                        </div>
-                        <span class="text-[11px] text-slate-500 font-semibold block">ડિજિટલ શિક્ષણ અને સ્માર્ટ લર્નિંગ પ્લેટફોર્મ</span>
-                    </div>
-                </a>
-
-                <!-- ડેસ્કટોપ પિલ-મેનુ -->
-                <div class="hidden md:flex items-center bg-sky-100/70 p-1 rounded-2xl border border-sky-200/80 space-x-1 text-xs font-bold">
-                    <button onclick="switchMainTab('home')" id="nav-home" class="bg-sky-600 text-white px-3.5 py-2 rounded-xl shadow-sm transition">🏠 મુખ્ય પેજ</button>
-                    <button onclick="switchMainTab('planner')" id="nav-planner" class="hover:bg-white/80 text-sky-900 px-3.5 py-2 rounded-xl transition">📅 દૈનિક બુક</button>
-                    <button onclick="switchMainTab('quiz')" id="nav-quiz" class="hover:bg-white/80 text-sky-900 px-3.5 py-2 rounded-xl transition">🧠 ક્વિઝ</button>
-                    <button onclick="switchMainTab('games')" id="nav-games" class="hover:bg-white/80 text-sky-900 px-3.5 py-2 rounded-xl transition">🎮 ગેમ્સ</button>
-                    <button onclick="switchMainTab('math')" id="nav-math" class="hover:bg-white/80 text-sky-900 px-3.5 py-2 rounded-xl transition">🔢 ગણિત</button>
-                    <button onclick="switchMainTab('slate')" id="nav-slate" class="hover:bg-white/80 text-sky-900 px-3.5 py-2 rounded-xl transition">🎨 સ્લેટ</button>
-                    <button onclick="switchMainTab('slideshow')" id="nav-slideshow" class="hover:bg-white/80 text-sky-900 px-3.5 py-2 rounded-xl transition">📽️ સ્લાઇડ</button>
-                    <button onclick="switchMainTab('result')" id="nav-result" class="hover:bg-white/80 text-sky-900 px-3.5 py-2 rounded-xl transition">📊 પરિણામ</button>
-                </div>
-
-                <!-- મોબાઈલ મેનુ બટન -->
-                <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center font-extrabold text-lg border border-sky-200">
-                    ☰
-                </button>
-            </div>
-
-            <!-- મોબાઈલ ડ્રોપડાઉન મેનુ -->
-            <div id="mobileMenu" class="hidden md:hidden pb-4 space-y-1.5 border-t border-sky-100 pt-3 text-sm font-bold">
-                <button onclick="switchMainTab('home'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-sky-600 text-white">🏠 મુખ્ય પેજ (Dashboard)</button>
-                <button onclick="switchMainTab('planner'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-sky-100 text-sky-950">📅 દૈનિક શૈક્ષણિક આયોજન</button>
-                <button onclick="switchMainTab('timetable'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-sky-100 text-sky-950">⏰ મારું ટાઈમ-ટેબલ સેટ કરો</button>
-                <button onclick="switchMainTab('quiz'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-sky-100 text-sky-950">🧠 ઓનલાઇન MCQ ક્વિઝ</button>
-                <button onclick="switchMainTab('games'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-sky-100 text-sky-950">🎮 શૈક્ષણિક ગેમ્સ (Games)</button>
-                <button onclick="switchMainTab('math'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-sky-100 text-sky-950">🔢 ઘડિયા અને ગણિત ચેલેન્જ</button>
-                <button onclick="switchMainTab('slate'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-sky-100 text-sky-950">🎨 સ્માર્ટ ડિજિટલ સ્લેટ</button>
-                <button onclick="switchMainTab('slideshow'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-sky-100 text-sky-950">📽️ ક્લાસરૂમ સ્લાઇડ શો</button>
-                <button onclick="switchMainTab('result'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-sky-100 text-sky-950">📊 ફ્રી પરિણામ પત્રક</button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- મુખ્ય કન્ટેનર -->
-    <div class="main-container max-w-5xl mx-auto px-3.5 md:px-5 py-6">
-
-        <!-- ===================================================================== -->
-        <!-- વિભાગ 0: ઓરિજિનલ ડેશબોર્ડ (Bento Grid & Smart Category Tabs) -->
-        <!-- ===================================================================== -->
-        <div id="section-home" class="space-y-6">
-
-            <!-- 1. પ્રીમિયમ હીરો બેનર અને લાઈવ સર્ચ બાર -->
-            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-600 via-blue-600 to-cyan-500 text-white p-6 md:p-8 shadow-xl shadow-sky-200/70">
-                <div class="relative z-10 max-w-2xl">
-                    <span class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full mb-3">
-                        ✨ નવી શિક્ષણ નીતિ (NEP) મુજબ ડિજિટલ પોર્ટલ
-                    </span>
-                    <h1 class="text-2xl md:text-3xl font-extrabold leading-tight mb-2">
-                        નમસ્કાર! <span class="text-sky-100">સ્માર્ટ શાળા</span> માં આપનું હાર્દિક સ્વાગત છે
-                    </h1>
-                    <p class="text-xs md:text-sm text-sky-100 mb-5 leading-relaxed">
-                        શિક્ષકો માટે દૈનિક આયોજન, પરિણામ પત્રક અને સ્લાઇડ શો — તેમજ બાળકો માટે રમતા-રમતા શીખવાની ગેમ્સ, ઘડિયા, ડિજિટલ સ્લેટ અને MCQ ક્વિઝ એક જ સ્થળે!
-                    </p>
-
-                    <!-- સ્માર્ટ સર્ચ બાર -->
-                    <div class="relative max-w-md">
-                        <input type="text" id="smartSearchInput" onkeyup="filterHomeTools()" placeholder="🔍 શું શોધવું છે? (દા.ત. દૈનિક બુક, ઘડિયા, વિજ્ઞાન, ગેમ...)" class="w-full pl-4 pr-10 py-3 rounded-2xl bg-white text-slate-800 placeholder-slate-400 text-xs md:text-sm font-semibold shadow-lg focus:outline-none focus:ring-4 focus:ring-sky-300">
-                        <span class="absolute right-3.5 top-3 text-sky-600 font-bold">↵</span>
-                    </div>
-                </div>
-                <div class="hidden md:flex absolute right-8 bottom-4 text-8xl opacity-20 select-none">🏫</div>
-            </div>
-
-            <!-- 2. આજનો સુવિચાર અને જ્ઞાન પટ્ટી -->
-            <div class="bg-white rounded-2xl p-4 border border-sky-200/80 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
-                <div class="flex items-start gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl flex-shrink-0">💡</div>
-                    <div>
-                        <p id="dailyThoughtText" class="text-xs md:text-sm font-extrabold text-sky-950">"શિક્ષણ એ સૌથી શક્તિશાળી હથિયાર છે, જેનાથી તમે દુનિયા બદલી શકો છો."</p>
-                        <p id="dailyGkText" class="text-xs font-semibold text-sky-700 mt-0.5">આજનું GK: ભારતનું રાષ્ટ્રીય જળચર પ્રાણી 'ગંગા ડોલ્ફિન' છે.</p>
-                    </div>
-                </div>
-                <button onclick="nextDailyThought()" class="bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold px-3.5 py-2 rounded-xl flex-shrink-0 transition">
-                    🔄 નવો સુવિચાર
-                </button>
-            </div>
-
-            <!-- 3. સ્માર્ટ કેટેગરી ફિલ્ટર ટેબ્સ -->
-            <div class="flex overflow-x-auto no-scrollbar gap-2 pb-1" id="categoryFilterBar">
-                <button onclick="filterCategory('all', this)" class="cat-btn bg-sky-600 text-white px-4 py-2 rounded-2xl text-xs font-extrabold shadow-sm flex-shrink-0 transition">🌟 બધું જ (All)</button>
-                <button onclick="filterCategory('teachers', this)" class="cat-btn bg-white hover:bg-sky-100 text-sky-900 border border-sky-200 px-4 py-2 rounded-2xl text-xs font-bold flex-shrink-0 transition">👩‍🏫 શિક્ષકો માટે</button>
-                <button onclick="filterCategory('students', this)" class="cat-btn bg-white hover:bg-sky-100 text-sky-900 border border-sky-200 px-4 py-2 rounded-2xl text-xs font-bold flex-shrink-0 transition">🎒 સ્વાધ્યાય & ક્વિઝ</button>
-                <button onclick="filterCategory('creative', this)" class="cat-btn bg-white hover:bg-sky-100 text-sky-900 border border-sky-200 px-4 py-2 rounded-2xl text-xs font-bold flex-shrink-0 transition">🎨 ગેમ્સ & ક્રિએટિવ</button>
-                <button onclick="filterCategory('videos', this)" class="cat-btn bg-white hover:bg-sky-100 text-sky-900 border border-sky-200 px-4 py-2 rounded-2xl text-xs font-bold flex-shrink-0 transition">▶️ વિડિયો લેક્ચર</button>
-            </div>
-
-            <!-- 4. મુખ્ય ટૂલ્સ બેન્ટો-ગ્રીડ -->
-            <div id="toolsBentoContainer" class="space-y-6">
-
-                <!-- વિભાગ A: શિક્ષકો માટે સ્માર્ટ ટૂલ્સ -->
-                <div class="tool-group" data-category="teachers">
-                    <div class="flex items-center justify-between mb-3">
-                        <h2 class="text-base md:text-lg font-extrabold text-sky-950 flex items-center gap-2">
-                            <span class="w-2 h-6 bg-sky-600 rounded-full inline-block"></span>
-                            શિક્ષકો માટે સ્માર્ટ વર્કસ્પેસ
-                        </h2>
-                        <span class="text-xs font-bold text-sky-600">દૈનિક બુક • પરિણામ • સ્લાઇડ</span>
-                    </div>
-
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                        <div onclick="switchMainTab('planner')" class="tool-item smart-card cursor-pointer bg-white rounded-2xl p-4 border border-sky-200/90 shadow-sm flex flex-col justify-between">
-                            <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl mb-3">📅</div>
-                            <div>
-                                <span class="text-[10px] font-extrabold text-sky-600 uppercase">ધોરણ ૬ થી ૮</span>
-                                <h3 class="text-sm font-extrabold text-slate-900">દૈનિક શૈક્ષણિક આયોજન</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">માસ અને તારીખ મુજબ રોજનીશી</p>
-                            </div>
-                        </div>
-
-                        <div onclick="switchMainTab('timetable')" class="tool-item smart-card cursor-pointer bg-white rounded-2xl p-4 border border-sky-200/90 shadow-sm flex flex-col justify-between">
-                            <div class="w-11 h-11 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl mb-3">⏰</div>
-                            <div>
-                                <span class="text-[10px] font-extrabold text-blue-600 uppercase">Custom</span>
-                                <h3 class="text-sm font-extrabold text-slate-900">મારી દૈનિક બુક</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">તમારા ટાઈમ-ટેબલ મુજબ તાસ</p>
-                            </div>
-                        </div>
-
-                        <div onclick="switchMainTab('result')" class="tool-item smart-card cursor-pointer bg-white rounded-2xl p-4 border border-sky-200/90 shadow-sm flex flex-col justify-between">
-                            <div class="w-11 h-11 rounded-2xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-2xl mb-3">📊</div>
-                            <div>
-                                <span class="text-[10px] font-extrabold text-cyan-700 uppercase">Result Maker</span>
-                                <h3 class="text-sm font-extrabold text-slate-900">ફ્રી પરિણામ પત્રક</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">ટકા અને ગ્રેડ ગણતરી ટૂલ</p>
-                            </div>
-                        </div>
-
-                        <div onclick="openSlideshow('6')" class="tool-item smart-card cursor-pointer bg-white rounded-2xl p-4 border border-sky-200/90 shadow-sm flex flex-col justify-between">
-                            <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl mb-3">📽️</div>
-                            <div>
-                                <span class="text-[10px] font-extrabold text-indigo-600 uppercase">Smart Class</span>
-                                <h3 class="text-sm font-extrabold text-slate-900">ક્લાસરૂમ સ્લાઇડ શો</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">ધોરણ ૬, ૭, ૮ પ્રેઝન્ટેશન</p>
-                            </div>
-                        </div>
-                    </div>
-
+<!-- ... existing code ... -->
                     <div class="mt-3 bg-white/80 rounded-2xl p-3 border border-sky-100 flex flex-wrap gap-2 items-center">
                         <span class="text-xs font-extrabold text-sky-900 mr-1">અન્ય ધોરણ:</span>
                         <button onclick="openPlannerWithClass('6')" class="tool-item bg-sky-50 hover:bg-sky-600 hover:text-white text-sky-900 border border-sky-200 text-xs font-bold px-3 py-1.5 rounded-xl transition">🧸 બાલવાટિકા</button>
                         <button onclick="openPlannerWithClass('6')" class="tool-item bg-sky-50 hover:bg-sky-600 hover:text-white text-sky-900 border border-sky-200 text-xs font-bold px-3 py-1.5 rounded-xl transition">📚 ધોરણ 1 - 2</button>
                         <button onclick="openPlannerWithClass('6')" class="tool-item bg-sky-50 hover:bg-sky-600 hover:text-white text-sky-900 border border-sky-200 text-xs font-bold px-3 py-1.5 rounded-xl transition">📝 ધોરણ 3 - 5</button>
                         <button onclick="openPlannerWithClass('8')" class="tool-item bg-sky-50 hover:bg-sky-600 hover:text-white text-sky-900 border border-sky-200 text-xs font-bold px-3 py-1.5 rounded-xl transition">📘 ધોરણ 9 - 10</button>
+                        <button onclick="openCertificateModal()" class="tool-item bg-amber-100 hover:bg-amber-500 hover:text-white text-amber-900 border border-amber-300 text-xs font-extrabold px-3.5 py-1.5 rounded-xl transition shadow-sm">🏅 સર્ટિફિકેટ મેકર</button>
+                    </div>
+                </div>
+<!-- ... existing code ... -->
+                <div id="quizResultArea" class="hidden text-center py-8 px-4 bg-gradient-to-b from-sky-100 to-white rounded-2xl border border-sky-200">
+                    <div class="text-4xl mb-2">🏆</div>
+                    <h3 class="text-2xl font-extrabold text-sky-950 mb-1">ક્વિઝ પૂર્ણ થઈ!</h3>
+                    <p id="finalScoreText" class="text-lg font-bold text-slate-700 mb-5"></p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="openQuizCertificate()" class="bg-amber-500 hover:bg-amber-600 text-white font-extrabold px-6 py-2.5 rounded-xl shadow transition">
+                            🏅 સર્ટિફિકેટ મેળવો
+                        </button>
+                        <button onclick="resetQuiz()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-6 py-2.5 rounded-xl shadow transition">
+                            🔄 ફરીથી ક્વિઝ રમો
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+<!-- ... existing code ... -->
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ડિજિટલ સર્ટિફિકેટ (પ્રમાણપત્ર) મોડલ -->
+    <!-- ===================================================================== -->
+    <div id="certificateModal" class="hidden fixed inset-0 z-[100] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 md:p-6 overflow-y-auto">
+        <div class="bg-white w-full max-w-4xl rounded-3xl shadow-2xl border border-sky-200 overflow-hidden my-auto">
+            <div class="bg-gradient-to-r from-sky-700 to-blue-700 text-white px-5 py-3.5 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🏅</span>
+                    <h3 class="text-base md:text-lg font-extrabold">સ્માર્ટ શાળા - ડિજિટલ સર્ટિફિકેટ મેકર</h3>
+                </div>
+                <button onclick="closeCertificateModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white font-extrabold flex items-center justify-center transition">✕</button>
+            </div>
+
+            <div class="p-4 md:p-6 max-h-[82vh] overflow-y-auto space-y-5">
+                <!-- સર્ટિફિકેટ વિગતો ભરવાનું ફોર્મ -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 bg-sky-50/80 p-4 rounded-2xl border border-sky-200">
+                    <div>
+                        <label class="block text-xs font-extrabold text-sky-950 mb-1">વિદ્યાર્થીનું નામ:</label>
+                        <input type="text" id="certStudentName" oninput="drawCertificate()" placeholder="દા.ત. પટેલ આરવભાઈ" class="w-full p-2 border border-sky-200 rounded-xl text-xs md:text-sm bg-white font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-sky-950 mb-1">શાળાનું નામ:</label>
+                        <input type="text" id="certSchoolName" oninput="drawCertificate()" placeholder="દા.ત. શ્રી સ્માર્ટ પ્રાથમિક શાળા" class="w-full p-2 border border-sky-200 rounded-xl text-xs md:text-sm bg-white font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-sky-950 mb-1">વિષય / પ્રવૃત્તિ:</label>
+                        <input type="text" id="certActivityTitle" oninput="drawCertificate()" placeholder="દા.ત. ઓનલાઇન MCQ ક્વિઝ" class="w-full p-2 border border-sky-200 rounded-xl text-xs md:text-sm bg-white font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-sky-950 mb-1">સિદ્ધિ / ગુણ / ગ્રેડ:</label>
+                        <input type="text" id="certAchievement" oninput="drawCertificate()" placeholder="દા.ત. ૧૦૦% ગુણ (ગ્રેડ A1)" class="w-full p-2 border border-sky-200 rounded-xl text-xs md:text-sm bg-white font-semibold">
                     </div>
                 </div>
 
-                <!-- વિભાગ B: બાળકો માટે ક્રિએટિવ લર્નિંગ & ગેમ્સ -->
-                <div class="tool-group" data-category="creative">
-                    <div class="flex items-center justify-between mb-3">
-                        <h2 class="text-base md:text-lg font-extrabold text-sky-950 flex items-center gap-2">
-                            <span class="w-2 h-6 bg-cyan-500 rounded-full inline-block"></span>
-                            બાળકો માટે ક્રિએટિવ ઝોન અને ગેમ્સ
-                        </h2>
-                        <span class="text-xs font-bold text-cyan-700">રમતા-રમતા શીખો</span>
-                    </div>
+                <!-- લાઈવ સર્ટિફિકેટ પ્રિવ્યુ (Canvas) -->
+                <div class="bg-slate-100 p-2 md:p-3 rounded-2xl border border-slate-200 flex justify-center">
+                    <canvas id="certificateCanvas" width="1200" height="850" class="w-full max-w-2xl h-auto rounded-xl shadow-lg bg-white"></canvas>
+                </div>
 
-                    <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
-                        <div onclick="switchMainTab('slate')" class="tool-item smart-card cursor-pointer bg-gradient-to-b from-white to-sky-50 rounded-2xl p-4 border border-sky-200 shadow-sm text-center">
-                            <div class="text-3xl mb-2">🎨</div>
-                            <h3 class="text-xs md:text-sm font-extrabold text-sky-950">સ્માર્ટ ડિજિટલ સ્લેટ</h3>
-                            <p class="text-[11px] text-slate-500 mt-1">લખો અને ચિત્રો દોરો</p>
-                        </div>
+                <!-- ડાઉનલોડ અને બંધ કરો બટનો -->
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="downloadCertificatePNG()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold px-6 py-2.5 rounded-xl shadow-md transition flex items-center gap-2">
+                        📥 સર્ટિફિકેટ ડાઉનલોડ કરો (PNG)
+                    </button>
+                    <button onclick="closeCertificateModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-bold px-5 py-2.5 rounded-xl transition">
+                        બંધ કરો
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-                        <div onclick="switchMainTab('math')" class="tool-item smart-card cursor-pointer bg-gradient-to-b from-white to-blue-50 rounded-2xl p-4 border border-blue-200 shadow-sm text-center">
-                            <div class="text-3xl mb-2">🔢</div>
-                            <h3 class="text-xs md:text-sm font-extrabold text-sky-950">ઘડિયા & ગણિત જાદુ</h3>
-                            <p class="text-[11px] text-slate-500 mt-1">૧ થી ૨૦ ઘડિયા & ગેમ</p>
-                        </div>
+    <!-- આધુનિક ફૂટર -->
+<!-- ... existing code ... -->
+        function calculateResult() {
+            const name = document.getElementById('resStudentName').value || "વિદ્યાર્થી";
+            const cls = document.getElementById('resClass').value;
+            const marks = ['m_guj', 'm_math', 'm_sci', 'm_ss', 'm_eng', 'm_hin'].map(id => Number(document.getElementById(id).value) || 0);
+            const total = marks.reduce((a, b) => a + b, 0);
+            const percent = (total / 600 * 100).toFixed(2);
+            let grade = percent >= 91 ? 'A1' : percent >= 81 ? 'A2' : percent >= 71 ? 'B1' : percent >= 61 ? 'B2' : percent >= 51 ? 'C1' : 'C2';
 
-                        <div onclick="openGame('match', '6')" class="tool-item smart-card cursor-pointer bg-gradient-to-b from-white to-cyan-50 rounded-2xl p-4 border border-cyan-200 shadow-sm text-center">
-                            <div class="text-3xl mb-2">🔗</div>
-                            <h3 class="text-xs md:text-sm font-extrabold text-sky-950">જોડકાં-જોડો ગેમ</h3>
-                            <p class="text-[11px] text-slate-500 mt-1">સા.વિ. અને વિજ્ઞાન</p>
-                        </div>
+            window.lastResultCertData = {
+                studentName: name,
+                activity: `${cls} - વાર્ષિક પરિણામ`,
+                achievement: `કુલ ગુણ: ${total}/600 • ટકાવારી: ${percent}% • ગ્રેડ: ${grade}`
+            };
 
-                        <div onclick="openGame('spin', '7')" class="tool-item smart-card cursor-pointer bg-gradient-to-b from-white to-indigo-50 rounded-2xl p-4 border border-indigo-200 shadow-sm text-center">
-                            <div class="text-3xl mb-2">🎡</div>
-                            <h3 class="text-xs md:text-sm font-extrabold text-sky-950">સ્પીન વ્હીલ ગેમ</h3>
-                            <p class="text-[11px] text-slate-500 mt-1">ચક્ર ફેરવો અને શીખો</p>
-                        </div>
+            const out = document.getElementById('resultOutputCard');
+            out.innerHTML = `
+                <div class="text-lg font-extrabold text-sky-950">${name} (${cls})</div>
+                <div class="text-sm font-bold text-slate-700 mt-1 mb-3">કુલ ગુણ: <span class="text-sky-700">${total} / 600</span> • ટકાવારી: <span class="text-blue-700">${percent}%</span> • ગ્રેડ: <span class="bg-sky-600 text-white px-2.5 py-0.5 rounded-lg font-extrabold">${grade}</span></div>
+                <button onclick="openResultCertificate()" class="bg-amber-500 hover:bg-amber-600 text-white text-xs md:text-sm font-extrabold px-5 py-2 rounded-xl shadow transition">
+                    🏅 પરિણામ સર્ટિફિકેટ બનાવો
+                </button>
+            `;
+            out.classList.remove('hidden');
+        }
 
-                        <div onclick="openGame('card', '6')" class="tool-item smart-card cursor-pointer bg-gradient-to-b from-white to-sky-50 rounde
+        // =====================================================================
+        // ડિજિટલ સર્ટિફિકેટ જનરેટર ફંક્શન્સ (Canvas 2D)
+        // =====================================================================
+        function openCertificateModal(prefill = {}) {
+            document.getElementById('certStudentName').value = prefill.studentName || '';
+            document.getElementById('certSchoolName').value = prefill.schoolName || localStorage.getItem('smartShalaSchoolName') || 'શ્રી સ્માર્ટ પ્રાથમિક શાળા';
+            document.getElementById('certActivityTitle').value = prefill.activity || 'શૈક્ષણિક પ્રવૃત્તિ / સ્પર્ધા';
+            document.getElementById('certAchievement').value = prefill.achievement || 'ઉત્કૃષ્ટ દેખાવ (પ્રથમ ક્રમ)';
+            document.getElementById('certificateModal').classList.remove('hidden');
+            drawCertificate();
+        }
+
+        function openQuizCertificate() {
+            const subSelect = document.getElementById('quizSubject');
+            const subLabel = subSelect.options[subSelect.selectedIndex]?.text || 'ઓનલાઇન MCQ ક્વિઝ';
+            const total = currentQuizList.length || 1;
+            const pct = Math.round((quizScore / total) * 100);
+            openCertificateModal({
+                studentName: '',
+                activity: `ઓનલાઇન MCQ ક્વિઝ (${subLabel})`,
+                achievement: `સ્કોર: ${quizScore} / ${total} (${pct}%)`
+            });
+        }
+
+        function openResultCertificate() {
+            const data = window.lastResultCertData || {};
+            openCertificateModal({
+                studentName: data.studentName || '',
+                activity: data.activity || 'વાર્ષિક પરિણામ',
+                achievement: data.achievement || 'ઉત્કૃષ્ટ પરિણામ'
+            });
+        }
+
+        function closeCertificateModal() {
+            document.getElementById('certificateModal').classList.add('hidden');
+        }
+
+        function drawCertificate() {
+            const canvas = document.getElementById('certificateCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const W = canvas.width;
+            const H = canvas.height;
+
+            const studentName = (document.getElementById('certStudentName').value || 'વિદ્યાર્થીનું નામ').trim();
+            const schoolName = (document.getElementById('certSchoolName').value || 'શ્રી સ્માર્ટ પ્રાથમિક શાળા').trim();
+            const activity = (document.getElementById('certActivityTitle').value || 'ઓનલાઇન MCQ ક્વિઝ').trim();
+            const achievement = (document.getElementById('certAchievement').value || 'ઉત્કૃષ્ટ દેખાવ').trim();
+
+            if (schoolName) {
+                localStorage.setItem('smartShalaSchoolName', schoolName);
+            }
+
+            // 1. બેકગ્રાઉન્ડ ગ્રેડિયન્ટ
+            const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+            bgGrad.addColorStop(0, '#fffdf7');
+            bgGrad.addColorStop(0.5, '#ffffff');
+            bgGrad.addColorStop(1, '#f0f9ff');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // 2. બહારની રોયલ બ્લુ બોર્ડર અને અંદરની ગોલ્ડન બોર્ડર
+            ctx.strokeStyle = '#0369a1';
+            ctx.lineWidth = 22;
+            ctx.strokeRect(24, 24, W - 48, H - 48);
+
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 5;
+            ctx.strokeRect(46, 46, W - 92, H - 92);
+
+            ctx.strokeStyle = '#bae6fd';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(58, 58, W - 116, H - 116);
+
+            // 3. ચારેય ખૂણાની સજાવટ
+            const corners = [[46, 46], [W - 46, 46], [46, H - 46], [W - 46, H - 46]];
+            ctx.fillStyle = '#d97706';
+            corners.forEach(([cx, cy]) => {
+                ctx.beginPath();
+                ctx.arc(cx, cy, 12, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // 4. ટોપ હેડર અને લોગો બેજ
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#0369a1';
+            ctx.font = '800 32px "Noto Sans Gujarati", sans-serif';
+            ctx.fillText('🎓 સ્માર્ટ શાળા (Smart Shala)', W / 2, 125);
+
+            ctx.fillStyle = '#475569';
+            ctx.font = '600 20px "Noto Sans Gujarati", sans-serif';
+            ctx.fillText(schoolName, W / 2, 162);
+
+            // 5. મુખ્ય શીર્ષક (પ્રશંસા પ્રમાણપત્ર)
+            ctx.fillStyle = '#b45309';
+            ctx.font = '800 54px "Noto Sans Gujarati", sans-serif';
+            ctx.fillText('પ્રશંસા પ્રમાણપત્ર', W / 2, 245);
+
+            ctx.fillStyle = '#0284c7';
+            ctx.font = '700 18px sans-serif';
+            ctx.fillText('CERTIFICATE OF ACHIEVEMENT', W / 2, 280);
+
+            // શણગાર રેખા
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(W / 2 - 220, 298);
+            ctx.lineTo(W / 2 + 220, 298);
+            ctx.stroke();
+
+            // 6. પ્રમાણપત્ર લખાણ
+            ctx.fillStyle = '#334155';
+            ctx.font = '600 24px "Noto Sans Gujarati", sans-serif';
+            ctx.fillText('આથી ગૌરવપૂર્વક પ્રમાણિત કરવામાં આવે છે કે,', W / 2, 355);
+
+            // વિદ્યાર્થીનું નામ
+            ctx.fillStyle = '#0c4a6e';
+            ctx.font = '800 46px "Noto Sans Gujarati", sans-serif';
+            ctx.fillText(studentName, W / 2, 425);
+
+            // નામ નીચે ગોલ્ડન અંડરલાઇન
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(W / 2 - 260, 442);
+            ctx.lineTo(W / 2 + 260, 442);
+            ctx.stroke();
+
+            // પ્રવૃત્તિ અને સિદ્ધિ
+            ctx.fillStyle = '#334155';
+            ctx.font = '600 24px "Noto Sans Gujarati", sans-serif';
+            ctx.fillText(`તેઓએ "${activity}" માં ઉત્સાહપૂર્વક ભાગ લઈને`, W / 2, 500);
+
+            // હાઇલાઇટ બેજ બોક્સ
+            const badgeW = 680;
+            const badgeH = 56;
+            const badgeX = (W - badgeW) / 2;
+            const badgeY = 528;
+            ctx.fillStyle = '#e0f2fe';
+            ctx.strokeStyle = '#0284c7';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 16);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#0369a1';
+            ctx.font = '800 26px "Noto Sans Gujarati", sans-serif';
+            ctx.fillText(`🏆 ${achievement}`, W / 2, badgeY + 37);
+
+            ctx.fillStyle = '#475569';
+            ctx.font = '600 21px "Noto Sans Gujarati", sans-serif';
+            ctx.fillText('પ્રાપ્ત કરી શાળાનું ગૌરવ વધાર્યું છે. તેમના ઉજ્જવળ ભવિષ્ય માટે હાર્દિક શુભેચ્છાઓ!', W / 2, 632);
+
+            // 7. ફૂટર: તારીખ, ગોલ્ડન સીલ અને સહી
+            const today = new Date();
+            const dateStr = `${String(today.getDate()).padStart(2, '0')}/${String(today.getMonth() + 1).padStart(2, '0')}/${today.getFullYear()}`;
+
+            // ડાબી બાજુ: તારીખ
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '700 22px "Noto Sans Gujarati", sans-serif';
+            ctx.fillText(dateStr, 230, 725);
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(130, 740);
+            ctx.lineTo(330, 740);
+            ctx.stroke();
+            ctx.fillStyle = '#475569';
+            ctx.font = '600 18px "Noto Sans Gujarati", sans-serif';
+            ctx.fillText('તારીખ', 230, 770);
+
+            // વચ્ચે: ગોલ્ડન મેડલ સીલ
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(W / 2, 725, 52, 0, Math.PI * 2);
+            ctx.fillStyle = '#fef3c7';
+            ctx.fill();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#d97706';
+            ctx.stroke();
+            ctx.fillStyle = '#b45309';
+            ctx.font = '800 28px sans-serif';
+            ctx.fillText('★', W / 2, 718);
+            ctx.font = '800 14px "Noto Sans Gujarati", sans-serif';
+            ctx.fillText('સ્માર્ટ શાળા', W / 2, 742);
+            ctx.fillFont = '700 11px sans-serif';
+            ctx.fillText('VERIFIED', W / 2, 758);
+            ctx.restore();
+
+            // જમણી બાજુ: સહી
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(W - 340, 740);
+            ctx.lineTo(W - 120, 740);
+            ctx.stroke();
+            ctx.fillStyle = '#475569';
+            ctx.font = '600 18px "Noto Sans Gujarati", sans-serif';
+            ctx.fillText('શિક્ષક / આચાર્યશ્રીની સહી', W - 230, 770);
+        }
+
+        function downloadCertificatePNG() {
+            const canvas = document.getElementById('certificateCanvas');
+            if (!canvas) return;
+            const studentName = (document.getElementById('certStudentName').value || 'student').trim().replace(/\s+/g, '_');
+            const link = document.createElement('a');
+            link.download = `SmartShala_Certificate_${studentName}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+// ... existing code ...
