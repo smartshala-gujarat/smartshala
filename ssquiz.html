@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>સામાજિક વિજ્ઞાન ગેમ - ધોરણ 6</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Gujarati', 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            user-select: none;
+            overflow-x: hidden;
+        }
+
+        /* ગ્લાસમોર્ફિઝમ કાર્ડ */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        /* વિકલ્પ બટન એનિમેશન */
+        .option-btn {
+            background: rgba(255, 255, 255, 0.07);
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: rgba(99, 102, 241, 0.25);
+            border-color: #818cf8;
+            transform: translateY(-2px);
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        /* સાચો અને ખોટો જવાબ સ્ટાઇલ */
+        .option-correct {
+            background: rgba(16, 185, 129, 0.25) !important;
+            border-color: #10b981 !important;
+            color: #a7f3d0 !important;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .option-wrong {
+            background: rgba(239, 68, 68, 0.25) !important;
+            border-color: #ef4444 !important;
+            color: #fecaca !important;
+            animation: shake 0.35s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-5">
+
+    <!-- મુખ્ય કન્ટેનર -->
+    <div class="glass-card rounded-3xl p-5 sm:p-8 w-full max-w-lg relative overflow-hidden">
+        
+        <!-- 1. સ્ટાર્ટ સ્ક્રીન (Start Screen) -->
+        <div id="start-screen" class="flex flex-col items-center text-center animate-pop">
+            <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-amber-400 to-orange-500 flex items-center justify-center text-4xl shadow-lg mb-4">
+                🌍
+            </div>
+            <span class="px-3 py-1 rounded-full bg-indigo-500/30 border border-indigo-400/30 text-indigo-200 text-xs font-bold mb-2">
+                ધોરણ - ૬ | GCERT અભ્યાસક્રમ
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-pink-300 to-cyan-300 mb-2">
+                સામાજિક વિજ્ઞાન ચેલેન્જ
+            </h1>
+            <p class="text-indigo-200/85 text-sm mb-6 leading-relaxed">
+                તમારો મનપસંદ વિભાગ પસંદ કરો અને રમતા-રમતા સામાજિક વિજ્ઞાનનું જ્ઞાન ચકાસો!
+            </p>
+
+            <!-- વિભાગ (Category) પસંદગી -->
+            <div class="w-full space-y-2.5 mb-6 text-left">
+                <p class="text-xs font-bold text-indigo-300 px-1">વિષય વિભાગ પસંદ કરો:</p>
+                
+                <button onclick="selectCategory('all')" id="cat-all" class="w-full p-3.5 rounded-2xl bg-indigo-600/80 border-2 border-indigo-400 flex items-center justify-between transition-all shadow-md">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">🎯</span>
+                        <div>
+                            <div class="font-bold text-white text-sm sm:text-base">સંપૂર્ણ અભ્યાસક્રમ (મિક્સ)</div>
+                            <div class="text-xs text-indigo-200">ઇતિહાસ, ભૂગોળ અને નાગરિકશાસ્ત્ર</div>
+                        </div>
+                    </div>
+                    <span class="text-indigo-200 font-bold">✓</span>
+                </button>
+
+                <button onclick="selectCategory('history')" id="cat-history" class="w-full p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border-2 border-white/10 flex items-center justify-between transition-all">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">🏛️</span>
+                        <div>
+                            <div class="font-bold text-white text-sm sm:text-base">ઇતિહાસ (History)</div>
+                            <div class="text-xs text-slate-300">પ્રાચીન નગરો, સમ્રાટ અશોક, ગુપ્તયુગ</div>
+                        </div>
+                    </div>
+                </button>
+
+                <button onclick="selectCategory('geography')" id="cat-geography" class="w-full p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border-2 border-white/10 flex items-center justify-between transition-all">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">🪐</span>
+                        <div>
+                            <div class="font-bold text-white text-sm sm:text-base">ભૂગોળ (Geography)</div>
+                            <div class="text-xs text-slate-300">સૌરમંડળ, પૃથ્વીના આવરણો, નકશા</div>
+                        </div>
+                    </div>
+                </button>
+
+                <button onclick="selectCategory('civics')" id="cat-civics" class="w-full p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border-2 border-white/10 flex items-center justify-between transition-all">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">⚖️</span>
+                        <div>
+                            <div class="font-bold text-white text-sm sm:text-base">નાગરિકશાસ્ત્ર (Civics)</div>
+                            <div class="text-xs text-slate-300">વિવિધતામાં એકતા, સ્થાનિક સરકાર</div>
+                        </div>
+                    </div>
+                </button>
+            </div>
+
+            <button id="start-btn" onclick="startQuiz()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 font-extrabold text-lg text-white shadow-xl hover:brightness-110 active:scale-98 transition-all cursor-pointer">
+                ક્વિઝ શરૂ કરો 🚀
+            </button>
+        </div>
+
+        <!-- 2. ગેમ / ક્વિઝ સ્ક્રીન (Quiz Screen) -->
+        <div id="quiz-screen" class="hidden flex flex-col">
+            <!-- ઉપરનું સ્ટેટસ બાર (જીવન, સ્કોર, પ્રશ્ન ક્રમ) -->
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center gap-1 bg-rose-500/20 border border-rose-500/30 px-3 py-1 rounded-xl" id="lives-container">
+                    <!-- 3 હાર્ટ્સ JavaScript થી આવશે -->
+                </div>
+
+                <div class="text-xs sm:text-sm font-bold text-indigo-200 bg-white/10 px-3 py-1 rounded-xl">
+                    પ્રશ્ન <span id="q-current" class="text-amber-300">1</span> / <span id="q-total">10</span>
+                </div>
+
+                <div class="flex items-center gap-1.5 bg-emerald-500/20 border border-emerald-500/30 px-3 py-1 rounded-xl">
+                    <span class="text-xs text-emerald-200">પોઈન્ટ્સ:</span>
+                    <span id="score-display" class="font-extrabold text-emerald-400">0</span>
+                </div>
+            </div>
+
+            <!-- ટાઈમર પ્રોગ્રેસ બાર -->
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-5">
+                <div id="timer-bar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-100" style="width: 100%;"></div>
+            </div>
+
+            <!-- વિષય બેજ -->
+            <div class="mb-2">
+                <span id="topic-badge" class="inline-block px-2.5 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold">
+                    🏛️ ઇતિહાસ
+                </span>
+            </div>
+
+            <!-- પ્રશ્ન બોક્સ -->
+            <div class="bg-slate-900/50 border border-white/10 rounded-2xl p-4 sm:p-5 mb-5 min-h-[95px] flex items-center">
+                <h2 id="question-text" class="text-base sm:text-lg font-bold text-white leading-snug">
+                    પ્રશ્ન અહીં લોડ થશે...
+                </h2>
+            </div>
+
+            <!-- 4 વિકલ્પો (Options) -->
+            <div id="options-container" class="space-y-2.5 mb-4">
+                <!-- વિકલ્પો JavaScript દ્વારા જનરેટ થશે -->
+            </div>
+
+            <!-- સમજૂતી (Explanation Box - જવાબ આપ્યા પછી દેખાશે) -->
+            <div id="explanation-box" class="hidden bg-indigo-950/80 border border-indigo-400/30 rounded-2xl p-3.5 mb-4 text-xs sm:text-sm text-indigo-100 animate-pop">
+                <div class="font-bold text-amber-300 mb-0.5">💡 જાણવા જેવું:</div>
+                <p id="explanation-text"></p>
+            </div>
+
+            <!-- 50-50 લાઇફલાઇન અને આગળનો પ્રશ્ન બટન -->
+            <div class="flex gap-3 mt-1">
+                <button id="lifeline-btn" onclick="useLifeline()" class="py-3 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 cursor-pointer">
+                    ⚡ 50-50 (<span id="lifeline-count">2</span>)
+                </button>
+                <button id="next-btn" class="hidden flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 font-bold text-white shadow-lg hover:brightness-110 transition-all text-sm sm:text-base cursor-pointer">
+                    આગળનો પ્રશ્ન ➔
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. પરિણામ સ્ક્રીન (Result Screen) -->
+        <div id="result-screen" class="hidden flex flex-col items-center text-center animate-pop">
+            <div id="result-emoji" class="text-6xl mb-3">🏆</div>
+            <h2 id="result-title" class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-300 mb-1">
+                શાબાશ! ઉત્તમ પ્રદર્શન!
+            </h2>
+            <p id="result-subtitle" class="text-indigo-200 text-sm mb-6">
+                તમે ધોરણ 6 સામાજિક વિજ્ઞાનની ક્વિઝ પૂર્ણ કરી છે.
+            </p>
+
+            <!-- સ્કોર કાર્ડ -->
+            <div class="bg-white/10 border border-white/15 rounded-2xl p-5 w-full mb-6 grid grid-cols-3 gap-2">
+                <div>
+                    <div class="text-xs text-indigo-300">કુલ સ્કોર</div>
+                    <div id="final-score" class="text-2xl font-extrabold text-amber-400 mt-1">0</div>
+                </div>
+                <div class="border-x border-white/10">
+                    <div class="text-xs text-indigo-300">સાચા જવાબ</div>
+                    <div id="final-correct" class="text-2xl font-extrabold text-emerald-400 mt-1">0/10</div>
+                </div>
+                <div>
+                    <div class="text-xs text-indigo-300">ચોકસાઈ</div>
+                    <div id="final-accuracy" class="text-2xl font-extrabold text-cyan-400 mt-1">0%</div>
+                </div>
+            </div>
+
+            <div class="flex gap-3 w-full">
+                <button onclick="goHome()" class="flex-1 py-3.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-bold text-white text-sm transition-all">
+                    🏠 વિષય બદલો
+                </button>
+                <button onclick="startQuiz()" class="flex-1 py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 font-bold text-white shadow-lg hover:brightness-110 transition-all text-sm">
+                    🔄 ફરીથી રમો
+                </button>
+            </div>
+        </div>
+
+        <!-- ક્રેડિટ ફૂટર -->
+        <div class="mt-5 pt-3 border-t border-white/10 text-center text-xs text-indigo-300/80 font-medium tracking-wide">
+            Created by <span class="text-amber-300 font-bold">Mahesh Chaudhari</span>
+        </div>
+
+    </div>
+
+    <script>
+        // ધોરણ 6 સામાજિક વિજ્ઞાન (GCERT) પ્રશ્ન બેંક
+        const questionBank = [
+            // --- ઇતિહાસ (History) ---
+            {
+                category: 'history',
+                topic: '🏛️ ઇતિહાસ - પ્રાચીન ઇતિહાસ',
+                question: 'તાડપત્ર અને ભોજપત્ર પર લખાયેલા લખાણોને શું કહેવામાં આવે છે?',
+                options: ['અભિલેખો', 'હસ્તપ્રતો', 'તામ્રપત્રો', 'શિલાલેખો'],
+                answer: 1,
+                explanation: 'તાડના પર્ણ અને ભોજ નામના વૃક્ષની આંતરછાલ પર લખાયેલા લખાણોને હસ્તપ્રતો કહેવાય છે.'
+            },
+            {
+                category: 'history',
+                topic: '🏛️ ઇતિહાસ - આદિમાનવ',
+                question: 'ગુજરાતમાં આદિમાનવના વસવાટના અવશેષો કઈ નદીના કિનારેથી મળી આવ્યા છે?',
+                options: ['નર્મદા', 'તાપી', 'સાબરમતી', 'મહી'],
+                answer: 2,
+                explanation: 'ગુજરાતમાં સાબરમતી નદીના કિનારે આવેલા લાંઘણજમાંથી આદિમાનવના વસવાટના પુરાવા મળ્યા છે.'
+            },
+            {
+                category: 'history',
+                topic: '🏛️ ઇતિહાસ - પ્રાચીન નગરો',
+                question: 'હડપ્પીય સભ્યતાનું કયું નગર આયોજનબદ્ધ 'ધોળાવીરા' તરીકે જાણીતું છે અને તે કયા જિલ્લામાં આવેલું છે?',
+                options: ['અમદાવાદ', 'કચ્છ', 'રાજકોટ', 'સુરેન્દ્રનગર'],
+                answer: 1,
+                explanation: 'ધોળાવીરા કચ્છ જિલ્લાના ભચાઉ તાલુકાના ખદીરબેટમાં આવેલું ત્રિ-સ્તરીય નગર હતું.'
+            },
+            {
+                category: 'history',
+                topic: '🏛️ ઇતિહાસ - પ્રાચીન નગરો',
+                question: 'સિંધુ ખીણની સભ્યતાનું કયું નગર એક સમૃદ્ધ બંદર (ગોદી/Dockyard) હતું?',
+                options: ['લોથલ', 'કાલીબંગન', 'મોહેં-જો-દડો', 'હડપ્પા'],
+                answer: 0,
+                explanation: 'અમદાવાદ જિલ્લાના ધોળકા તાલુકામાં ભોગાવો નદીના કિનારે આવેલું લોથલ પ્રાચીન ભારતનું સમૃદ્ધ બંદર હતું.'
+            },
+            {
+                category: 'history',
+                topic: '🏛️ ઇતિહાસ - ગૌતમ બુદ્ધ અને મહાવીર સ્વામી',
+                question: 'ગૌતમ બુદ્ધે પોતાનો પ્રથમ ઉપદેશ કયા સ્થળે આપ્યો હતો?',
+                options: ['બોધિગયા', 'સારનાથ', 'કુશીનારા', 'લુંબિની'],
+                answer: 1,
+                explanation: 'ગૌતમ બુદ્ધે સારનાથ ખાતે પ્રથમ ઉપદેશ આપ્યો હતો, જેને "ધર્મચક્રપ્રવર્તન" કહેવામાં આવે છે.'
+            },
+            {
+                category: 'history',
+                topic: '🏛️ ઇતિહાસ - મૌર્ય યુગ',
+                question: 'સમ્રાટ અશોકે કયા યુદ્ધના ભયંકર સંહાર બાદ શસ્ત્રોનો ત્યાગ કરી બૌદ્ધ ધર્મ અંગીકાર કર્યો?',
+                options: ['પાણીપતનું યુદ્ધ', 'કલિંગનું યુદ્ધ', 'તરાઈનું યુદ્ધ', 'હલ્દીઘાટીનું યુદ્ધ'],
+                answer: 1,
+                explanation: 'કલિંગના યુદ્ધમાં થયેલી ભારે ખુવારી જોઈને સમ્રાટ અશોકનું હૃદય પરિવર્તન થયું હતું.'
+            },
+            {
+                category: 'history',
+                topic: '🏛️ ઇતિહાસ - ગુપ્ત યુગ',
+                question: 'ભારતના ઇતિહાસમાં કયા યુગને "સુવર્ણ યુગ" તરીકે ઓળખવામાં આવે છે?',
+                options: ['મૌર્ય યુગ', 'ગુપ્ત યુગ', 'કુષાણ યુગ', 'રાજપૂત યુગ'],
+                answer: 1,
+                explanation: 'ગુપ્ત યુગમાં કલા, સાહિત્ય, વિજ્ઞાન અને સ્થાપત્યનો અભૂતપૂર્વ વિકાસ થયો હોવાથી તે સુવર્ણ યુગ કહેવાય છે.'
+            },
+
+            // --- ભૂગોળ (Geography) ---
+            {
+                category: 'geography',
+                topic: '🪐 ભૂગોળ - આપણું ઘર પૃથ્વી',
+                question: 'સૌરમંડળનો કયો ગ્રહ "પૃથ્વીનો જોડિયો ભાઈ" તરીકે ઓળખાય છે?',
+                options: ['મંગળ', 'શુક્ર', 'બુધ', 'શનિ'],
+                answer: 1,
+                explanation: 'શુક્ર ગ્રહ કદ અને વજનમાં પૃથ્વી જેવો જ હોવાથી તેને પૃથ્વીનો જોડિયો ભાઈ કહેવામાં આવે છે.'
+            },
+            {
+                category: 'geography',
+                topic: '🪐 ભૂગોળ - આપણું ઘર પૃથ્વી',
+                question: 'સૂર્યમંડળનો સૌથી મોટો ગ્રહ કયો છે?',
+                options: ['શનિ', 'પૃથ્વી', 'ગુરુ', 'યુરેનસ'],
+                answer: 2,
+                explanation: 'ગુરુ (Jupiter) એ સૌરમંડળનો સૌથી મોટો ગ્રહ છે.'
+            },
+            {
+                category: 'geography',
+                topic: '🌐 ભૂગોળ - પૃથ્વીના આવરણો',
+                question: 'કયો વાયુ સૂર્યના પારજાંબલી (Ultraviolet) કિરણોનું શોષણ કરી પૃથ્વી પરની જીવસૃષ્ટિને બચાવે છે?',
+                options: ['ઓક્સિજન', 'નાઇટ્રોજન', 'ઓઝોન', 'કાર્બન ડાયોક્સાઇડ'],
+                answer: 2,
+                explanation: 'વાતાવરણમાં રહેલો ઓઝોન (O3) વાયુ સૂર્યના હાનિકારક પારજાંબલી કિરણોથી આપણું રક્ષણ કરે છે.'
+            },
+            {
+                category: 'geography',
+                topic: '🗺️ ભૂગોળ - નકશો સમજીએ',
+                question: 'નકશામાં જળાશયો (નદી, સરોવર, સમુદ્ર) દર્શાવવા માટે કયા રંગનો ઉપયોગ થાય છે?',
+                options: ['લીલો', 'વાદળી', 'કથ્થાઈ', 'પીળો'],
+                answer: 1,
+                explanation: 'નકશામાં જળસ્વરૂપો દર્શાવવા વાદળી (Blue) અને મેદાનો દર્શાવવા લીલો રંગ વપરાય છે.'
+            },
+            {
+                category: 'geography',
+                topic: '🏔️ ભૂગોળ - ભૂમિસ્વરૂપો',
+                question: 'ભારતનું કયું ઉચ્ચપ્રદેશ પ્રદેશ "વિશ્વની છત" (Roof of the World) તરીકે ઓળખાય છે?',
+                options: ['દખ્ખણનો ઉચ્ચપ્રદેશ', 'તિબ્બતનો ઉચ્ચપ્રદેશ', 'માળવાનો ઉચ્ચપ્રદેશ', 'છોટાનાગપુરનો ઉચ્ચપ્રદેશ'],
+                answer: 1,
+                explanation: 'તિબ્બતનો ઉચ્ચપ્રદેશ વિશ્વનો સૌથી ઊંચો અને વિશાળ ઉચ્ચપ્રદેશ હોવાથી વિશ્વની છત કહેવાય છે.'
+            },
+            {
+                category: 'geography',
+                topic: '🌿 ભૂગોળ - ભારત: આબોહવા અને વન્યજીવ',
+                question: 'એશિયાઈ સિંહો સમગ્ર વિશ્વમાં માત્ર ગુજરાતના કયા રાષ્ટ્રીય ઉદ્યાનમાં જોવા મળે છે?',
+                options: ['વેળાવદર', 'ગીર રાષ્ટ્રીય ઉદ્યાન', 'વાંસદા', 'મરીન નેશનલ પાર્ક'],
+                answer: 1,
+                explanation: 'ગીર રાષ્ટ્રીય ઉદ્યાન એ એશિયાઈ સિંહોનું એકમાત્ર કુદરતી નિવાસસ્થાન છે.'
+            },
+
+            // --- નાગરિકશાસ્ત્ર (Civics) ---
+            {
+                category: 'civics',
+                topic: '⚖️ નાગરિકશાસ્ત્ર - વિવિધતામાં એકતા',
+                question: '"વિવિધતામાં એકતા" (Unity in Diversity) આ સૂત્ર કોણે આપ્યું હતું?',
+                options: ['મહાત્મા ગાંધી', 'પંડિત જવાહરલાલ નેહરુ', 'સરદાર વલ્લભભાઈ પટેલ', 'ડૉ. બાબાસાહેબ આંબેડકર'],
+                answer: 1,
+                explanation: 'પંડિત જવાહરલાલ નેહરુએ ભારતની સંસ્કૃતિ માટે "વિવિધતામાં એકતા" શબ્દપ્રયોગ કર્યો હતો.'
+            },
+            {
+                category: 'civics',
+                topic: '⚖️ નાગરિકશાસ્ત્ર - સ્થાનિક સરકાર',
+                question: 'ગ્રામ પંચાયતના વહીવટી વડા (સરકારી અધિકારી) કોણ હોય છે?',
+                options: ['સરપંચ', 'તલાટી-કમ-મંત્રી', 'મામલતદાર', 'તાલુકા વિકાસ અધિકારી'],
+                answer: 1,
+                explanation: 'સરપંચ ચૂંટાયેલા વડા હોય છે, જ્યારે તલાટી-કમ-મંત્રી સરકાર દ્વારા નિમાયેલા વહીવટી વડા હોય છે.'
+            },
+            {
+                category: 'civics',
+                topic: '⚖️ નાગરિકશાસ્ત્ર - સ્થાનિક સરકાર',
+                question: 'પંચાયતી રાજનું માળખું કેટલા સ્તરનું હોય છે?',
+                options: ['બે સ્તરનું', 'ત્રણ સ્તરનું', 'ચાર સ્તરનું', 'પાંચ સ્તરનું'],
+                answer: 1,
+                explanation: 'પંચાયતી રાજ ત્રિ-સ્તરીય છે: ગ્રામ પંચાયત, તાલુકા પંચાયત અને જિલ્લા પંચાયત.'
+            },
+            {
+                category: 'civics',
+                topic: '⚖️ નાગરિકશાસ્ત્ર - આપણું ઘર અને સમાજ',
+                question: 'ભારતમાં દર વર્ષે કયા દિવસને "રાષ્ટ્રીય મતદાતા દિવસ" તરીકે ઉજવવામાં આવે છે?',
+                options: ['15 ઓગસ્ટ', '26 જાન્યુઆરી', '25 જાન્યુઆરી', '2 ઓક્ટોબર'],
+                answer: 2,
+                explanation: 'ચૂંટણી પંચની સ્થાપનાની યાદમાં દર વર્ષે 25 જાન્યુઆરીએ રાષ્ટ્રીય મતદાતા દિવસ ઉજવાય છે.'
+            }
+        ];
+
+        // ગેમ વેરિયેબલ્સ
+        let selectedCategory = 'all';
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let correctCount = 0;
+        let lives = 3;
+        let lifelinesLeft = 2;
+        let timerInterval = null;
+        let timeLeft = 20; // દરેક પ્રશ્ન માટે 20 સેકન્ડ
+        let isAnswered = false;
+
+        // DOM એલિમેન્ટ્સ
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const startBtn = document.getElementById('start-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const lifelineBtn = document.getElementById('lifeline-btn');
+        const lifelineCountEl = document.getElementById('lifeline-count');
+
+        const livesContainer = document.getElementById('lives-container');
+        const qCurrentEl = document.getElementById('q-current');
+        const qTotalEl = document.getElementById('q-total');
+        const scoreDisplayEl = document.getElementById('score-display');
+        const timerBarEl = document.getElementById('timer-bar');
+        const topicBadgeEl = document.getElementById('topic-badge');
+        const questionTextEl = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const explanationBox = document.getElementById('explanation-box');
+        const explanationText = document.getElementById('explanation-text');
+
+        // સેફ સાઉન્ડ ઈફેક્ટ્સ (Web Audio API)
+        let audioCtx = null;
+        function playSound(type) {
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) audioCtx = new AudioContext();
+                }
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.1);
+                    osc.frequency.setValueAtTime(783.99, now + 0.2);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(200, now);
+                    osc.frequency.linearRampToValueAtTime(110, now + 0.3);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'win') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.setValueAtTime(554.37, now + 0.12);
+                    osc.frequency.setValueAtTime(659.25, now + 0.24);
+                    osc.frequency.setValueAtTime(880, now + 0.36);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+                    osc.start(now);
+                    osc.stop(now + 0.6);
+                }
+            } catch (e) {}
+        }
+
+        // વિભાગ (Category) પસંદ કરવા માટે
+        function selectCategory(cat) {
+            selectedCategory = cat;
+            ['all', 'history', 'geography', 'civics'].forEach(c => {
+                const btn = document.getElementById(`cat-${c}`);
+                if (c === cat) {
+                    btn.className = 'w-full p-3.5 rounded-2xl bg-indigo-600/80 border-2 border-indigo-400 flex items-center justify-between transition-all shadow-md';
+                } else {
+                    btn.className = 'w-full p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border-2 border-white/10 flex items-center justify-between transition-all';
+                }
+            });
+        }
+
+        // પ્રશ્નોને શફલ કરવાનું ફંક્શન
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // ક્વિઝ શરૂ કરવા માટે
+        function startQuiz() {
+            let filtered = selectedCategory === 'all' 
+                ? questionBank 
+                : questionBank.filter(q => q.category === selectedCategory);
+
+            currentQuestions = shuffleArray(filtered).slice(0, 10);
+            currentQuestionIndex = 0;
+            score = 0;
+            correctCount = 0;
+            lives = 3;
+            lifelinesLeft = 2;
+
+            scoreDisplayEl.textContent = '0';
+            qTotalEl.textContent = currentQuestions.length;
+            lifelineCountEl.textContent = lifelinesLeft;
+            lifelineBtn.disabled = false;
+            lifelineBtn.classList.remove('opacity-40');
+
+            updateLivesUI();
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            loadQuestion();
+        }
+
+        // જીવન (Hearts) અપડેટ કરવા
+        function updateLivesUI() {
+            livesContainer.innerHTML = '';
+            for (let i = 0; i < 3; i++) {
+                const span = document.createElement('span');
+                span.textContent = i < lives ? '❤️' : '🖤';
+                span.className = 'text-sm sm:text-base';
+                livesContainer.appendChild(span);
+            }
+        }
+
+        // નવો પ્રશ્ન લોડ કરવો
+        function loadQuestion() {
+            isAnswered = false;
+            explanationBox.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            lifelineBtn.disabled = lifelinesLeft <= 0;
+
+            const q = currentQuestions[currentQuestionIndex];
+            qCurrentEl.textContent = currentQuestionIndex + 1;
+            topicBadgeEl.textContent = q.topic;
+            questionTextEl.textContent = q.question;
+
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn w-full p-3.5 rounded-2xl text-left font-semibold text-sm sm:text-base flex items-center gap-3 text-white';
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-xs font-extrabold text-indigo-300 shrink-0">
+                        ${letters[index]}
+                    </span>
+                    <span>${opt}</span>
+                `;
+                btn.onclick = () => checkAnswer(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            startTimer();
+        }
+
+        // ટાઈમર શરૂ કરવું
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 20;
+            timerBarEl.style.width = '100%';
+
+            timerInterval = setInterval(() => {
+                timeLeft -= 0.1;
+                const pct = Math.max(0, (timeLeft / 20) * 100);
+                timerBarEl.style.width = `${pct}%`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeUp();
+                }
+            }, 100);
+        }
+
+        // સમય પૂરો થઈ જાય ત્યારે
+        function handleTimeUp() {
+            if (isAnswered) return;
+            isAnswered = true;
+            playSound('wrong');
+            lives--;
+            updateLivesUI();
+
+            const q = currentQuestions[currentQuestionIndex];
+            const buttons = optionsContainer.querySelectorAll('button');
+            buttons.forEach((b, idx) => {
+                b.disabled = true;
+                if (idx === q.answer) b.classList.add('option-correct');
+            });
+
+            showExplanation(q.explanation);
+            prepareNextStep();
+        }
+
+        // જવાબ ચકાસવો
+        function checkAnswer(selectedIndex, selectedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+            clearInterval(timerInterval);
+
+            const q = currentQuestions[currentQuestionIndex];
+            const buttons = optionsContainer.querySelectorAll('button');
+            buttons.forEach(b => b.disabled = true);
+
+            if (selectedIndex === q.answer) {
+                // સાચો જવાબ
+                selectedBtn.classList.add('option-correct');
+                playSound('correct');
+                const timeBonus = Math.ceil(timeLeft) * 2;
+                score += (10 + timeBonus);
+                correctCount++;
+                scoreDisplayEl.textContent = score;
+            } else {
+                // ખોટો જવાબ
+                selectedBtn.classList.add('option-wrong');
+                buttons[q.answer].classList.add('option-correct');
+                playSound('wrong');
+                lives--;
+                updateLivesUI();
+            }
+
+            showExplanation(q.explanation);
+            prepareNextStep();
+        }
+
+        // સમજૂતી બતાવવી
+        function showExplanation(text) {
+            explanationText.textContent = text;
+            explanationBox.classList.remove('hidden');
+        }
+
+        // આગળના પ્રશ્ન અથવા પરિણામ માટે બટન તૈયાર કરવું
+        function prepareNextStep() {
+            lifelineBtn.disabled = true;
+            nextBtn.classList.remove('hidden');
+
+            if (lives <= 0) {
+                nextBtn.textContent = 'પરિણામ જુઓ 📊';
+                nextBtn.onclick = () => showResults(false);
+            } else if (currentQuestionIndex + 1 >= currentQuestions.length) {
+                nextBtn.textContent = 'પરિણામ જુઓ 🏆';
+                nextBtn.onclick = () => showResults(true);
+            } else {
+                nextBtn.textContent = 'આગળનો પ્રશ્ન ➔';
+                nextBtn.onclick = () => {
+                    currentQuestionIndex++;
+                    loadQuestion();
+                };
+            }
+        }
+
+        // 50-50 લાઇફલાઇન (બે ખોટા વિકલ્પો દૂર કરે છે)
+        function useLifeline() {
+            if (isAnswered || lifelinesLeft <= 0) return;
+
+            const q = currentQuestions[currentQuestionIndex];
+            const buttons = Array.from(optionsContainer.querySelectorAll('button'));
+            const wrongIndices = [0, 1, 2, 3].filter(idx => idx !== q.answer);
+            const toHide = shuffleArray(wrongIndices).slice(0, 2);
+
+            toHide.forEach(idx => {
+                buttons[idx].style.opacity = '0.25';
+                buttons[idx].disabled = true;
+            });
+
+            lifelinesLeft--;
+            lifelineCountEl.textContent = lifelinesLeft;
+            lifelineBtn.disabled = true;
+            if (lifelinesLeft === 0) {
+                lifelineBtn.classList.add('opacity-40');
+            }
+        }
+
+        // અંતિમ પરિણામ બતાવવું
+        function showResults(completed) {
+            clearInterval(timerInterval);
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const total = currentQuestions.length;
+            const accuracy = Math.round((correctCount / total) * 100);
+
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-correct').textContent = `${correctCount}/${total}`;
+            document.getElementById('final-accuracy').textContent = `${accuracy}%`;
+
+            const emojiEl = document.getElementById('result-emoji');
+            const titleEl = document.getElementById('result-title');
+            const subEl = document.getElementById('result-subtitle');
+
+            if (!completed) {
+                emojiEl.textContent = '💔';
+                titleEl.textContent = 'તમારા ત્રણેય જીવન પૂરા થયા!';
+                subEl.textContent = 'ચિંતા ન કરો, ફરીથી પ્રયત્ન કરો અને વધુ શીખો!';
+            } else if (accuracy >= 80) {
+                playSound('win');
+                emojiEl.textContent = '🏆';
+                titleEl.textContent = 'અદ્ભુત! તમે ચેમ્પિયન છો!';
+                subEl.textContent = 'ધોરણ 6 સામાજિક વિજ્ઞાન પર તમારી પકડ ખૂબ મજબૂત છે.';
+            } else {
+                playSound('win');
+                emojiEl.textContent = '🌟';
+                titleEl.textContent = 'ખૂબ સરસ પ્રયત્ન!';
+                subEl.textContent = 'તમે ક્વિઝ સફળતાપૂર્વક પૂર્ણ કરી છે.';
+            }
+        }
+
+        function goHome() {
+            clearInterval(timerInterval);
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
+
+```
