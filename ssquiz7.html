@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>સામાજિક વિજ્ઞાન ગેમ - ધોરણ 7</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Gujarati', 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #090d16 0%, #1e1b4b 50%, #3b0764 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            user-select: none;
+            overflow-x: hidden;
+        }
+
+        /* ગ્લાસમોર્ફિઝમ કાર્ડ */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+        }
+
+        /* વિકલ્પ બટન એનિમેશન */
+        .option-btn {
+            background: rgba(255, 255, 255, 0.07);
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: rgba(139, 92, 246, 0.25);
+            border-color: #a78bfa;
+            transform: translateY(-2px);
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        /* સાચો અને ખોટો જવાબ સ્ટાઇલ */
+        .option-correct {
+            background: rgba(16, 185, 129, 0.25) !important;
+            border-color: #10b981 !important;
+            color: #a7f3d0 !important;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .option-wrong {
+            background: rgba(239, 68, 68, 0.25) !important;
+            border-color: #ef4444 !important;
+            color: #fecaca !important;
+            animation: shake 0.35s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-5">
+
+    <!-- મુખ્ય કન્ટેનર -->
+    <div class="glass-card rounded-3xl p-5 sm:p-8 w-full max-w-lg relative overflow-hidden">
+        
+        <!-- 1. સ્ટાર્ટ સ્ક્રીન (Start Screen) -->
+        <div id="start-screen" class="flex flex-col items-center text-center animate-pop">
+            <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-fuchsia-500 to-amber-500 flex items-center justify-center text-4xl shadow-lg mb-4">
+                🏰
+            </div>
+            <span class="px-3 py-1 rounded-full bg-purple-500/30 border border-purple-400/30 text-purple-200 text-xs font-bold mb-2">
+                ધોરણ - ૭ | GCERT અભ્યાસક્રમ
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-fuchsia-300 to-cyan-300 mb-2">
+                સામાજિક વિજ્ઞાન ચેલેન્જ
+            </h1>
+            <p class="text-purple-200/85 text-sm mb-6 leading-relaxed">
+                તમારો મનપસંદ વિભાગ પસંદ કરો અને રમતા-રમતા ધોરણ ૭ સામાજિક વિજ્ઞાનનું જ્ઞાન ચકાસો!
+            </p>
+
+            <!-- વિભાગ (Category) પસંદગી -->
+            <div class="w-full space-y-2.5 mb-6 text-left">
+                <p class="text-xs font-bold text-purple-300 px-1">વિષય વિભાગ પસંદ કરો:</p>
+                
+                <button type="button" onclick="selectCategory('all')" id="cat-all" class="w-full p-3.5 rounded-2xl bg-purple-600/80 border-2 border-purple-400 flex items-center justify-between transition-all shadow-md cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">🎯</span>
+                        <div>
+                            <div class="font-bold text-white text-sm sm:text-base">સંપૂર્ણ અભ્યાસક્રમ (મિક્સ)</div>
+                            <div class="text-xs text-purple-200">ઇતિહાસ, ભૂગોળ અને નાગરિકશાસ્ત્ર</div>
+                        </div>
+                    </div>
+                    <span class="text-purple-200 font-bold">✓</span>
+                </button>
+
+                <button type="button" onclick="selectCategory('history')" id="cat-history" class="w-full p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border-2 border-white/10 flex items-center justify-between transition-all cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">⚔️</span>
+                        <div>
+                            <div class="font-bold text-white text-sm sm:text-base">ઇતિહાસ (History)</div>
+                            <div class="text-xs text-slate-300">રાજપૂત યુગ, દિલ્હી સલ્તનત, મુઘલ સામ્રાજ્ય</div>
+                        </div>
+                    </div>
+                </button>
+
+                <button type="button" onclick="selectCategory('geography')" id="cat-geography" class="w-full p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border-2 border-white/10 flex items-center justify-between transition-all cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">🌋</span>
+                        <div>
+                            <div class="font-bold text-white text-sm sm:text-base">ભૂગોળ (Geography)</div>
+                            <div class="text-xs text-slate-300">પૃથ્વીની આંતરિક રચના, વાતાવરણ, પર્યાવરણ</div>
+                        </div>
+                    </div>
+                </button>
+
+                <button type="button" onclick="selectCategory('civics')" id="cat-civics" class="w-full p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border-2 border-white/10 flex items-center justify-between transition-all cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">🏛️</span>
+                        <div>
+                            <div class="font-bold text-white text-sm sm:text-base">નાગરિકશાસ્ત્ર (Civics)</div>
+                            <div class="text-xs text-slate-300">લોકશાહીમાં સમાનતા, રાજ્ય સરકાર, સંચાર માધ્યમો</div>
+                        </div>
+                    </div>
+                </button>
+            </div>
+
+            <button type="button" id="start-btn" onclick="startQuiz()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 font-extrabold text-lg text-white shadow-xl hover:brightness-110 active:scale-98 transition-all cursor-pointer">
+                ક્વિઝ શરૂ કરો 🚀
+            </button>
+        </div>
+
+        <!-- 2. ગેમ / ક્વિઝ સ્ક્રીન (Quiz Screen) -->
+        <div id="quiz-screen" class="hidden flex flex-col">
+            <!-- ઉપરનું સ્ટેટસ બાર -->
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center gap-1 bg-rose-500/20 border border-rose-500/30 px-3 py-1 rounded-xl" id="lives-container">
+                    <!-- 3 હાર્ટ્સ JavaScript થી આવશે -->
+                </div>
+
+                <div class="text-xs sm:text-sm font-bold text-purple-200 bg-white/10 px-3 py-1 rounded-xl">
+                    પ્રશ્ન <span id="q-current" class="text-amber-300">1</span> / <span id="q-total">10</span>
+                </div>
+
+                <div class="flex items-center gap-1.5 bg-emerald-500/20 border border-emerald-500/30 px-3 py-1 rounded-xl">
+                    <span class="text-xs text-emerald-200">પોઈન્ટ્સ:</span>
+                    <span id="score-display" class="font-extrabold text-emerald-400">0</span>
+                </div>
+            </div>
+
+            <!-- ટાઈમર પ્રોગ્રેસ બાર -->
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-5">
+                <div id="timer-bar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-100" style="width: 100%;"></div>
+            </div>
+
+            <!-- વિષય બેજ -->
+            <div class="mb-2">
+                <span id="topic-badge" class="inline-block px-2.5 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold">
+                    ⚔️ ઇતિહાસ
+                </span>
+            </div>
+
+            <!-- પ્રશ્ન બોક્સ -->
+            <div class="bg-slate-900/50 border border-white/10 rounded-2xl p-4 sm:p-5 mb-5 min-h-[95px] flex items-center">
+                <h2 id="question-text" class="text-base sm:text-lg font-bold text-white leading-snug">
+                    પ્રશ્ન અહીં લોડ થશે...
+                </h2>
+            </div>
+
+            <!-- 4 વિકલ્પો (Options) -->
+            <div id="options-container" class="space-y-2.5 mb-4">
+                <!-- વિકલ્પો JavaScript દ્વારા જનરેટ થશે -->
+            </div>
+
+            <!-- સમજૂતી (Explanation Box) -->
+            <div id="explanation-box" class="hidden bg-purple-950/80 border border-purple-400/30 rounded-2xl p-3.5 mb-4 text-xs sm:text-sm text-purple-100 animate-pop">
+                <div class="font-bold text-amber-300 mb-0.5">💡 જાણવા જેવું:</div>
+                <p id="explanation-text"></p>
+            </div>
+
+            <!-- 50-50 લાઇફલાઇન અને આગળનો પ્રશ્ન બટન -->
+            <div class="flex gap-3 mt-1">
+                <button type="button" id="lifeline-btn" onclick="useLifeline()" class="py-3 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 cursor-pointer">
+                    ⚡ 50-50 (<span id="lifeline-count">2</span>)
+                </button>
+                <button type="button" id="next-btn" class="hidden flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-600 font-bold text-white shadow-lg hover:brightness-110 transition-all text-sm sm:text-base cursor-pointer">
+                    આગળનો પ્રશ્ન ➔
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. પરિણામ સ્ક્રીન (Result Screen) -->
+        <div id="result-screen" class="hidden flex flex-col items-center text-center animate-pop">
+            <div id="result-emoji" class="text-6xl mb-3">🏆</div>
+            <h2 id="result-title" class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-300 mb-1">
+                શાબાશ! ઉત્તમ પ્રદર્શન!
+            </h2>
+            <p id="result-subtitle" class="text-purple-200 text-sm mb-6">
+                તમે ધોરણ 7 સામાજિક વિજ્ઞાનની ક્વિઝ પૂર્ણ કરી છે.
+            </p>
+
+            <!-- સ્કોર કાર્ડ -->
+            <div class="bg-white/10 border border-white/15 rounded-2xl p-5 w-full mb-6 grid grid-cols-3 gap-2">
+                <div>
+                    <div class="text-xs text-purple-300">કુલ સ્કોર</div>
+                    <div id="final-score" class="text-2xl font-extrabold text-amber-400 mt-1">0</div>
+                </div>
+                <div class="border-x border-white/10">
+                    <div class="text-xs text-purple-300">સાચા જવાબ</div>
+                    <div id="final-correct" class="text-2xl font-extrabold text-emerald-400 mt-1">0/10</div>
+                </div>
+                <div>
+                    <div class="text-xs text-purple-300">ચોકસાઈ</div>
+                    <div id="final-accuracy" class="text-2xl font-extrabold text-cyan-400 mt-1">0%</div>
+                </div>
+            </div>
+
+            <div class="flex gap-3 w-full">
+                <button type="button" onclick="goHome()" class="flex-1 py-3.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-bold text-white text-sm transition-all cursor-pointer">
+                    🏠 વિષય બદલો
+                </button>
+                <button type="button" onclick="startQuiz()" class="flex-1 py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 font-bold text-white shadow-lg hover:brightness-110 transition-all text-sm cursor-pointer">
+                    🔄 ફરીથી રમો
+                </button>
+            </div>
+        </div>
+
+        <!-- ક્રેડિટ ફૂટર -->
+        <div class="mt-5 pt-3 border-t border-white/10 text-center text-xs text-purple-300/80 font-medium tracking-wide">
+            Created by <span class="text-amber-300 font-bold">Mahesh Chaudhari</span>
+        </div>
+
+    </div>
+
+    <script>
+        // ધોરણ 7 સામાજિક વિજ્ઞાન (GCERT) પ્રશ્ન બેંક
+        const questionBank = [
+            // --- ઇતિહાસ (History) ---
+            {
+                category: 'history',
+                topic: '⚔️ ઇતિહાસ - રાજપૂત યુગ',
+                question: 'રાણીની વાવ (રાણકી વાવ) નું નિર્માણ કોણે કરાવ્યું હતું?',
+                options: ['રાણી મીનળદેવી', 'રાણી ઉદયમતી', 'રાણી નાયિકાદેવી', 'રાણી ભાનુમતી'],
+                answer: 1,
+                explanation: 'પાટણમાં આવેલી વિશ્વ પ્રસિદ્ધ રાણીની વાવ સોલંકી રાજા ભીમદેવ પ્રથમની રાણી ઉદયમતીએ બંધાવી હતી.'
+            },
+            {
+                category: 'history',
+                topic: '⚔️ ઇતિહાસ - રાજપૂત યુગ',
+                question: 'મહંમદ ઘોરીને ઈ.સ. 1191 માં તરાઈના પ્રથમ યુદ્ધમાં કોણે હાર આપી હતી?',
+                options: ['રાણા સાંગા', 'પૃથ્વીરાજ ચૌહાણ', 'સિદ્ધરાજ જયસિંહ', 'ભીમદેવ બીજા'],
+                answer: 1,
+                explanation: 'અજમેરના શાસક પૃથ્વીરાજ ત્રીજા (ચૌહાણ) એ તરાઈના મેદાનમાં મહંમદ ઘોરીને સજ્જડ હાર આપી હતી.'
+            },
+            {
+                category: 'history',
+                topic: '⚔️ ઇતિહાસ - દિલ્હી સલ્તનત',
+                question: 'દિલ્હીની ગાદી પર બેસનાર પ્રથમ અને એકમાત્ર મહિલા શાસક કોણ હતા?',
+                options: ['નૂરજહાં', 'રઝિયા સુલતાના', 'ચાંદબીબી', 'મુમતાઝ મહલ'],
+                answer: 1,
+                explanation: 'ઇલ્તુત્મિશની પુત્રી રઝિયા સુલતાના દિલ્હીની ગાદીએ આવનાર પ્રથમ મહિલા શાસક હતી.'
+            },
+            {
+                category: 'history',
+                topic: '⚔️ ઇતિહાસ - દિલ્હી સલ્તનત',
+                question: 'વિજયનગર સામ્રાજ્યની સ્થાપના કયા બે ભાઈઓએ કરી હતી?',
+                options: ['હરિહરરાય અને બુક્કારાય', 'કૃષ્ણદેવરાય અને રામરાય', 'રાજારાજ અને રાજેન્દ્ર', 'મૂળરાજ અને ભીમદેવ'],
+                answer: 0,
+                explanation: 'ઈ.સ. 1336 માં તુંગભદ્રા નદીના કિનારે હરિહરરાય અને બુક્કારાય નામના બે ભાઈઓએ વિજયનગરની સ્થાપના કરી.'
+            },
+            {
+                category: 'history',
+                topic: '⚔️ ઇતિહાસ - મુઘલ સામ્રાજ્ય',
+                question: 'ભારતમાં મુઘલ સામ્રાજ્યની સ્થાપના ઈ.સ. 1526 માં કોણે કરી હતી?',
+                options: ['અકબર', 'બાબર', 'હુમાયુ', 'શાહજહાં'],
+                answer: 1,
+                explanation: 'બાબરે ઈ.સ. 1526 માં પાણીપતના પ્રથમ યુદ્ધમાં ઇબ્રાહિમ લોદીને હરાવી મુઘલ સામ્રાજ્યનો પાયો નાખ્યો.'
+            },
+            {
+                category: 'history',
+                topic: '⚔️ ઇતિહાસ - મુઘલ સામ્રાજ્ય',
+                question: 'મહારાણા પ્રતાપ અને અકબરની સેના વચ્ચે કયું પ્રસિદ્ધ યુદ્ધ થયું હતું?',
+                options: ['પાણીપતનું યુદ્ધ', 'હલ્દીઘાટીનું યુદ્ધ', 'ખાનવાનું યુદ્ધ', 'બક્સરનું યુદ્ધ'],
+                answer: 1,
+                explanation: 'મેવાડના રાણા પ્રતાપ અને અકબરની સેના વચ્ચે હલ્દીઘાટીનું ઐતિહાસિક યુદ્ધ લડાયું હતું.'
+            },
+            {
+                category: 'history',
+                topic: '⚔️ ઇતિહાસ - ભક્તિયુગ',
+                question: '"વૈષ્ણવ જન તો તેને રે કહીએ..." આ પ્રખ્યાત ભજનની રચના કોણે કરી હતી?',
+                options: ['મીરાંબાઈ', 'નરસિંહ મહેતા', 'કબીર', 'તુલસીદાસ'],
+                answer: 1,
+                explanation: 'ગુજરાતના આદિકવિ નરસિંહ મહેતાએ "વૈષ્ણવ જન" ભજનની રચના કરી હતી.'
+            },
+
+            // --- ભૂગોળ (Geography) ---
+            {
+                category: 'geography',
+                topic: '🌋 ભૂગોળ - પૃથ્વીની આંતરિક રચના',
+                question: 'પૃથ્વીના સૌથી ઉપરના પાતળા સ્તરને શું કહેવામાં આવે છે?',
+                options: ['મેન્ટલ (મધ્યાવરણ)', 'ભૂકવચ (Crust)', 'આંતરિક ભૂગર્ભ', 'બાહ્ય ભૂગર્ભ'],
+                answer: 1,
+                explanation: 'પૃથ્વીની સપાટીના સૌથી ઉપલા સ્તરને ભૂકવચ કહે છે, જે સિલિકા અને એલ્યુમિના (સિયાલ) નું બનેલું છે.'
+            },
+            {
+                category: 'geography',
+                topic: '🌋 ભૂગોળ - ભૂમિસ્વરૂપો',
+                question: 'ભૂકંપની તીવ્રતા માપવા માટે કયા યંત્રનો ઉપયોગ થાય છે?',
+                options: ['બેરોમીટર', 'ભૂકંપ આલેખક (Seismograph)', 'થર્મોમીટર', 'હાઇગ્રોમીટર'],
+                answer: 1,
+                explanation: 'ભૂકંપ આલેખક (સિસ્મોગ્રાફ) દ્વારા ભૂકંપના તરંગો અને તીવ્રતા માપવામાં આવે છે.'
+            },
+            {
+                category: 'geography',
+                topic: '☁️ ભૂગોળ - વાતાવરણની સજીવો પર અસર',
+                question: 'વાતાવરણમાં કયા વાયુનું પ્રમાણ સૌથી વધુ (લગભગ 78%) જોવા મળે છે?',
+                options: ['ઓક્સિજન', 'નાઇટ્રોજન', 'કાર્બન ડાયોક્સાઇડ', 'આર્ગોન'],
+                answer: 1,
+                explanation: 'પૃથ્વીના વાતાવરણમાં નાઇટ્રોજન 78% અને ઓક્સિજન આશરે 21% જેટલો હોય છે.'
+            },
+            {
+                category: 'geography',
+                topic: '☁️ ભૂગોળ - વાતાવરણ',
+                question: 'વાતાવરણના કયા આવરણમાં હવામાનની તમામ ઘટનાઓ (વરસાદ, વાદળ, તોફાન) બને છે?',
+                options: ['સમતાપ આવરણ', 'ક્ષોભ આવરણ (Troposphere)', 'મધ્યાવરણ', 'ઉષ્માવરણ'],
+                answer: 1,
+                explanation: 'પૃથ્વીની સૌથી નજીક આવેલા ક્ષોભ આવરણમાં ઋતુ પરિવર્તન અને વરસાદ જેવી ઘટનાઓ બને છે.'
+            },
+            {
+                category: 'geography',
+                topic: '🌊 ભૂગોળ - સંસાધનોનું જતન',
+                question: 'દર વર્ષે કયા દિવસને "વિશ્વ પર્યાવરણ દિવસ" તરીકે ઉજવવામાં આવે છે?',
+                options: ['22 માર્ચ', '22 એપ્રિલ', '5 જૂન', '16 સપ્ટેમ્બર'],
+                answer: 2,
+                explanation: 'પર્યાવરણ પ્રત્યે જાગૃતિ લાવવા દર વર્ષે 5 જૂનના રોજ વિશ્વ પર્યાવરણ દિવસ ઉજવાય છે.'
+            },
+            {
+                category: 'geography',
+                topic: '🏜️ ભૂગોળ - રણપ્રદેશનું જીવન',
+                question: 'વિશ્વનું સૌથી મોટું ગરમ રણ કયું છે?',
+                options: ['થરનું રણ', 'સહારાનું રણ', 'ગોબીનું રણ', 'કચ્છનું રણ'],
+                answer: 1,
+                explanation: 'આફ્રિકા ખંડમાં આવેલું સહારાનું રણ વિશ્વનું સૌથી વિશાળ રણ છે.'
+            },
+
+            // --- નાગરિકશાસ્ત્ર (Civics) ---
+            {
+                category: 'civics',
+                topic: '🏛️ નાગરિકશાસ્ત્ર - લોકશાહીમાં સમાનતા',
+                question: 'ભારતમાં મતદાન કરવા માટેની લઘુત્તમ ઉંમર કેટલા વર્ષ નક્કી કરવામાં આવી છે?',
+                options: ['16 વર્ષ', '18 વર્ષ', '21 વર્ષ', '25 વર્ષ'],
+                answer: 1,
+                explanation: 'ભારતના બંધારણ મુજબ 18 વર્ષ કે તેથી વધુ ઉંમરના દરેક નાગરિકને સમાન મતાધિકાર મળેલ છે.'
+            },
+            {
+                category: 'civics',
+                topic: '🏛️ નાગરિકશાસ્ત્ર - રાજ્ય સરકાર',
+                question: 'રાજ્યની વિધાનસભાના સભ્યોને ટૂંકમાં શું કહેવામાં આવે છે?',
+                options: ['MP (સાંસદ)', 'MLA (ધારાસભ્ય)', 'સરપંચ', 'કલેક્ટર'],
+                answer: 1,
+                explanation: 'વિધાનસભાના સભ્યને MLA (Member of Legislative Assembly) એટલે કે ધારાસભ્ય કહેવાય છે.'
+            },
+            {
+                category: 'civics',
+                topic: '🏛️ નાગરિકશાસ્ત્ર - રાજ્ય સરકાર',
+                question: 'રાજ્યના બંધારણીય વડા કોણ ગણાય છે?',
+                options: ['મુખ્યમંત્રી', 'રાજ્યપાલ (Governor)', 'વિધાનસભા અધ્યક્ષ', 'મુખ્ય ન્યાયાધીશ'],
+                answer: 1,
+                explanation: 'રાજ
