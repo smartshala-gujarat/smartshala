@@ -1,217 +1,276 @@
-
 <!DOCTYPE html>
 <html lang="gu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>સ્માર્ટ શાળા (Smart Shala) - બાલવાટિકા થી ધોરણ ૧૨ ડિજિટલ પોર્ટલ</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        * { font-family: 'Noto Sans Gujarati', sans-serif; }
-        .date-slider::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { height: 5px; }
-        .date-slider::-webkit-scrollbar-track { background: #e0f2fe; border-radius: 10px; }
-        .date-slider::-webkit-scrollbar-thumb { background: #38bdf8; border-radius: 10px; }
-        .glass-header { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-        .smart-card { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
-        .smart-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -8px rgba(2, 132, 199, 0.22); }
-        @media print {
-            body { background: white !important; }
-            nav, .hero-banner, .filter-panel, .action-bar, footer, .bottom-nav, .back-btn-bar { display: none !important; }
-            .main-container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
-            .plan-header { background-color: #0284c7 !important; color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        }
-        #wheelCanvas { transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>SmartShala | શૈક્ષણિક પોર્ટલ, ટૂલ્સ અને દૈનિક નોંધપોથી</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #2563eb;
+      --accent: #f59e0b;
+      --bg: #eef2ff;
+      --surface: #ffffff;
+      --surface-2: #eff6ff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #bfdbfe;
+      --shadow: 0 8px 22px rgba(30, 58, 138, 0.10);
+    }
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #172554;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --shadow: 0 8px 22px rgba(0, 0, 0, 0.40);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Gujarati', 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 56px;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, var(--primary-dark), var(--primary-light));
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+    }
+    .hi {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      color: #0f172a; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.35rem;
+    }
+    .brand h1 { font-size: 1.18rem; font-weight: 800; line-height: 1.15; }
+    .brand p { font-size: 0.76rem; opacity: 0.92; }
+    .nav { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .nav a {
+      color: #fff; text-decoration: none; font-size: 0.84rem; font-weight: 700;
+      padding: 7px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.26);
+    }
+    .nav a.active, .nav a:hover { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.16);
+      color: #fff; font-size: 1rem; cursor: pointer;
+    }
+    .container { max-width: 1080px; margin: 18px auto 0; padding: 0 14px; }
+    .banner {
+      background: linear-gradient(135deg, var(--primary-dark), #0284c7);
+      color: #fff; border-radius: 22px; padding: 22px;
+      box-shadow: var(--shadow); margin-bottom: 16px; display: grid; gap: 12px;
+    }
+    .banner h2 { font-size: 1.45rem; font-weight: 800; }
+    .banner p { font-size: 0.96rem; opacity: 0.96; max-width: 820px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    }
+    .search-box { display: flex; gap: 8px; margin: 14px 0 18px; flex-wrap: wrap; }
+    .search-box input {
+      flex: 1; min-width: 220px; padding: 12px 15px; border-radius: 14px;
+      border: 2px solid var(--border); background: var(--surface); color: var(--text);
+      font-family: inherit; font-size: 0.96rem; outline: none;
+    }
+    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ftab {
+      padding: 10px 14px; border-radius: 12px; border: 2px solid var(--border);
+      background: var(--surface); color: var(--text); font-family: inherit;
+      font-weight: 800; font-size: 0.85rem; cursor: pointer;
+    }
+    .ftab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .sec-bar {
+      padding: 10px 15px; border-radius: 14px; color: #fff;
+      font-weight: 800; font-size: 1rem; margin: 20px 0 12px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+    }
+    .sec-bar.green { background: linear-gradient(135deg, #15803d, #0d9488); }
+    .sec-bar.amber { background: linear-gradient(135deg, #b45309, #ea580c); }
+    .sec-bar.purple { background: linear-gradient(135deg, #6d28d9, #9333ea); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 13px; }
+    .card {
+      background: var(--surface); border: 2px solid var(--border); border-radius: 18px;
+      padding: 18px 16px; text-decoration: none; color: var(--text); box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--primary-light); }
+    .card .ico { font-size: 2.1rem; line-height: 1; }
+    .card h3 { font-size: 1.02rem; font-weight: 800; color: var(--primary); }
+    .card p { font-size: 0.86rem; color: var(--muted); }
+    .badge {
+      align-self: flex-start; font-size: 0.74rem; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; background: var(--surface-2);
+      color: var(--primary-dark); border: 1px solid var(--border);
+    }
+    .b-green { border-color: #86efac; }
+    .b-amber { border-color: #fcd34d; }
+    .b-pink { border-color: #f9a8d4; }
+    .b-sky { border-color: #7dd3fc; }
+    .b-purple { border-color: #c4b5fd; }
+    footer { text-align: center; margin-top: 34px; font-size: 0.86rem; color: var(--muted); }
+  </style>
 </head>
-<body class="bg-[#f0f8ff] text-slate-800 antialiased pb-24 md:pb-8 min-h-screen selection:bg-sky-200 selection:text-sky-950">
-
-    <nav class="glass-header border-b border-sky-200/80 sticky top-0 z-50 shadow-sm">
-        <div class="max-w-5xl mx-auto px-4">
-            <div class="flex justify-between items-center py-3">
-                <a href="#" onclick="switchMainTab('home')" class="flex items-center space-x-3 group">
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-600 to-cyan-400 text-white flex items-center justify-center text-xl shadow-md shadow-sky-200 group-hover:scale-105 transition">🎓</div>
-                    <div>
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-xl font-extrabold bg-gradient-to-r from-sky-900 to-blue-600 bg-clip-text text-transparent">સ્માર્ટ શાળા</span>
-                            <span class="text-[10px] font-extrabold bg-sky-100 text-sky-700 px-2 py-0.5 rounded-full border border-sky-200">STD 0-12</span>
-                        </div>
-                        <span class="text-[11px] text-slate-500 font-semibold block">બાલવાટિકા થી ધોરણ ૧૨ ડિજિટલ પોર્ટલ</span>
-                    </div>
-                </a>
-
-                <div class="hidden md:flex items-center bg-sky-100/70 p-1 rounded-2xl border border-sky-200/80 space-x-1 text-xs font-bold">
-                    <button onclick="switchMainTab('home')" id="nav-home" class="bg-sky-600 text-white px-3.5 py-2 rounded-xl shadow-sm transition">🏠 મુખ્ય પેજ</button>
-                    <button onclick="switchMainTab('planner')" id="nav-planner" class="hover:bg-white/80 text-sky-900 px-3.5 py-2 rounded-xl transition">📅 દૈનિક બુક</button>
-                    <button onclick="switchMainTab('quiz')" id="nav-quiz" class="hover:bg-white/80 text-sky-900 px-3.5 py-2 rounded-xl transition">🧠 ક્વિઝ</button>
-                    <button onclick="switchMainTab('games')" id="nav-games" class="hover:bg-white/80 text-sky-900 px-3.5 py-2 rounded-xl transition">🎮 ગેમ્સ</button>
-                    <button onclick="switchMainTab('math')" id="nav-math" class="hover:bg-white/80 text-sky-900 px-3.5 py-2 rounded-xl transition">🔢 ગણિત</button>
-                    <button onclick="switchMainTab('slate')" id="nav-slate" class="hover:bg-white/80 text-sky-900 px-3.5 py-2 rounded-xl transition">🎨 સ્લેટ</button>
-                    <button onclick="switchMainTab('slideshow')" id="nav-slideshow" class="hover:bg-white/80 text-sky-900 px-3.5 py-2 rounded-xl transition">📽️ સ્લાઇડ</button>
-                    <button onclick="switchMainTab('result')" id="nav-result" class="hover:bg-white/80 text-sky-900 px-3.5 py-2 rounded-xl transition">📊 પરિણામ</button>
-                </div>
-
-                <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center font-extrabold text-lg border border-sky-200">☰</button>
-            </div>
-
-            <div id="mobileMenu" class="hidden md:hidden pb-4 space-y-1.5 border-t border-sky-100 pt-3 text-sm font-bold">
-                <button onclick="switchMainTab('home'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-sky-600 text-white">🏠 મુખ્ય પેજ (Dashboard)</button>
-                <button onclick="switchMainTab('planner'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-sky-100 text-sky-950">📅 દૈનિક આયોજન (બાલવાટિકા થી ૧૨)</button>
-                <button onclick="switchMainTab('timetable'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-sky-100 text-sky-950">⏰ મારું ટાઈમ-ટેબલ સેટ કરો</button>
-                <button onclick="switchMainTab('quiz'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-sky-100 text-sky-950">🧠 ઓનલાઇન MCQ ક્વિઝ</button>
-                <button onclick="switchMainTab('games'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-sky-100 text-sky-950">🎮 શૈક્ષણિક ગેમ્સ (Games)</button>
-                <button onclick="switchMainTab('math'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-sky-100 text-sky-950">🔢 ઘડિયા અને ગણિત ચેલેન્જ</button>
-                <button onclick="switchMainTab('slate'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-sky-100 text-sky-950">🎨 સ્માર્ટ ડિજિટલ સ્લેટ</button>
-                <button onclick="switchMainTab('slideshow'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-sky-100 text-sky-950">📽️ ક્લાસરૂમ સ્લાઇડ શો</button>
-                <button onclick="switchMainTab('result'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-sky-100 text-sky-950">📊 ફ્રી પરિણામ પત્રક</button>
-            </div>
+<body>
+  <header>
+    <div class="hi">
+      <a href="./index.html" class="brand">
+        <div class="logo">S</div>
+        <div>
+          <h1>SmartShala</h1>
+          <p>શિક્ષકો, વિદ્યાર્થીઓ અને શાળાકીય કામગીરી માટે પોર્ટલ</p>
         </div>
-    </nav>
+      </a>
+      <nav class="nav">
+        <a href="./index.html" class="active">હોમ</a>
+        <a href="./tools.html">ટૂલ્સ (35)</a>
+        <a href="./daily_plan.html">દૈનિક નોંધપોથી</a>
+        <a href="./circulars.html">પરિપત્રો</a>
+        <button class="icon-btn" id="darkToggle" title="Dark Mode" aria-label="Dark Mode">🌙</button>
+      </nav>
+    </div>
+  </header>
 
-    <div class="main-container max-w-5xl mx-auto px-3.5 md:px-5 py-6">
+  <main class="container">
+    <section class="banner">
+      <h2>સ્માર્ટશાળા — ગુજરાત શૈક્ષણિક પોર્ટલ</h2>
+      <p>દૈનિક નોંધપોથી, PM-POSHAN કેલ્ક્યુલેટર, પ્રશસ્તિપત્ર નિર્માતા, MCQ પ્રશ્નપત્ર જનરેટર, પરિપત્રો અને ઇન્ટરેક્ટિવ અભ્યાસ સામગ્રી એક જ જગ્યાએ.</p>
+      <div class="chips">
+        <span class="chip">🍲 PM-POSHAN ગણતરી</span>
+        <span class="chip">🏆 Certificate Maker</span>
+        <span class="chip">📝 ઓટો MCQ પેપર</span>
+        <span class="chip">📘 દૈનિક આયોજન</span>
+        <span class="chip">📢 પરિપત્રો અને મંતવ્ય</span>
+        <span class="chip">🌙 Dark Mode</span>
+      </div>
+    </section>
 
-        <!-- વિભાગ 0: મુખ્ય પેજ -->
-        <div id="section-home" class="space-y-6">
-            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-600 via-blue-600 to-cyan-500 text-white p-6 md:p-8 shadow-xl shadow-sky-200/70">
-                <div class="relative z-10 max-w-2xl">
-                    <span class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full mb-3">✨ બાલવાટિકા થી ધોરણ ૧૨ સુધીનું સંપૂર્ણ શૈક્ષણિક પોર્ટલ</span>
-                    <h1 class="text-2xl md:text-3xl font-extrabold leading-tight mb-2">નમસ્કાર! <span class="text-sky-100">સ્માર્ટ શાળા</span> માં આપનું હાર્દિક સ્વાગત છે</h1>
-                    <p class="text-xs md:text-sm text-sky-100 mb-5 leading-relaxed">શિક્ષકો માટે દૈનિક આયોજન (રોજનીશી), ફ્રી પરિણામ પત્રક, પ્રશ્નબેંક અને સ્લાઇડ શો — તેમજ બાળકો માટે સ્વાધ્યાય, MCQ ક્વિઝ, જોડકાં-જોડો, સ્પીન વ્હીલ, ઘડિયા અને ડિજિટલ સ્લેટ!</p>
-                    <div class="relative max-w-md">
-                        <input type="text" id="smartSearchInput" onkeyup="filterHomeTools()" placeholder="🔍 શું શોધવું છે? (દા.ત. બાલવાટિકા, ધોરણ 10, ઘડિયા, ગેમ...)" class="w-full pl-4 pr-10 py-3 rounded-2xl bg-white text-slate-800 placeholder-slate-400 text-xs md:text-sm font-semibold shadow-lg focus:outline-none focus:ring-4 focus:ring-sky-300">
-                        <span class="absolute right-3.5 top-3 text-sky-600 font-bold">↵</span>
-                    </div>
-                </div>
-                <div class="hidden md:flex absolute right-8 bottom-4 text-8xl opacity-20 select-none">🏫</div>
-            </div>
+    <div class="search-box">
+      <input type="text" id="homeSearch" placeholder="🔍 વિભાગ કે ટૂલ શોધો (દા.ત. POSHAN, Certificate, MCQ, નોંધપોથી, બંધારણ, સૂર્ય)..." oninput="applyFilter()" />
+      <div class="filter-tabs">
+        <button class="ftab active" data-cat="all" onclick="setCat('all', this)">બધું</button>
+        <button class="ftab" data-cat="teacher" onclick="setCat('teacher', this)">શિક્ષક ટૂલ્સ</button>
+        <button class="ftab" data-cat="study" onclick="setCat('study', this)">અભ્યાસ અને નોંધ</button>
+      </div>
+    </div>
 
-            <div class="bg-white rounded-2xl p-4 border border-sky-200/80 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
-                <div class="flex items-start gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl flex-shrink-0">💡</div>
-                    <div>
-                        <p id="dailyThoughtText" class="text-xs md:text-sm font-extrabold text-sky-950">"શિક્ષણ એ સૌથી શક્તિશાળી હથિયાર છે, જેનાથી તમે દુનિયા બદલી શકો છો."</p>
-                        <p id="dailyGkText" class="text-xs font-semibold text-sky-700 mt-0.5">આજનું GK: ભારતનું રાષ્ટ્રીય જળચર પ્રાણી 'ગંગા ડોલ્ફિન' છે.</p>
-                    </div>
-                </div>
-                <button onclick="nextDailyThought()" class="bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold px-3.5 py-2 rounded-xl flex-shrink-0 transition">🔄 નવો સુવિચાર</button>
-            </div>
+    <div class="sec-bar green">🏫 શિક્ષક અને શાળાકીય ઉપયોગી વિભાગો</div>
+    <div class="grid">
+      <a href="./tools.html" class="card b-green" data-cat="teacher">
+        <span class="badge">35 Tools</span>
+        <div class="ico">🛠️</div>
+        <h3>SmartShala Tools</h3>
+        <p>PM-POSHAN કેલ્ક્યુલેટર, Certificate Maker, ઓટો MCQ પેપર, Result/Grade અને હાજરી ટકાવારી.</p>
+      </a>
+      <a href="./daily_plan.html" class="card b-sky" data-cat="study">
+        <span class="badge">રોજિંદું</span>
+        <div class="ico">📘</div>
+        <h3>દૈનિક આયોજન / નોંધપોથી</h3>
+        <p>વર્ગખંડ શિક્ષણ, પ્રવૃત્તિઓ, નિપુણ કાર્યક્રમ અને દૈનિક નોંધ માટેનું પેજ.</p>
+      </a>
+      <a href="./circulars.html" class="card b-amber" data-cat="teacher">
+        <span class="badge">અપડેટ્સ</span>
+        <div class="ico">📢</div>
+        <h3>પરિપત્રો અને મંતવ્ય</h3>
+        <p>શિક્ષણ વિભાગના પરિપત્રો, સૂચનાઓ અને શાળાકીય માર્ગદર્શિકા.</p>
+      </a>
+    </div>
 
-            <div class="flex overflow-x-auto no-scrollbar gap-2 pb-1" id="categoryFilterBar">
-                <button onclick="filterCategory('all', this)" class="cat-btn bg-sky-600 text-white px-4 py-2 rounded-2xl text-xs font-extrabold shadow-sm flex-shrink-0 transition">🌟 બધું જ (All)</button>
-                <button onclick="filterCategory('teachers', this)" class="cat-btn bg-white hover:bg-sky-100 text-sky-900 border border-sky-200 px-4 py-2 rounded-2xl text-xs font-bold flex-shrink-0 transition">👩‍🏫 દૈનિકબુક & શિક્ષક ટૂલ્સ</button>
-                <button onclick="filterCategory('students', this)" class="cat-btn bg-white hover:bg-sky-100 text-sky-900 border border-sky-200 px-4 py-2 rounded-2xl text-xs font-bold flex-shrink-0 transition">🎒 સ્વાધ્યાય, પ્રશ્નબેંક & ક્વિઝ</button>
-                <button onclick="filterCategory('creative', this)" class="cat-btn bg-white hover:bg-sky-100 text-sky-900 border border-sky-200 px-4 py-2 rounded-2xl text-xs font-bold flex-shrink-0 transition">🎨 ગેમ્સ & ક્રિએટિવ</button>
-                <button onclick="filterCategory('videos', this)" class="cat-btn bg-white hover:bg-sky-100 text-sky-900 border border-sky-200 px-4 py-2 rounded-2xl text-xs font-bold flex-shrink-0 transition">▶️ YouTube વિડિયો</button>
-            </div>
+    <div class="sec-bar amber">📚 અભ્યાસક્રમ, ક્વિઝ અને વિષયવાર સામગ્રી</div>
+    <div class="grid">
+      <a href="./std6_ss_new.html" class="card b-pink" data-cat="study">
+        <span class="badge">નવો અભ્યાસક્રમ</span>
+        <div class="ico">🌍</div>
+        <h3>ધોરણ ૬ — સામાજિક વિજ્ઞાન</h3>
+        <p>નવા પાઠ્યપુસ્તક મુજબના મુદ્દા, પ્રશ્નો અને અભ્યાસ સામગ્રી.</p>
+      </a>
+      <a href="./tools.html" class="card b-amber" data-cat="teacher">
+        <span class="badge">A4 Print</span>
+        <div class="ico">📝</div>
+        <h3>ઓટો MCQ પ્રશ્નપત્ર</h3>
+        <p>ધોરણ ૬–૮ સામાજિક વિજ્ઞાન, હિન્દી અને સામાન્ય જ્ઞાનના પ્રશ્નપત્ર + આન્સર-કી.</p>
+      </a>
+      <a href="./tools.html" class="card b-green" data-cat="teacher">
+        <span class="badge">PNG</span>
+        <div class="ico">🏆</div>
+        <h3>ઇન્સ્ટન્ટ પ્રશસ્તિપત્ર</h3>
+        <p>શાળા અને વિદ્યાર્થીની વિગતો ભરીને તરત PNG સર્ટિફિકેટ બનાવો.</p>
+      </a>
+    </div>
 
-            <div id="toolsBentoContainer" class="space-y-6">
-                <!-- વિભાગ A: દૈનિકબુક & શિક્ષક ટૂલ્સ -->
-                <div class="tool-group" data-category="teachers">
-                    <div class="flex items-center justify-between mb-3">
-                        <h2 class="text-base md:text-lg font-extrabold text-sky-950 flex items-center gap-2">
-                            <span class="w-2 h-6 bg-sky-600 rounded-full inline-block"></span>
-                            દૈનિકબુક (બાલવાટિકા થી ધોરણ ૧૨) અને શિક્ષક ટૂલ્સ
-                        </h2>
-                    </div>
+    <div class="sec-bar purple">🎨 ઇન્ટરેક્ટિવ કોમિક અને ક્વિઝ બંડલ</div>
+    <div class="grid">
+      <a href="./std8_constitution.html" class="card b-purple" data-cat="study">
+        <span class="badge">ધોરણ ૮</span>
+        <div class="ico">⚖️</div>
+        <h3>આપણું બંધારણ (કોમિક + ક્વિઝ)</h3>
+        <p>૧૧-પેજ કોમિક, માઈન્ડ-મેપ, વર્કશીટ અને ૧૫-પ્રશ્નની ક્વિઝ.</p>
+      </a>
+      <a href="./surya_parivar.html" class="card b-sky" data-cat="study">
+        <span class="badge">ધોરણ ૮</span>
+        <div class="ico">🪐</div>
+        <h3>સૂર્ય અને તેનો પરિવાર</h3>
+        <p>સૌરમંડળ કોમિક બંડલ અને ઇન્ટરેક્ટિવ ક્વિઝ.</p>
+      </a>
+    </div>
 
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                        <div onclick="switchMainTab('planner')" class="tool-item smart-card cursor-pointer bg-white rounded-2xl p-4 border border-sky-200/90 shadow-sm flex flex-col justify-between">
-                            <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl mb-3">📅</div>
-                            <div>
-                                <span class="text-[10px] font-extrabold text-sky-600 uppercase">બાલવાટિકા થી ધો. ૧૨</span>
-                                <h3 class="text-sm font-extrabold text-slate-900">દૈનિક શૈક્ષણિક આયોજન</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">માસ, ધોરણ અને તારીખ સ્લાઇડર</p>
-                            </div>
-                        </div>
+    <footer>
+      Created by <strong>Mahesh Chaudhari</strong> | SmartShala
+    </footer>
+  </main>
 
-                        <div onclick="switchMainTab('timetable')" class="tool-item smart-card cursor-pointer bg-white rounded-2xl p-4 border border-sky-200/90 shadow-sm flex flex-col justify-between">
-                            <div class="w-11 h-11 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl mb-3">⏰</div>
-                            <div>
-                                <span class="text-[10px] font-extrabold text-blue-600 uppercase">Custom Timetable</span>
-                                <h3 class="text-sm font-extrabold text-slate-900">મારી દૈનિકબુક (રોજનીશી)</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">તમારા તાસ મુજબ આયોજન</p>
-                            </div>
-                        </div>
+  <script>
+    const darkBtn = document.getElementById('darkToggle');
+    if (localStorage.getItem('smartshala_dark') === '1') {
+      document.body.classList.add('dark');
+      darkBtn.textContent = '☀️';
+    }
+    darkBtn.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      darkBtn.textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem('smartshala_dark', isDark ? '1' : '0');
+    });
 
-                        <div onclick="switchMainTab('result')" class="tool-item smart-card cursor-pointer bg-white rounded-2xl p-4 border border-sky-200/90 shadow-sm flex flex-col justify-between">
-                            <div class="w-11 h-11 rounded-2xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-2xl mb-3">📊</div>
-                            <div>
-                                <span class="text-[10px] font-extrabold text-cyan-700 uppercase">Result Maker</span>
-                                <h3 class="text-sm font-extrabold text-slate-900">ફ્રી પરિણામ પત્રક</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">ટકા અને ગ્રેડ ગણતરી ટૂલ</p>
-                            </div>
-                        </div>
-
-                        <div onclick="openSlideshow('6')" class="tool-item smart-card cursor-pointer bg-white rounded-2xl p-4 border border-sky-200/90 shadow-sm flex flex-col justify-between">
-                            <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl mb-3">📽️</div>
-                            <div>
-                                <span class="text-[10px] font-extrabold text-indigo-600 uppercase">Smart Class</span>
-                                <h3 class="text-sm font-extrabold text-slate-900">ક્લાસરૂમ સ્લાઇડ શો</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">સા.વિ. ધોરણ ૬, ૭, ૮</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mt-3 bg-white rounded-2xl p-3.5 border border-sky-200 shadow-sm">
-                        <div class="text-xs font-extrabold text-sky-950 mb-2">📖 ધોરણ મુજબ સીધી દૈનિકબુક ખોલો:</div>
-                        <div class="flex flex-wrap gap-2">
-                            <button onclick="openPlannerWithClass('0')" class="tool-item bg-sky-50 hover:bg-sky-600 hover:text-white text-sky-950 border border-sky-200 text-xs font-bold px-3 py-1.5 rounded-xl transition">🧸 બાલવાટિકા</button>
-                            <button onclick="openPlannerWithClass('1')" class="tool-item bg-sky-50 hover:bg-sky-600 hover:text-white text-sky-950 border border-sky-200 text-xs font-bold px-3 py-1.5 rounded-xl transition">📚 ધોરણ 1 - 2</button>
-                            <button onclick="openPlannerWithClass('3')" class="tool-item bg-sky-50 hover:bg-sky-600 hover:text-white text-sky-950 border border-sky-200 text-xs font-bold px-3 py-1.5 rounded-xl transition">📝 ધોરણ 3 થી 5</button>
-                            <button onclick="openPlannerWithClass('6')" class="tool-item bg-sky-50 hover:bg-sky-600 hover:text-white text-sky-950 border border-sky-200 text-xs font-bold px-3 py-1.5 rounded-xl transition">📘 ધોરણ 6 થી 8</button>
-                            <button onclick="openPlannerWithClass('9')" class="tool-item bg-sky-50 hover:bg-sky-600 hover:text-white text-sky-950 border border-sky-200 text-xs font-bold px-3 py-1.5 rounded-xl transition">📗 ધોરણ 9 - 10</button>
-                            <button onclick="openPlannerWithClass('11')" class="tool-item bg-sky-50 hover:bg-sky-600 hover:text-white text-sky-950 border border-sky-200 text-xs font-bold px-3 py-1.5 rounded-xl transition">🎓 ધોરણ 11 - 12</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- વિભાગ B: Interactive Games & Creative Tools -->
-                <div class="tool-group" data-category="creative">
-                    <div class="flex items-center justify-between mb-3">
-                        <h2 class="text-base md:text-lg font-extrabold text-sky-950 flex items-center gap-2">
-                            <span class="w-2 h-6 bg-cyan-500 rounded-full inline-block"></span>
-                            Interactive Games (ઇન્ટરેક્ટિવ ગેમ્સ) અને ક્રિએટિવ ટૂલ્સ
-                        </h2>
-                    </div>
-
-                    <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
-                        <div onclick="openGame('match', '6')" class="tool-item smart-card cursor-pointer bg-gradient-to-b from-white to-cyan-50 rounded-2xl p-4 border border-cyan-200 shadow-sm text-center">
-                            <div class="text-3xl mb-2">🔗</div>
-                            <h3 class="text-xs md:text-sm font-extrabold text-sky-950">જોડકાં-જોડો ગેમ</h3>
-                            <p class="text-[11px] text-slate-500 mt-1">સા.વિ. અને વિજ્ઞાન ધો. 6-8</p>
-                        </div>
-
-                        <div onclick="openGame('spin', '7')" class="tool-item smart-card cursor-pointer bg-gradient-to-b from-white to-indigo-50 rounded-2xl p-4 border border-indigo-200 shadow-sm text-center">
-                            <div class="text-3xl mb-2">🎡</div>
-                            <h3 class="text-xs md:text-sm font-extrabold text-sky-950">સ્પીન વ્હીલ ગેમ</h3>
-                            <p class="text-[11px] text-slate-500 mt-1">સા.વિ. ધોરણ 6, 7, 8</p>
-                        </div>
-
-                        <div onclick="openGame('card', '6')" class="tool-item smart-card cursor-pointer bg-gradient-to-b from-white to-sky-50 rounded-2xl p-4 border border-sky-200 shadow-sm text-center">
-                            <div class="text-3xl mb-2">🃏</div>
-                            <h3 class="text-xs md:text-sm font-extrabold text-sky-950">MCQ કાર્ડ ગેમ</h3>
-                            <p class="text-[11px] text-slate-500 mt-1">ઝડપી રિવિઝન ફ્લિપ કાર્ડ</p>
-                        </div>
-
-                        <div onclick="switchMainTab('slate')" class="tool-item smart-card cursor-pointer bg-gradient-to-b from-white to-sky-50 rounded-2xl p-4 border border-sky-200 shadow-sm text-center">
-                            <div class="text-3xl mb-2">🎨</div>
-                            <h3 class="text-xs md:text-sm font-extrabold text-sky-950">સ્માર્ટ ડિજિટલ સ્લેટ</h3>
-                            <p class="text-[11px] text-slate-500 mt-1">લખો અને ચિત્રો દોરો</p>
-                        </div>
-
-                        <div onclick="switchMainTab('math')" class="tool-item smart-card cursor-pointer bg-gradient-to-b from-white to-blue-50 rounded-2xl p-4 border border-blue-200 shadow-sm text-center col-span-2 md:col-span-1">
-                            <div class="text-3xl mb-2">🔢</div>
-                            <h3 class="text-xs md:text-sm font-extrabold text-sky-950">ઘડિયા & ગણિત જાદુ</h3>
-                            <p class="text-[11px] text-slate-500 mt-1">૧ થી ૨૦ ઘડિયા & ગેમ</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- વિભાગ C: સ્વાધ્યાય, પ્રશ્નબેંક અને Quiz -->
-                <div id="home-study" class="tool-group" data-category="students">
-                    <div class="flex items-center justify-between mb-3">
-                        <h2 class="text-base md:text-lg font-extrabold text-sky-950 flex items-center gap-2">
-                            <span class="w-2 h-6 bg-blue-600 rounded-full inline-block"></span>
-                            સ્વાધ્યાય (Exercises), પ્રશ્નબેંક અને Quiz ક્વિઝ
-                        </h2>
-                        <button onclick="swit
+    let activeCat = 'all';
+    function setCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilter();
+    }
+    function applyFilter() {
+      const q = document.getElementById('homeSearch').value.trim().toLowerCase();
+      document.querySelectorAll('.card').forEach(card => {
+        const catOk = activeCat === 'all' || card.dataset.cat === activeCat;
+        const txtOk = !q || card.textContent.toLowerCase().includes(q);
+        card.style.display = (catOk && txtOk) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
