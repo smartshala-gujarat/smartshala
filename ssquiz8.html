@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>સામાજિક વિજ્ઞાન ગેમ - ધોરણ 8</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Gujarati', 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #04131c 0%, #0c2b3d 50%, #1e1b4b 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            user-select: none;
+            overflow-x: hidden;
+        }
+
+        /* ગ્લાસમોર્ફિઝમ કાર્ડ */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        /* વિકલ્પ બટન એનિમેશન */
+        .option-btn {
+            background: rgba(255, 255, 255, 0.07);
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: rgba(14, 165, 233, 0.25);
+            border-color: #38bdf8;
+            transform: translateY(-2px);
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        /* સાચો અને ખોટો જવાબ સ્ટાઇલ */
+        .option-correct {
+            background: rgba(16, 185, 129, 0.25) !important;
+            border-color: #10b981 !important;
+            color: #a7f3d0 !important;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .option-wrong {
+            background: rgba(239, 68, 68, 0.25) !important;
+            border-color: #ef4444 !important;
+            color: #fecaca !important;
+            animation: shake 0.35s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-5">
+
+    <!-- મુખ્ય કન્ટેનર -->
+    <div class="glass-card rounded-3xl p-5 sm:p-8 w-full max-w-lg relative overflow-hidden">
+        
+        <!-- 1. સ્ટાર્ટ સ્ક્રીન (Start Screen) -->
+        <div id="start-screen" class="flex flex-col items-center text-center animate-pop">
+            <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-4xl shadow-lg mb-4">
+                🇮🇳
+            </div>
+            <span class="px-3 py-1 rounded-full bg-cyan-500/25 border border-cyan-400/30 text-cyan-200 text-xs font-bold mb-2">
+                ધોરણ - ૮ | GCERT અભ્યાસક્રમ
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-cyan-300 to-emerald-300 mb-2">
+                સામાજિક વિજ્ઞાન ચેલેન્જ
+            </h1>
+            <p class="text-cyan-100/85 text-sm mb-6 leading-relaxed">
+                તમારો મનપસંદ વિભાગ પસંદ કરો અને રમતા-રમતા ધોરણ ૮ સામાજિક વિજ્ઞાનનું જ્ઞાન ચકાસો!
+            </p>
+
+            <!-- વિભાગ (Category) પસંદગી -->
+            <div class="w-full space-y-2.5 mb-6 text-left">
+                <p class="text-xs font-bold text-cyan-300 px-1">વિષય વિભાગ પસંદ કરો:</p>
+                
+                <button type="button" onclick="selectCategory('all')" id="cat-all" class="w-full p-3.5 rounded-2xl bg-cyan-600/80 border-2 border-cyan-400 flex items-center justify-between transition-all shadow-md cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">🎯</span>
+                        <div>
+                            <div class="font-bold text-white text-sm sm:text-base">સંપૂર્ણ અભ્યાસક્રમ (મિક્સ)</div>
+                            <div class="text-xs text-cyan-100">ઇતિહાસ, ભૂગોળ અને નાગરિકશાસ્ત્ર</div>
+                        </div>
+                    </div>
+                    <span class="text-cyan-100 font-bold">✓</span>
+                </button>
+
+                <button type="button" onclick="selectCategory('history')" id="cat-history" class="w-full p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border-2 border-white/10 flex items-center justify-between transition-all cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">📜</span>
+                        <div>
+                            <div class="font-bold text-white text-sm sm:text-base">ઇતિહાસ (History)</div>
+                            <div class="text-xs text-slate-300">અંગ્રેજ શાસન, 1857નો સંગ્રામ, ગાંધીયુગ</div>
+                        </div>
+                    </div>
+                </button>
+
+                <button type="button" onclick="selectCategory('geography')" id="cat-geography" class="w-full p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border-2 border-white/10 flex items-center justify-between transition-all cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">⛏️</span>
+                        <div>
+                            <div class="font-bold text-white text-sm sm:text-base">ભૂગોળ (Geography)</div>
+                            <div class="text-xs text-slate-300">સંસાધનો, ખનિજ-ઊર્જા, ખેતી, ઉદ્યોગ</div>
+                        </div>
+                    </div>
+                </button>
+
+                <button type="button" onclick="selectCategory('civics')" id="cat-civics" class="w-full p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border-2 border-white/10 flex items-center justify-between transition-all cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">⚖️</span>
+                        <div>
+                            <div class="font-bold text-white text-sm sm:text-base">નાગરિકશાસ્ત્ર (Civics)</div>
+                            <div class="text-xs text-slate-300">ભારતનું બંધારણ, સંસદ, ન્યાયતંત્ર</div>
+                        </div>
+                    </div>
+                </button>
+            </div>
+
+            <button type="button" id="start-btn" onclick="startQuiz()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 font-extrabold text-lg text-white shadow-xl hover:brightness-110 active:scale-98 transition-all cursor-pointer">
+                ક્વિઝ શરૂ કરો 🚀
+            </button>
+        </div>
+
+        <!-- 2. ગેમ / ક્વિઝ સ્ક્રીન (Quiz Screen) -->
+        <div id="quiz-screen" class="hidden flex flex-col">
+            <!-- ઉપરનું સ્ટેટસ બાર -->
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center gap-1 bg-rose-500/20 border border-rose-500/30 px-3 py-1 rounded-xl" id="lives-container">
+                    <!-- 3 હાર્ટ્સ JavaScript થી આવશે -->
+                </div>
+
+                <div class="text-xs sm:text-sm font-bold text-cyan-200 bg-white/10 px-3 py-1 rounded-xl">
+                    પ્રશ્ન <span id="q-current" class="text-amber-300">1</span> / <span id="q-total">10</span>
+                </div>
+
+                <div class="flex items-center gap-1.5 bg-emerald-500/20 border border-emerald-500/30 px-3 py-1 rounded-xl">
+                    <span class="text-xs text-emerald-200">પોઈન્ટ્સ:</span>
+                    <span id="score-display" class="font-extrabold text-emerald-400">0</span>
+                </div>
+            </div>
+
+            <!-- ટાઈમર પ્રોગ્રેસ બાર -->
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-5">
+                <div id="timer-bar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-100" style="width: 100%;"></div>
+            </div>
+
+            <!-- વિષય બેજ -->
+            <div class="mb-2">
+                <span id="topic-badge" class="inline-block px-2.5 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold">
+                    📜 ઇતિહાસ
+                </span>
+            </div>
+
+            <!-- પ્રશ્ન બોક્સ -->
+            <div class="bg-slate-900/50 border border-white/10 rounded-2xl p-4 sm:p-5 mb-5 min-h-[95px] flex items-center">
+                <h2 id="question-text" class="text-base sm:text-lg font-bold text-white leading-snug">
+                    પ્રશ્ન અહીં લોડ થશે...
+                </h2>
+            </div>
+
+            <!-- 4 વિકલ્પો (Options) -->
+            <div id="options-container" class="space-y-2.5 mb-4">
+                <!-- વિકલ્પો JavaScript દ્વારા જનરેટ થશે -->
+            </div>
+
+            <!-- સમજૂતી (Explanation Box) -->
+            <div id="explanation-box" class="hidden bg-cyan-950/85 border border-cyan-400/30 rounded-2xl p-3.5 mb-4 text-xs sm:text-sm text-cyan-100 animate-pop">
+                <div class="font-bold text-amber-300 mb-0.5">💡 જાણવા જેવું:</div>
+                <p id="explanation-text"></p>
+            </div>
+
+            <!-- 50-50 લાઇફલાઇન અને આગળનો પ્રશ્ન બટન -->
+            <div class="flex gap-3 mt-1">
+                <button type="button" id="lifeline-btn" onclick="useLifeline()" class="py-3 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 cursor-pointer">
+                    ⚡ 50-50 (<span id="lifeline-count">2</span>)
+                </button>
+                <button type="button" id="next-btn" class="hidden flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 font-bold text-white shadow-lg hover:brightness-110 transition-all text-sm sm:text-base cursor-pointer">
+                    આગળનો પ્રશ્ન ➔
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. પરિણામ સ્ક્રીન (Result Screen) -->
+        <div id="result-screen" class="hidden flex flex-col items-center text-center animate-pop">
+            <div id="result-emoji" class="text-6xl mb-3">🏆</div>
+            <h2 id="result-title" class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-300 mb-1">
+                શાબાશ! ઉત્તમ પ્રદર્શન!
+            </h2>
+            <p id="result-subtitle" class="text-cyan-100 text-sm mb-6">
+                તમે ધોરણ 8 સામાજિક વિજ્ઞાનની ક્વિઝ પૂર્ણ કરી છે.
+            </p>
+
+            <!-- સ્કોર કાર્ડ -->
+            <div class="bg-white/10 border border-white/15 rounded-2xl p-5 w-full mb-6 grid grid-cols-3 gap-2">
+                <div>
+                    <div class="text-xs text-cyan-200">કુલ સ્કોર</div>
+                    <div id="final-score" class="text-2xl font-extrabold text-amber-400 mt-1">0</div>
+                </div>
+                <div class="border-x border-white/10">
+                    <div class="text-xs text-cyan-200">સાચા જવાબ</div>
+                    <div id="final-correct" class="text-2xl font-extrabold text-emerald-400 mt-1">0/10</div>
+                </div>
+                <div>
+                    <div class="text-xs text-cyan-200">ચોકસાઈ</div>
+                    <div id="final-accuracy" class="text-2xl font-extrabold text-cyan-400 mt-1">0%</div>
+                </div>
+            </div>
+
+            <div class="flex gap-3 w-full">
+                <button type="button" onclick="goHome()" class="flex-1 py-3.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-bold text-white text-sm transition-all cursor-pointer">
+                    🏠 વિષય બદલો
+                </button>
+                <button type="button" onclick="startQuiz()" class="flex-1 py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 font-bold text-white shadow-lg hover:brightness-110 transition-all text-sm cursor-pointer">
+                    🔄 ફરીથી રમો
+                </button>
+            </div>
+        </div>
+
+        <!-- ક્રેડિટ ફૂટર -->
+        <div class="mt-5 pt-3 border-t border-white/10 text-center text-xs text-cyan-200/80 font-medium tracking-wide">
+            Created by <span class="text-amber-300 font-bold">Mahesh Chaudhari</span>
+        </div>
+
+    </div>
+
+    <script>
+        // ધોરણ 8 સામાજિક વિજ્ઞાન (GCERT) પ્રશ્ન બેંક
+        const questionBank = [
+            // --- ઇતિહાસ (History) ---
+            {
+                category: 'history',
+                topic: '📜 ઇતિહાસ - ભારતમાં યુરોપિયનોનું આગમન',
+                question: 'ઈ.સ. 1498 માં ભારત આવવાનો નવો જળમાર્ગ કોણે શોધ્યો હતો?',
+                options: ['ક્રિસ્ટોફર કોલંબસ', 'વાસ્કો-દ-ગામા', 'બાર્થોલોમ્યુ ડાયઝ', 'મેગેલન'],
+                answer: 1,
+                explanation: 'પોર્ટુગલનો નાવિક વાસ્કો-દ-ગામા ઈ.સ. 1498 માં આફ્રિકાની દક્ષિણે થઈને ભારતના કાલિકટ બંદરે પહોંચ્યો હતો.'
+            },
+            {
+                category: 'history',
+                topic: '📜 ઇતિહાસ - અંગ્રેજ શાસનની સ્થાપના',
+                question: 'ઈ.સ. 1757 માં પ્લાસીનું યુદ્ધ કોની-કોની વચ્ચે લડાયું હતું?',
+                options: ['સિરાજ-ઉદ્-દૌલા અને રોબર્ટ ક્લાઇવ', 'મીર જાફર અને વોરન હેસ્ટિંગ્સ', 'ટીપુ સુલતાન અને વેલેસ્લી', 'બાબર અને ઇબ્રાહિમ લોદી'],
+                answer: 0,
+                explanation: 'બંગાળના નવાબ સિરાજ-ઉદ્-દૌલા અને અંગ્રેજ સેનાપતિ રોબર્ટ ક્લાઇવ વચ્ચે પ્લાસીનું યુદ્ધ થયું, જેનાથી ભારતમાં અંગ્રેજ સત્તાનો પાયો નખાયો.'
+            },
+            {
+                category: 'history',
+                topic: '📜 ઇતિહાસ - ભારતમાં અંગ્રેજ શાસન',
+                question: 'કયા ગવર્નર જનરલે "ખાલસા નીતિ" (Doctrine of Lapse) અપનાવીને અનેક દેશી રાજ્યો ખાલસા કર્યા હતા?',
+                options: ['લોર્ડ વેલેસ્લી', 'લોર્ડ ડેલહાઉસી', 'લોર્ડ કોર્નવોલિસ', 'લોર્ડ વિલિયમ બેન્ટિંક'],
+                answer: 1,
+                explanation: 'લોર્ડ ડેલહાઉસીએ "પુત્ર દત્તક લેવાનો નિષેધ" (ખાલસા નીતિ) દ્વારા સતારા, ઝાંસી, નાગપુર વગેરે રાજ્યો અંગ્રેજ સામ્રાજ્યમાં ભેળવી દીધા.'
+            },
+            {
+                category: 'history',
+                topic: '📜 ઇતિહાસ - 1857નો સ્વાતંત્ર્ય સંગ્રામ',
+                question: 'ઈ.સ. 1857 ના સ્વાતંત્ર્ય સંગ્રામના પ્રથમ શહીદ કોણ હતા?',
+                options: ['તાત્યા ટોપે', 'મંગલ પાંડે', 'રાણી લક્ષ્મીબાઈ', 'નાનાસાહેબ પેશ્વા'],
+                answer: 1,
+                explanation: 'બરાકપુર છાવણીમાં ગાય અને ડુક્કરની ચરબીવાળી કારતૂસો વાપરવાનો ઇનકાર કરનાર મંગલ પાંડે 1857ના સંગ્રામના પ્રથમ શહીદ બન્યા.'
+            },
+            {
+                category: 'history',
+                topic: '📜 ઇતિહાસ - સામાજિક અને ધાર્મિક સુધારણા',
+                question: 'ઈ.સ. 1828 માં "બ્રહ્મોસમાજ" ની સ્થાપના કોણે કરી હતી?',
+                options: ['સ્વામી દયાનંદ સરસ્વતી', 'રાજા રામમોહનરાય', 'સ્વામી વિવેકાનંદ', 'જ્યોતિબા ફુલે'],
+                answer: 1,
+                explanation: 'રાજા રામમોહનરાયે બ્રહ્મોસમાજની સ્થાપના કરી સતીપ્રથા જેવા કુરિવાજો નાબૂદ કરાવવામાં મહત્વનો ફાળો આપ્યો.'
+            },
+            {
+                category: 'history',
+                topic: '📜 ઇતિહાસ - ભારતનો સ્વાતંત્ર્ય સંગ્રામ',
+                question: 'ગાંધીજીએ ઈ.સ. 1930 માં કયા ઐતિહાસિક સ્થળે મીઠાનો કાયદો તોડ્યો હતો?',
+                options: ['સાબરમતી', 'દાંડી', 'બારડોલી', 'ખેડા'],
+                answer: 1,
+                explanation: '12 માર્ચ 1930 ના રોજ સાબરમતી આશ્રમથી દાંડીકૂચ શરૂ કરી 6 એપ્રિલ 1930 ના રોજ દાંડીના દરિયાકિનારે મીઠાનો કાયદો તોડ્યો.'
+            },
+            {
+                category: 'history',
+                topic: '📜 ઇતિહાસ - આઝાદી અને ત્યારપછીનું ભારત',
+                question: 'આઝાદી સમયે ભારતના 562 દેશી રજવાડાઓનું એકીકરણ કરવાનું ભગીરથ કાર્ય કોણે કર્યું હતું?',
+                options: ['જવાહરલાલ નેહરુ', 'સરદાર વલ્લભભાઈ પટેલ', 'ડૉ. રાજેન્દ્ર પ્રસાદ', 'સુભાષચંદ્ર બોઝ'],
+                answer: 1,
+                explanation: 'ભારતના પ્રથમ નાયબ વડાપ્રધાન અને ગૃહમંત્રી સરદાર વલ્લભભાઈ પટેલે કુનેહપૂર્વક 562 દેશી રાજ્યોનું ભારત સંઘમાં વિલીનીકરણ કર્યું.'
+            },
+
+            // --- ભૂગોળ (Geography) ---
+            {
+                category: 'geography',
+                topic: '⛏️ ભૂગોળ - સંસાધનો',
+                question: 'નીચેનામાંથી કયું બિન-નવીનીકરણીય (પુનઃ અપ્રાપ્ય) સંસાધનનું ઉદાહરણ છે?',
+                options: ['સૌર ઊર્જા', 'પવન ઊર્જા', 'કોલસો અને પેટ્રોલિયમ', 'જંગલો'],
+                answer: 2,
+                explanation: 'કોલસો અને પેટ્રોલિયમ બનતા લાખો વર્ષો લાગે છે, તેથી એકવાર વપરાયા પછી નજીકના ભવિષ્યમાં ફરી મેળવી શકાતા નથી.'
+            },
+            {
+                category: 'geography',
+                topic: '⛏️ ભૂગોળ - ખનિજ અને ઊર્જા સંસાધન',
+                question: 'કયા ખનિજને "કાળું સોનું" (Black Gold) તરીકે પણ ઓળખવામાં આવે છે?',
+                options: ['લોખંડ', 'પેટ્રોલિયમ (ખનિજ તેલ)', 'મેંગેનીઝ', 'બોક્સાઇટ'],
+                answer: 1,
+                explanation: 'પેટ્રોલિયમ અને તેમાંથી બનતી પેદાશોના અત્યંત ઊંચા આર્થિક મૂલ્યને કારણે તેને "કાળું સોનું" કહેવામાં આવે છે.'
+            },
+            {
+                category: 'geography',
+                topic: '🌾 ભૂગોળ - ખેતી (Agriculture)',
+                question: 'ભારતમાં "હરિયાળી ક્રાંતિ" (Green Revolution) ના જનક તરીકે કોને ઓળખવામાં આવે છે?',
+                options: ['ડૉ. વર્ગીસ કુરિયન', 'ડૉ. એમ. એસ. સ્વામીનાથન', 'ડૉ. હોમી ભાભા', 'ડૉ. વિક્રમ સારાભાઈ'],
+                answer: 1,
+                explanation: 'ડૉ. એમ. એસ. સ્વામીનાથને સુધારેલા બિયારણો અને આધુનિક ખેતી પદ્ધતિ દ્વારા ભારતને અનાજ ઉત્પાદનમાં આત્મનિર્ભર બનાવ્યું.'
+            },
+            {
+                category: 'geography',
+                topic: '🏭 ભૂગોળ - ઉદ્યોગ',
+                question: 'ભારતનું કયું શહેર "ભારતનું માન્ચેસ્ટર" અને "પૂર્વનું બોસ્ટન" તરીકે જાણીતું હતું?',
+                options: ['મુંબઈ', 'અમદાવાદ', 'સુરત', 'કોલકાતા'],
+                answer: 1,
+                explanation: 'સુતરાઉ કાપડની મિલોના વિશાળ વિકાસને કારણે અમદાવાદ "ભારતનું માન્ચેસ્ટર" કહેવાતું હતું.'
+            },
+            {
+                category: 'geography',
+                topic: '👥 ભૂગોળ - માનવ સંસાધન',
+                question: 'ભારતમાં દર કેટલા વર્ષે વસ્તી ગણતરી (Census) કરવામાં આવે છે?',
+                options: ['5 વર્ષે', '10 વર્ષે', '15 વર્ષે', '20 વર્ષે'],
+                answer: 1,
+                explanation: 'ભારતમાં દર 10 વર્ષે સત્તાવાર રીતે વસ્તી ગણતરી કરવામાં આવે છે.'
+            },
+            {
+                category: 'geography',
+                topic: '🌪️ ભૂગોળ - આપત્તિ વ્યવસ્થાપન',
+                question: 'સમુદ્રના તળિયે થતા ભૂકંપ કે જ્વાળામુખી વિસ્ફોટને કારણે ઉદ્ભવતા વિનાશક મોજાંને શું કહેવાય છે?',
+                options: ['ચક્રવાત', 'સુનામી (Tsunami)', 'ભૂસ્ખલન', 'દુષ્કાળ'],
+                answer: 1,
+                explanation: 'જાપાની ભાષામાં "સુનામી" નો અર્થ બંદર પર આવતા વિનાશક મોજાં એવો થાય છે.'
+            },
+
+            // --- નાગરિકશાસ્ત્ર (Civics) ---
+            {
+                category: 'civics',
+                topic: '⚖️ નાગરિકશાસ્ત્ર - ભારતનું બંધારણ',
+                question: 'ભારતની બંધારણ સભાની મુસદ્દા સમિતિ (Drafting Committee) ના અધ્યક્ષ કોણ હતા?',
+                options: ['ડૉ. રાજેન્દ્ર પ્રસાદ', 'ડૉ. બી. આર. આંબેડકર', 'જવાહરલાલ નેહરુ', 'સરદાર પટેલ'],
+                answer: 1,
+                explanation: 'ડૉ. બાબાસાહેબ આંબેડકર મુસદ્દા સમિતિના અધ્યક્ષ હતા, તેથી તેમને "ભારતીય બંધારણના ઘડવૈયા" કહેવામાં આવે છે.'
+            },
+            {
+                category: 'civics',
+                topic: '⚖️ નાગરિકશાસ્ત્ર - ભારતનું બંધારણ',
+                question: 'ભારતનું બંધારણ ક્યારે અમલમાં આવ્યું 
